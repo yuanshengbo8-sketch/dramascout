@@ -231,7 +231,7 @@
       const on = p === '/' ? (cur === '/' || cur.startsWith('/d/')) : cur === p;
       return `<a href="#${p}" class="${on ? 'on' : ''}"${on ? ' aria-current="page"' : ''}>${ic(icon)}${label}${p === '/mine' && n ? `<span class="pill" aria-label="${n} 部有更新">${n}</span>` : ''}</a>`;
     }).join('');
-    $('#foot').textContent = dramas.length ? `收录 ${dramas.length} 部\n资料更新于 ${DB.updated || '—'}` : '';
+    $('#foot').textContent = dramas.length ? `收录 ${dramas.length} 部\n资料更新于 ${DB.updated || '—'}\n每 72 小时更新一次` : '';
   }
 
   /* ------------------------------------------------------------ 发现页 */
