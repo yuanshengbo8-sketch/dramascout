@@ -13383,8 +13383,15 @@
           "url": "https://www.douyin.com/collection/7716950217672624163"
         }
       ],
-      "highlights": [],
-      "reasons": [],
+      "highlights": [
+        "千年当铺",
+        "大女主"
+      ],
+      "reasons": [
+        "第一集的开场白：「这买卖我做得也不久，就……一千多年。」",
+        "第二集换了个自我介绍：「我叫李奢，一只猞猁。」",
+        "第二集（上）19.7 万赞；合集播放 830.8 万。"
+      ],
       "url": "https://www.douyin.com/collection/7716950217672624163",
       "episodes": [
         {
@@ -13421,7 +13428,9 @@
         "followers": 68000,
         "asOf": "2026-12-10"
       },
-      "cover": "assets/covers/changshengdang.jpg"
+      "cover": "assets/covers/changshengdang.jpg",
+      "oneLine": "Shirley 的当铺每晚 10 点开门，这买卖她做了一千多年",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
     },
     {
       "id": "mofa-daoshi-waizhuan",
@@ -13464,8 +13473,17 @@
           "url": "https://www.douyin.com/user/MS4wLjABAAAAwqZ76B3xPFG8jX3eN9qU78qTAsdXGx-SDw5taN1QWD8"
         }
       ],
-      "highlights": [],
-      "reasons": [],
+      "highlights": [
+        "出马仙",
+        "龙虎山道士",
+        "欧洲驱魔",
+        "入坑方便"
+      ],
+      "reasons": [
+        "血月篇：血月降临，港岛百妖夜行，东北出马仙大战九命猫妖。",
+        "欧洲驱魔录：出马仙与龙虎山弟子共赴欧洲，调查灵异事件。",
+        "欧洲驱魔录第 2 集 97.7 万赞；血月篇有 43 分钟纯享版，91.1 万赞。"
+      ],
       "episodes": [
         {
           "ep": 1,
@@ -13641,7 +13659,1655 @@
         "followers": 2318000,
         "asOf": "2026-12-10"
       },
-      "cover": "assets/covers/mofa-daoshi-waizhuan.jpg"
+      "cover": "assets/covers/mofa-daoshi-waizhuan.jpg",
+      "oneLine": "出马仙和龙虎山道士的外传：港岛血月百妖夜行，再到欧洲调查灵异事件",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "yueguang-zhixia",
+      "title": "月光之下",
+      "aka": "",
+      "creators": [
+        "咣咭"
+      ],
+      "account": {
+        "name": "咣咭",
+        "id": "79731962287",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAKZpBpF-h7HymcSr7aBuk9NQsa9TPnfwdOhX53oK4RjKJA0sWXl_kH954elf-3txs"
+      },
+      "genres": [
+        "奇幻",
+        "爱情"
+      ],
+      "status": "连载中",
+      "premiere": "2026-11-10",
+      "schedule": "第5条标注“连载系列《月光之下》第一季上Pro版”",
+      "summary": "异乡少女X吸血鬼继兄：我随再婚的妈妈住进古堡，要遵守怪异规则，被割断的绳索、找上门的崂山道士；“好消息：我们彼此相爱。坏消息：这份爱会让所有人陪葬？”",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-11-10",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7706488485037092260"
+        },
+        {
+          "date": "2026-11-30",
+          "ep": 4,
+          "note": "",
+          "source": "https://www.douyin.com/video/7713909957518958291"
+        }
+      ],
+      "sources": [
+        {
+          "title": "咣咭的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAAKZpBpF-h7HymcSr7aBuk9NQsa9TPnfwdOhX53oK4RjKJA0sWXl_kH954elf-3txs"
+        },
+        {
+          "title": "《月光之下》抖音合集",
+          "url": "https://www.douyin.com/collection/7706505308448753679"
+        }
+      ],
+      "highlights": [
+        "吸血鬼",
+        "重组家庭",
+        "古堡规则",
+        "入坑方便"
+      ],
+      "reasons": [
+        "设定：异乡少女 X 吸血鬼继兄，她随再婚的妈妈住进古堡，要守怪异规则。",
+        "作者的文案：「好消息：我们彼此相爱。坏消息：这份爱会让所有人陪葬？」",
+        "第一集 21.0 万赞，合集播放 1497.9 万；有第一季上 Pro 版，带番外彩蛋。"
+      ],
+      "url": "https://www.douyin.com/collection/7706505308448753679",
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "EP01",
+          "url": "https://www.douyin.com/video/7706488485037092260",
+          "date": "2026-11-10",
+          "likes": 210000
+        },
+        {
+          "ep": 2,
+          "title": "EP02",
+          "url": "https://www.douyin.com/video/7708336677639436644",
+          "date": "2026-11-15",
+          "likes": 27000
+        },
+        {
+          "ep": 3,
+          "title": "EP03",
+          "url": "https://www.douyin.com/video/7710994259042593195",
+          "date": "2026-11-22",
+          "likes": 8863
+        },
+        {
+          "ep": 4,
+          "title": "EP04",
+          "url": "https://www.douyin.com/video/7713909957518958291",
+          "date": "2026-11-30",
+          "likes": 6433
+        }
+      ],
+      "extras": [
+        {
+          "title": "第一季上 Pro版（合并加番外彩蛋）",
+          "url": "https://www.douyin.com/video/7716497646478764371"
+        }
+      ],
+      "heat": {
+        "topLikes": 210000,
+        "plays": 14979000,
+        "followers": 54000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/yueguang-zhixia.jpg",
+      "oneLine": "异乡少女随再婚的妈妈住进古堡，继兄是吸血鬼，还要遵守怪异规则",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "maorongrong-nanshen",
+      "title": "糟糕！我的毛茸茸变成男神了",
+      "aka": "",
+      "creators": [
+        "AI 奇谭栈"
+      ],
+      "account": {
+        "name": "AI 奇谭栈",
+        "id": "52771749778",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAZVUgo7RTZhqD5EBKNok3qw7foys582_tYhUs_-29QMcqy5oyPWWEzYY_9A2uVBOp"
+      },
+      "genres": [
+        "校园",
+        "爱情",
+        "奇幻"
+      ],
+      "status": "连载中",
+      "premiere": "2026-11-26",
+      "schedule": "",
+      "summary": "我捡回来的狼妈妈一家三口，竟是长着毛茸茸耳朵的帅哥；第2集：狼妈妈变成狼哥哥，面临入学和身份双重危机。（作者各集文案）",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-11-26",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7712419368403206634"
+        },
+        {
+          "date": "2026-12-10",
+          "ep": 3,
+          "note": "",
+          "source": "https://www.douyin.com/video/7717613062510019923"
+        }
+      ],
+      "sources": [
+        {
+          "title": "AI 奇谭栈的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAAZVUgo7RTZhqD5EBKNok3qw7foys582_tYhUs_-29QMcqy5oyPWWEzYY_9A2uVBOp"
+        }
+      ],
+      "highlights": [
+        "毛茸茸",
+        "狼变人",
+        "校园"
+      ],
+      "reasons": [
+        "钩子：捡回来的狼妈妈一家三口，竟是长着毛茸茸耳朵的帅哥。",
+        "第 2 集：狼妈妈变成狼哥哥，面临入学和身份双重危机。",
+        "第一集 14.8 万赞；11 月 26 日开播的新剧，目前 3 集。"
+      ],
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "",
+          "url": "https://www.douyin.com/video/7712419368403206634",
+          "date": "2026-11-26",
+          "likes": 148000
+        },
+        {
+          "ep": 2,
+          "title": "",
+          "url": "https://www.douyin.com/video/7716497280564247268",
+          "date": "2026-12-07",
+          "likes": 14000
+        },
+        {
+          "ep": 3,
+          "title": "",
+          "url": "https://www.douyin.com/video/7717613062510019923",
+          "date": "2026-12-10",
+          "likes": 4490
+        }
+      ],
+      "extras": [],
+      "heat": {
+        "topLikes": 148000,
+        "followers": 45000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/maorongrong-nanshen.jpg",
+      "oneLine": "她捡回来的狼妈妈一家三口，竟是长着毛茸茸耳朵的帅哥",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "zhichang-luomanshi",
+      "title": "请保持社交距离",
+      "aka": "",
+      "creators": [
+        "史迪小奇迹"
+      ],
+      "account": {
+        "name": "史迪小奇迹",
+        "id": "64523431759",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAArtpvprqBAIZGWXVOB3bob4r43I50_pp3XyN8-giwLtouks8uNfTRZ_CyTYOVHmvN"
+      },
+      "genres": [
+        "喜剧",
+        "现实",
+        "爱情"
+      ],
+      "status": "连载中",
+      "premiere": "2026-11-11",
+      "schedule": "",
+      "summary": "都市轻喜剧，小透明的职场罗曼史：“你…认识我？”“不是，他能看得到我？！”（作者第1集与预告文案）",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-11-11",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7706844320342625590"
+        },
+        {
+          "date": "2026-11-28",
+          "ep": 5,
+          "note": "",
+          "source": "https://www.douyin.com/video/7713219256422370575"
+        }
+      ],
+      "sources": [
+        {
+          "title": "史迪小奇迹的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAArtpvprqBAIZGWXVOB3bob4r43I50_pp3XyN8-giwLtouks8uNfTRZ_CyTYOVHmvN"
+        }
+      ],
+      "highlights": [
+        "都市轻喜剧",
+        "职场",
+        "小透明"
+      ],
+      "reasons": [
+        "作者的定位：都市轻喜剧，小透明的职场罗曼史。",
+        "第一集的台词钩子：「你…认识我？」「不是，他能看得到我？！」",
+        "第一集 52.2 万赞，预告也有 12.5 万。"
+      ],
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "",
+          "url": "https://www.douyin.com/video/7706844320342625590",
+          "date": "2026-11-11",
+          "likes": 522000
+        },
+        {
+          "ep": 4,
+          "title": "",
+          "url": "https://www.douyin.com/video/7711695255720004900",
+          "date": "2026-11-24",
+          "likes": 21000
+        },
+        {
+          "ep": 5,
+          "title": "",
+          "url": "https://www.douyin.com/video/7713219256422370575",
+          "date": "2026-11-28",
+          "likes": 7209
+        }
+      ],
+      "extras": [
+        {
+          "title": "预告（12.5万）",
+          "url": "https://www.douyin.com/video/7706465528881188105"
+        },
+        {
+          "title": "最新一集已更 12min（1.4万，12-04）",
+          "url": "https://www.douyin.com/video/7715444274992549154"
+        }
+      ],
+      "heat": {
+        "topLikes": 522000,
+        "followers": 177000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/zhichang-luomanshi.jpg",
+      "oneLine": "小透明的职场罗曼史：「不是，他能看得到我？！」的都市轻喜剧",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "guimi-chuancheng-shouren",
+      "title": "和闺蜜穿成了假扮兽人的人类炮灰",
+      "aka": "",
+      "creators": [
+        "豹猫与狼兔"
+      ],
+      "account": {
+        "name": "豹猫与狼兔",
+        "id": "94728028006",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAABAn4ZXhfT-1P3uK1CYQTMXkIx1MygOUwO42UTlQ04YJehpauSvcSSa8nY_p-R3Ap"
+      },
+      "genres": [
+        "校园",
+        "奇幻",
+        "爱情"
+      ],
+      "status": "连载中",
+      "premiere": "2026-09-22",
+      "schedule": "主页简介：每周更新",
+      "summary": "和闺蜜穿成了假扮兽人的人类炮灰，在兽人学院求生（『火鸡面麻辣烫烤肉火锅螺蛳粉，我在兽人学院很想你』『死身体快变毛茸茸啊』）；标签校园、甜宠。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-09-22",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7688287313868444883"
+        },
+        {
+          "date": "2026-11-27",
+          "ep": 10,
+          "note": "",
+          "source": "https://www.douyin.com/video/7712706213326261540"
+        }
+      ],
+      "sources": [
+        {
+          "title": "豹猫与狼兔的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAABAn4ZXhfT-1P3uK1CYQTMXkIx1MygOUwO42UTlQ04YJehpauSvcSSa8nY_p-R3Ap"
+        },
+        {
+          "title": "《和闺蜜穿成了假扮兽人的人类炮灰》抖音合集",
+          "url": "https://www.douyin.com/collection/7690915802496632875"
+        }
+      ],
+      "highlights": [
+        "兽人学院",
+        "隐藏身份",
+        "双人搭档",
+        "甜宠"
+      ],
+      "reasons": [
+        "设定：和闺蜜一起穿成假扮兽人的人类炮灰，在兽人学院求生。",
+        "作者文案的调子：「死身体快变毛茸茸啊」；标签是校园、甜宠。",
+        "第 4 集 98.6 万赞，第 2、3 集也都在 47 万赞以上；每周更新。"
+      ],
+      "url": "https://www.douyin.com/collection/7690915802496632875",
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "",
+          "url": "https://www.douyin.com/video/7688287313868444883",
+          "date": "2026-09-22",
+          "likes": 185000
+        },
+        {
+          "ep": 2,
+          "title": "",
+          "url": "https://www.douyin.com/video/7690903243556520561",
+          "date": "2026-09-29",
+          "likes": 496000
+        },
+        {
+          "ep": 3,
+          "title": "",
+          "url": "https://www.douyin.com/video/7693177898991419859",
+          "date": "2026-10-05",
+          "likes": 473000
+        },
+        {
+          "ep": 4,
+          "title": "",
+          "url": "https://www.douyin.com/video/7696104148798034020",
+          "date": "2026-10-13",
+          "likes": 986000
+        },
+        {
+          "ep": 5,
+          "title": "",
+          "url": "https://www.douyin.com/video/7700243868532434362",
+          "date": "2026-10-24",
+          "likes": 167000
+        },
+        {
+          "ep": 6,
+          "title": "",
+          "url": "https://www.douyin.com/video/7703009420141718137",
+          "date": "2026-11-01",
+          "likes": 114000
+        },
+        {
+          "ep": 7,
+          "title": "",
+          "url": "https://www.douyin.com/video/7705367426264021370",
+          "date": "2026-11-07",
+          "likes": 109000
+        },
+        {
+          "ep": 8,
+          "title": "",
+          "url": "https://www.douyin.com/video/7708297602370197883",
+          "date": "2026-11-15",
+          "likes": 96000
+        },
+        {
+          "ep": 9,
+          "title": "",
+          "url": "https://www.douyin.com/video/7710568179688312106",
+          "date": "2026-11-21",
+          "likes": 77000
+        },
+        {
+          "ep": 10,
+          "title": "",
+          "url": "https://www.douyin.com/video/7712706213326261540",
+          "date": "2026-11-27",
+          "likes": 52000
+        }
+      ],
+      "extras": [],
+      "heat": {
+        "topLikes": 986000,
+        "plays": 56224000,
+        "followers": 277000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/guimi-chuancheng-shouren.jpg",
+      "oneLine": "和闺蜜穿成假扮兽人的人类炮灰，只能在兽人学院里苟命",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "xuezu-shaozhu-vs-daoshi",
+      "title": "血族少主VS道士少女",
+      "aka": "",
+      "creators": [
+        "萧见白"
+      ],
+      "account": {
+        "name": "萧见白",
+        "id": "liye251029",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAdZCYmvBDUhB4uz5RhkGWzqPuqGUHCd805kRCyKGK7NT7a8kKa4l1Sw1iBJnqhsus"
+      },
+      "genres": [
+        "欧美",
+        "校园",
+        "奇幻"
+      ],
+      "status": "连载中",
+      "premiere": "2026-09-30",
+      "schedule": "主页简介：DON’T FALL连载中，只在抖音发",
+      "summary": "血族少主与道士少女在校园里相遇（EP01初遇），之后EP02任务、EP03线索、EP04端倪、EP05潜入、EP06遇袭……；标签美剧、校园、吸血鬼、BG。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-09-30",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7691254494189693050"
+        },
+        {
+          "date": "2026-11-28",
+          "ep": 14,
+          "note": "",
+          "source": "https://www.douyin.com/video/7713076524613733642"
+        }
+      ],
+      "sources": [
+        {
+          "title": "萧见白的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAAdZCYmvBDUhB4uz5RhkGWzqPuqGUHCd805kRCyKGK7NT7a8kKa4l1Sw1iBJnqhsus"
+        },
+        {
+          "title": "《血族少主VS道士少女》抖音合集",
+          "url": "https://www.douyin.com/collection/7694864184571332635"
+        }
+      ],
+      "highlights": [
+        "吸血鬼",
+        "道士少女",
+        "美剧风",
+        "入坑方便"
+      ],
+      "reasons": [
+        "设定：血族少主遇上道士少女，地点在校园；作者标签是美剧、吸血鬼、BG。",
+        "合集播放 2387.2 万，已更 14 集；第 2 集 16.3 万赞。",
+        "有 EP01–EP05 合集可以连看；作者说只在抖音发。"
+      ],
+      "url": "https://www.douyin.com/collection/7694864184571332635",
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "初遇",
+          "url": "https://www.douyin.com/video/7691254494189693050",
+          "date": "2026-09-30",
+          "likes": 71000
+        },
+        {
+          "ep": 2,
+          "title": "任务",
+          "url": "https://www.douyin.com/video/7693478180237726577",
+          "date": "2026-10-06",
+          "likes": 163000
+        },
+        {
+          "ep": 3,
+          "title": "线索",
+          "url": "https://www.douyin.com/video/7694989761802687153",
+          "date": "2026-10-10",
+          "likes": 16000
+        },
+        {
+          "ep": 4,
+          "title": "端倪",
+          "url": "https://www.douyin.com/video/7696394106026110705",
+          "date": "2026-10-14",
+          "likes": 10000
+        },
+        {
+          "ep": 5,
+          "title": "潜入",
+          "url": "https://www.douyin.com/video/7698300359596412160",
+          "date": "2026-10-19",
+          "likes": 8749
+        },
+        {
+          "ep": 6,
+          "title": "遇袭",
+          "url": "https://www.douyin.com/video/7700521462671593211",
+          "date": "2026-10-25",
+          "likes": 13000
+        },
+        {
+          "ep": 7,
+          "title": "破戒",
+          "url": "https://www.douyin.com/video/7702647690807590010",
+          "date": "2026-10-31",
+          "likes": 15000
+        },
+        {
+          "ep": 8,
+          "title": "试探",
+          "url": "https://www.douyin.com/video/7703832410044108987",
+          "date": "2026-11-03",
+          "likes": 29000
+        },
+        {
+          "ep": 9,
+          "title": "情动",
+          "url": "https://www.douyin.com/video/7705213367937518883",
+          "date": "2026-11-07",
+          "likes": 13000
+        },
+        {
+          "ep": 10,
+          "title": "围猎",
+          "url": "https://www.douyin.com/video/7707496217504797603",
+          "date": "2026-11-13",
+          "likes": 8280
+        },
+        {
+          "ep": 11,
+          "title": "将明",
+          "url": "https://www.douyin.com/video/7708686869235502374",
+          "date": "2026-11-16",
+          "likes": 5818
+        },
+        {
+          "ep": 12,
+          "title": "失序",
+          "url": "https://www.douyin.com/video/7710550229082246415",
+          "date": "2026-11-21",
+          "likes": 3406
+        },
+        {
+          "ep": 13,
+          "title": "软肋",
+          "url": "https://www.douyin.com/video/7712271958490025216",
+          "date": "2026-11-26",
+          "likes": 4707
+        },
+        {
+          "ep": 14,
+          "title": "归位",
+          "url": "https://www.douyin.com/video/7713076524613733642",
+          "date": "2026-11-28",
+          "likes": 4825
+        }
+      ],
+      "extras": [
+        {
+          "title": "EP01-EP05合集（4.3万赞）",
+          "url": "https://www.douyin.com/video/7699404261116873993"
+        }
+      ],
+      "heat": {
+        "topLikes": 163000,
+        "plays": 23872000,
+        "followers": 100000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/xuezu-shaozhu-vs-daoshi.jpg",
+      "oneLine": "血族少主和道士少女在校园里相遇的美剧风故事，合集名《DON’T FALL》",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "baiwan-yingbang",
+      "title": "百万英镑",
+      "aka": "",
+      "creators": [
+        "阿飞AIGC"
+      ],
+      "account": {
+        "name": "阿飞AIGC",
+        "id": "88168601573",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAdAMQVISoq-z743vH9dl3vZKKwcQw70wMDEztWHmu7U0u2tly-zpfKzu1DQlTXUxW"
+      },
+      "genres": [
+        "欧美",
+        "喜剧"
+      ],
+      "status": "连载中",
+      "premiere": "2026-12-01",
+      "schedule": "合集名为“《百万英镑》连载中”",
+      "summary": "“我穿越成了爽文男主”：手持百万英镑，在伦敦被权贵刮目相看，也被伯爵瞧不起，后来百万英镑被停用、直接开工厂，又靠《三体》成为传奇作家，最后老贵族集合想让他丢脸，他靠一支舞亮翻全场。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-12-01",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7714274207651171594"
+        },
+        {
+          "date": "2026-12-10",
+          "ep": 8,
+          "note": "",
+          "source": "https://www.douyin.com/video/7717668733740780835"
+        }
+      ],
+      "sources": [
+        {
+          "title": "阿飞AIGC的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAAdAMQVISoq-z743vH9dl3vZKKwcQw70wMDEztWHmu7U0u2tly-zpfKzu1DQlTXUxW"
+        },
+        {
+          "title": "《百万英镑》抖音合集",
+          "url": "https://www.douyin.com/collection/7717565764948985897"
+        }
+      ],
+      "highlights": [
+        "穿越",
+        "爽文男主",
+        "伦敦"
+      ],
+      "reasons": [
+        "第一集就点题：「我穿越成了爽文男主？」",
+        "手持百万英镑到伦敦：戏耍富豪，让全伦敦权贵刮目相看。",
+        "第一集 18.2 万赞，合集播放 2316.9 万；10 天更了 8 集。"
+      ],
+      "url": "https://www.douyin.com/collection/7717565764948985897",
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "我穿越成了爽文男主？",
+          "url": "https://www.douyin.com/video/7714274207651171594",
+          "date": "2026-12-01",
+          "likes": 182000
+        },
+        {
+          "ep": 2,
+          "title": "我穿越成爽文男主，看我如何戏耍富豪",
+          "url": "https://www.douyin.com/video/7714680686921125135",
+          "date": "2026-12-02",
+          "likes": 115000
+        },
+        {
+          "ep": 3,
+          "title": "全伦敦权贵对我刮目相看",
+          "url": "https://www.douyin.com/video/7715061541426482442",
+          "date": "2026-12-03",
+          "likes": 141000
+        },
+        {
+          "ep": 4,
+          "title": "我手持百万英镑，竟被伯爵瞧不起",
+          "url": "https://www.douyin.com/video/7716275179101474089",
+          "date": "2026-12-07",
+          "likes": 34000
+        },
+        {
+          "ep": 5,
+          "title": "我成了爽文男主，要让伦敦人人平等",
+          "url": "https://www.douyin.com/video/7716517539324415273",
+          "date": "2026-12-07",
+          "likes": 92000
+        },
+        {
+          "ep": 6,
+          "title": "百万英镑被停用，我却直接开了工厂",
+          "url": "https://www.douyin.com/video/7716897596362591488",
+          "date": "2026-12-08",
+          "likes": 58000
+        },
+        {
+          "ep": 7,
+          "title": "伦敦报社联合出售，我靠三体成为传奇作家",
+          "url": "https://www.douyin.com/video/7717274765949553963",
+          "date": "2026-12-09",
+          "likes": 38000
+        },
+        {
+          "ep": 8,
+          "title": "老贵族想让我丢脸，我却靠一支舞亮翻全场",
+          "url": "https://www.douyin.com/video/7717668733740780835",
+          "date": "2026-12-10",
+          "likes": 20000
+        }
+      ],
+      "extras": [],
+      "heat": {
+        "topLikes": 182000,
+        "plays": 23169000,
+        "followers": 62000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/baiwan-yingbang.jpg",
+      "oneLine": "「我穿越成了爽文男主」：手持百万英镑，闯进伦敦的权贵圈",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "luanshi-xiaotan",
+      "title": "乱世笑谭",
+      "aka": "",
+      "creators": [
+        "Alden"
+      ],
+      "account": {
+        "name": "Alden",
+        "id": "Alden666888",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAA567wNKTd9wnGRI74o2ertfLRIaxlfOBHkG9iEZ4OUoE"
+      },
+      "genres": [
+        "志怪",
+        "悬疑",
+        "动画"
+      ],
+      "status": "连载中",
+      "premiere": "2026-10-24",
+      "schedule": "《乱世笑谭》第一季完结（1—10集完整版）；第十一话起继续更新，截至12-09更到第二十二话",
+      "summary": "讲述一名生活在乱世中的神奇女子，穿梭在一个个离奇诡异的事件当中，见证底层人的苦难与悲哀，看透人性的贪婪与欲望却不说破，将计就计设下计谋。（作者文案）",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-10-24",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7700110733878627622"
+        },
+        {
+          "date": "2026-12-09",
+          "ep": 22,
+          "note": "",
+          "source": "https://www.douyin.com/video/7717215039534484776"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Alden的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAA567wNKTd9wnGRI74o2ertfLRIaxlfOBHkG9iEZ4OUoE"
+        },
+        {
+          "title": "《乱世笑谭》抖音合集",
+          "url": "https://www.douyin.com/collection/7708152723178260515"
+        }
+      ],
+      "highlights": [
+        "单元奇案",
+        "乱世志怪",
+        "入坑方便"
+      ],
+      "reasons": [
+        "主角是乱世中的一名神奇女子，看透贪婪与欲望却不说破，将计就计设局。",
+        "一话一桩奇事：双面贞节坊、换命百岁羹、药引、纸新娘。",
+        "《药引》一话 33.3 万赞；第一季 1–10 集有 59 分钟完整版。"
+      ],
+      "url": "https://www.douyin.com/collection/7708152723178260515",
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "双面贞节坊",
+          "url": "https://www.douyin.com/video/7700110733878627622",
+          "date": "2026-10-24",
+          "likes": 175000
+        },
+        {
+          "ep": 2,
+          "title": "点金神仙秤",
+          "url": "https://www.douyin.com/video/7701994671228144896",
+          "date": "2026-10-29",
+          "likes": 18000
+        },
+        {
+          "ep": 3,
+          "title": "活人金身庙",
+          "url": "https://www.douyin.com/video/7702744509905653034",
+          "date": "2026-10-31",
+          "likes": 35000
+        },
+        {
+          "ep": 4,
+          "title": "活人金身庙",
+          "url": "https://www.douyin.com/video/7702774873172561203",
+          "date": "2026-10-31",
+          "likes": 19000
+        },
+        {
+          "ep": 5,
+          "title": "活人金身庙",
+          "url": "https://www.douyin.com/video/7703452457036303650",
+          "date": "2026-11-02",
+          "likes": 9778
+        },
+        {
+          "ep": 6,
+          "title": "照骨走马灯",
+          "url": "https://www.douyin.com/video/7703837394469932314",
+          "date": "2026-11-03",
+          "likes": 21000
+        },
+        {
+          "ep": 7,
+          "title": "鹅笼书生",
+          "url": "https://www.douyin.com/video/7704272381149334799",
+          "date": "2026-11-04",
+          "likes": 11000
+        },
+        {
+          "ep": 8,
+          "title": "换命百岁羹",
+          "url": "https://www.douyin.com/video/7704602162109730048",
+          "date": "2026-11-05",
+          "likes": 93000
+        },
+        {
+          "ep": 9,
+          "title": "沉塘猪笼宴",
+          "url": "https://www.douyin.com/video/7704965239107800371",
+          "date": "2026-11-06",
+          "likes": 26000
+        },
+        {
+          "ep": 10,
+          "title": "活人扎纸嫁",
+          "url": "https://www.douyin.com/video/7705669174919548198",
+          "date": "2026-11-08",
+          "likes": 16000
+        },
+        {
+          "ep": 11,
+          "title": "新郎投河案",
+          "url": "https://www.douyin.com/video/7706395028909788456",
+          "date": "2026-11-10",
+          "likes": 18000
+        },
+        {
+          "ep": 12,
+          "title": "坟头的爱",
+          "url": "https://www.douyin.com/video/7707193052888157475",
+          "date": "2026-11-12",
+          "likes": 30000
+        },
+        {
+          "ep": 13,
+          "title": "借皮",
+          "url": "https://www.douyin.com/video/7707621677332516131",
+          "date": "2026-11-13",
+          "likes": 73000
+        },
+        {
+          "ep": 14,
+          "title": "善人心",
+          "url": "https://www.douyin.com/video/7708316269283396874",
+          "date": "2026-11-15",
+          "likes": 66000
+        },
+        {
+          "ep": 15,
+          "title": "药引",
+          "url": "https://www.douyin.com/video/7708733536659868982",
+          "date": "2026-11-16",
+          "likes": 333000
+        },
+        {
+          "ep": 16,
+          "title": "纸新娘",
+          "url": "https://www.douyin.com/video/7709412287483874575",
+          "date": "2026-11-18",
+          "likes": 71000
+        },
+        {
+          "ep": 17,
+          "title": "全新角色黑猫墨团登场！",
+          "url": "https://www.douyin.com/video/7710435881693302042",
+          "date": "2026-11-21",
+          "likes": 107000
+        },
+        {
+          "ep": 18,
+          "title": "合发",
+          "url": "https://www.douyin.com/video/7711267563317038371",
+          "date": "2026-11-23",
+          "likes": 304000
+        },
+        {
+          "ep": 19,
+          "title": "海祭",
+          "url": "https://www.douyin.com/video/7712016036375104804",
+          "date": "2026-11-25",
+          "likes": 110000
+        },
+        {
+          "ep": 20,
+          "title": "夺铺立店",
+          "url": "https://www.douyin.com/video/7713525404455161142",
+          "date": "2026-11-29",
+          "likes": 45000
+        },
+        {
+          "ep": 21,
+          "title": "锁魂",
+          "url": "https://www.douyin.com/video/7716470615737208106",
+          "date": "2026-12-07",
+          "likes": 11000
+        },
+        {
+          "ep": 22,
+          "title": "乖偶",
+          "url": "https://www.douyin.com/video/7717215039534484776",
+          "date": "2026-12-09",
+          "likes": 8734
+        }
+      ],
+      "extras": [
+        {
+          "title": "第一季完结（1—10集完整版，59分20秒，5.9万）",
+          "url": "https://www.douyin.com/video/7705986823591415066"
+        }
+      ],
+      "heat": {
+        "topLikes": 333000,
+        "plays": 49087000,
+        "followers": 307000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/luanshi-xiaotan.jpg",
+      "oneLine": "乱世里的神奇女子，穿梭在一个个离奇诡异的事件中，看透人性却不说破",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "polou-qiusheng",
+      "title": "破楼求生",
+      "aka": "",
+      "creators": [
+        "硅基狂想"
+      ],
+      "account": {
+        "name": "硅基狂想",
+        "id": "Silicondream",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAC7ynzKYyfUUafU7-lESxPuExFoNyT5eHhMh1LFUGFps"
+      },
+      "genres": [
+        "科幻",
+        "现实"
+      ],
+      "status": "久未更新",
+      "premiere": "2026-01-02",
+      "schedule": "第九集标题写『终章』，作者没写大结局/完结字样，按规则标连载中",
+      "summary": "『如果提前48小时看到了末日，你敢不敢拿命梭哈？』；第二集秩序崩塌前12小时倒计时；第三集堡垒装修完成后三小时全城沦陷。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-01-02",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7590684869546511642"
+        },
+        {
+          "date": "2026-02-02",
+          "ep": 9,
+          "note": "",
+          "source": "https://www.douyin.com/video/7602209868820401462"
+        }
+      ],
+      "sources": [
+        {
+          "title": "硅基狂想的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAAC7ynzKYyfUUafU7-lESxPuExFoNyT5eHhMh1LFUGFps"
+        },
+        {
+          "title": "《破楼求生》抖音合集",
+          "url": "https://www.douyin.com/collection/7594809360392390710"
+        }
+      ],
+      "highlights": [
+        "末日生存",
+        "预知末日",
+        "倒计时"
+      ],
+      "reasons": [
+        "第一集的问题：「如果提前 48 小时看到了末日，你敢不敢拿命梭哈？」",
+        "按倒计时推进：第二集是秩序崩塌前 12 小时。",
+        "第一集 19.2 万赞；共 9 集，第九集标着「终章」，可以一口气看完。"
+      ],
+      "url": "https://www.douyin.com/collection/7594809360392390710",
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "第一集：如果提前48小时看到了末日，你敢不敢拿命梭哈？",
+          "url": "https://www.douyin.com/video/7590684869546511642",
+          "date": "2026-01-02",
+          "likes": 192000
+        },
+        {
+          "ep": 2,
+          "title": "第二集：秩序崩塌前12小时倒计时",
+          "url": "https://www.douyin.com/video/7591756063238573339",
+          "date": "2026-01-05",
+          "likes": 64000
+        },
+        {
+          "ep": 3,
+          "title": "第三集",
+          "url": "https://www.douyin.com/video/7592947339434740998",
+          "date": "2026-01-08",
+          "likes": 68000
+        },
+        {
+          "ep": 4,
+          "title": "第四集",
+          "url": "https://www.douyin.com/video/7594815470239337782",
+          "date": "2026-01-13",
+          "likes": 31000
+        },
+        {
+          "ep": 5,
+          "title": "第五集",
+          "url": "https://www.douyin.com/video/7596707597688818963",
+          "date": "2026-01-18",
+          "likes": 31000
+        },
+        {
+          "ep": 6,
+          "title": "第六集",
+          "url": "https://www.douyin.com/video/7597802061933071622",
+          "date": "2026-01-21",
+          "likes": 38000
+        },
+        {
+          "ep": 7,
+          "title": "第七集",
+          "url": "https://www.douyin.com/video/7601386795250486591",
+          "date": "2026-01-31",
+          "likes": 54000
+        },
+        {
+          "ep": 8,
+          "title": "第八集",
+          "url": "https://www.douyin.com/video/7601388504664313130",
+          "date": "2026-01-31",
+          "likes": 28000
+        },
+        {
+          "ep": 9,
+          "title": "第九集 终章",
+          "url": "https://www.douyin.com/video/7602209868820401462",
+          "date": "2026-02-02",
+          "likes": 32000
+        }
+      ],
+      "extras": [],
+      "heat": {
+        "topLikes": 192000,
+        "plays": 12992000,
+        "followers": 91000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/polou-qiusheng.jpg",
+      "oneLine": "如果提前 48 小时看到了末日，你敢不敢拿命梭哈？一个末日求生故事",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "huilian-blight",
+      "title": "灰殓",
+      "aka": "",
+      "creators": [
+        "幻象师"
+      ],
+      "account": {
+        "name": "幻象师",
+        "id": "94868402884",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAuE7tGJMbsCURBdzVTZYEekJ97Wc_P82_TDF2rQ0ZrcNsLr2ADPa7jlXcK8JIgPLO"
+      },
+      "genres": [
+        "科幻",
+        "悬疑",
+        "欧美"
+      ],
+      "status": "连载中",
+      "premiere": "2026-08-12",
+      "schedule": "作者发过“上半季合集”和“下半季首更”，目前更新到第八集。",
+      "summary": "原创AI影视剧集：“当死者不再沉睡，一场席卷城市的瘟疫真相，一段沉埋三年的旧案谜底，都在这片冰冷的停尸间里缓缓睁眼。”病毒爆发后，哈文市政府封锁西区，伊森一行人被困隔离死区，进入废弃医院寻找解药血清。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-08-12",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7673160511839620387"
+        },
+        {
+          "date": "2026-10-29",
+          "ep": 8,
+          "note": "",
+          "source": "https://www.douyin.com/video/7702116538232360235"
+        }
+      ],
+      "sources": [
+        {
+          "title": "幻象师的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAAuE7tGJMbsCURBdzVTZYEekJ97Wc_P82_TDF2rQ0ZrcNsLr2ADPa7jlXcK8JIgPLO"
+        }
+      ],
+      "highlights": [
+        "瘟疫封城",
+        "旧案",
+        "入坑方便"
+      ],
+      "reasons": [
+        "作者的引子：「当死者不再沉睡」，瘟疫真相和三年旧案都指向停尸间。",
+        "病毒爆发后哈文市封锁西区，伊森一行人被困，要进废弃医院找血清。",
+        "第一集 26.0 万赞；作者出过上半季合集，可以连着补。"
+      ],
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "第一集",
+          "url": "https://www.douyin.com/video/7673160511839620387",
+          "date": "2026-08-12",
+          "likes": 260000
+        },
+        {
+          "ep": 2,
+          "title": "第二集",
+          "url": "https://www.douyin.com/video/7677416320689802548",
+          "date": "2026-08-24",
+          "likes": 7509
+        },
+        {
+          "ep": 3,
+          "title": "第三集",
+          "url": "https://www.douyin.com/video/7679450196467666219",
+          "date": "2026-08-29",
+          "likes": 5688
+        },
+        {
+          "ep": 4,
+          "title": "",
+          "url": "https://www.douyin.com/video/7685187960114892083",
+          "date": "2026-09-14",
+          "likes": 18000
+        },
+        {
+          "ep": 5,
+          "title": "",
+          "url": "https://www.douyin.com/video/7688644495226834176",
+          "date": "2026-09-23",
+          "likes": 32000
+        },
+        {
+          "ep": 6,
+          "title": "第六集",
+          "url": "https://www.douyin.com/video/7694629615268089103",
+          "date": "2026-10-09",
+          "likes": 8183
+        },
+        {
+          "ep": 7,
+          "title": "下半季首更",
+          "url": "https://www.douyin.com/video/7700922186411937050",
+          "date": "2026-10-26",
+          "likes": 2201
+        },
+        {
+          "ep": 8,
+          "title": "第八集",
+          "url": "https://www.douyin.com/video/7702116538232360235",
+          "date": "2026-10-29",
+          "likes": 448
+        }
+      ],
+      "extras": [
+        {
+          "title": "预告",
+          "url": "https://www.douyin.com/video/7666103626347138355"
+        },
+        {
+          "title": "上半季合集",
+          "url": "https://www.douyin.com/video/7697600573603958026"
+        },
+        {
+          "title": "下半季感谢说明",
+          "url": "https://www.douyin.com/video/7700115582426926399"
+        }
+      ],
+      "heat": {
+        "topLikes": 260000,
+        "followers": 105000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/huilian-blight.jpg",
+      "oneLine": "病毒爆发、西区被封，伊森一行人困在隔离死区，进废弃医院找血清",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "aoshu-zhi-zei",
+      "title": "奥术之贼",
+      "aka": "",
+      "creators": [
+        "HandsMini"
+      ],
+      "account": {
+        "name": "HandsMini",
+        "id": "23161107457",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAM5LXw3OnRhTOcyMlIhQB4QEFl5ukDf3P7VdE7Vin3bFrbqe4LR_npKX_ItTE7zAW"
+      },
+      "genres": [
+        "奇幻",
+        "动画"
+      ],
+      "status": "连载中",
+      "premiere": "2026-09-17",
+      "schedule": "",
+      "summary": "原创西幻CG动画，共3集；作者为第3集发过预告『正在制作中，尝试全程使用blender预演制作』。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-09-17",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7686489876787040677"
+        },
+        {
+          "date": "2026-11-28",
+          "ep": 3,
+          "note": "",
+          "source": "https://www.douyin.com/video/7713178046191466739"
+        }
+      ],
+      "sources": [
+        {
+          "title": "HandsMini的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAAM5LXw3OnRhTOcyMlIhQB4QEFl5ukDf3P7VdE7Vin3bFrbqe4LR_npKX_ItTE7zAW"
+        },
+        {
+          "title": "《奥术之贼》抖音合集",
+          "url": "https://www.douyin.com/collection/7713177585890363419"
+        }
+      ],
+      "highlights": [
+        "西幻CG动画"
+      ],
+      "reasons": [
+        "作者的定位是原创自制的西幻 CG 动画。",
+        "第一集 25.0 万赞，合集播放 1091.7 万。",
+        "作者说第 3 集尝试全程用 blender 预演制作。"
+      ],
+      "url": "https://www.douyin.com/collection/7713177585890363419",
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "01 原创西幻CG动画",
+          "url": "https://www.douyin.com/video/7686489876787040677",
+          "date": "2026-09-17",
+          "likes": 250000
+        },
+        {
+          "ep": 2,
+          "title": "02",
+          "url": "https://www.douyin.com/video/7691695409986740581",
+          "date": "2026-10-01",
+          "likes": 31000
+        },
+        {
+          "ep": 3,
+          "title": "03 原创西幻影片",
+          "url": "https://www.douyin.com/video/7713178046191466739",
+          "date": "2026-11-28",
+          "likes": 11000
+        }
+      ],
+      "extras": [],
+      "heat": {
+        "topLikes": 250000,
+        "plays": 10917000,
+        "followers": 293000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/aoshu-zhi-zei.jpg",
+      "oneLine": "原创西幻 CG 动画，目前 3 集",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "tai-dian-la",
+      "title": "不是吧，泰癫辣",
+      "aka": "",
+      "creators": [
+        "何未衾"
+      ],
+      "account": {
+        "name": "何未衾",
+        "id": "95801980735",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAANloFzhBO_Jmgbf4Dsxd0kuhPMX9qTbnOGG8tdfc3khQ"
+      },
+      "genres": [
+        "喜剧",
+        "奇幻",
+        "爱情"
+      ],
+      "status": "连载中",
+      "premiere": "2026-10-28",
+      "schedule": "",
+      "summary": "“穿越泰剧，我竟成了恶毒皇后？还被当场捉奸？”；EP02“这真是让我左右为男啊”，EP03“孩子虽然不是你的，但媳妇是你的啊”，EP04“这关系也太复杂了，我还是想回我的祖国啊”。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-10-28",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7701587012151726570"
+        },
+        {
+          "date": "2026-11-13",
+          "ep": 4,
+          "note": "",
+          "source": "https://www.douyin.com/video/7707610286466862390"
+        }
+      ],
+      "sources": [
+        {
+          "title": "何未衾的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAANloFzhBO_Jmgbf4Dsxd0kuhPMX9qTbnOGG8tdfc3khQ"
+        }
+      ],
+      "highlights": [
+        "穿越泰剧",
+        "恶毒皇后",
+        "癫剧"
+      ],
+      "reasons": [
+        "开场：「穿越泰剧，我竟成了恶毒皇后？还被当场捉奸？」",
+        "作者自己打的标签是 AI 泰剧、癫剧，简介写着「原创无小说」。",
+        "第一集 42.0 万赞，第 2 集 15.9 万，第 3 集 12.1 万。"
+      ],
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "EP01",
+          "url": "https://www.douyin.com/video/7701587012151726570",
+          "date": "2026-10-28",
+          "likes": 420000
+        },
+        {
+          "ep": 2,
+          "title": "EP02",
+          "url": "https://www.douyin.com/video/7702783933036940571",
+          "date": "2026-10-31",
+          "likes": 159000
+        },
+        {
+          "ep": 3,
+          "title": "EP03",
+          "url": "https://www.douyin.com/video/7704550668253678888",
+          "date": "2026-11-05",
+          "likes": 121000
+        },
+        {
+          "ep": 4,
+          "title": "EP04",
+          "url": "https://www.douyin.com/video/7707610286466862390",
+          "date": "2026-11-13",
+          "likes": 41000
+        }
+      ],
+      "extras": [],
+      "heat": {
+        "topLikes": 420000,
+        "followers": 78000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/tai-dian-la.jpg",
+      "oneLine": "穿越进泰剧，成了被当场捉奸的恶毒皇后",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "zhenlongding",
+      "title": "镇龙钉",
+      "aka": "",
+      "creators": [
+        "发条电影"
+      ],
+      "account": {
+        "name": "发条电影",
+        "id": "FatiaoDY",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAGsLW3VCnOt0tbqglkHU8M-akjc-MIQZ3qPdcN3D4DTc"
+      },
+      "genres": [
+        "志怪",
+        "动画"
+      ],
+      "status": "连载中",
+      "premiere": "2026-10-09",
+      "schedule": "第一季/九龙港篇共22集，另已开更《镇龙钉3》01集；第2季情况未核对",
+      "summary": "自制国风AI动画：祖坟藏秘密、纸人替活人受煞；道长大战倭人尸王，断剑沾血亮起红光；九龙港篇『满城的人都在走霉运，是谁把好运都抽走了？』。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-10-09",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7694553159812926735"
+        },
+        {
+          "date": "2026-12-07",
+          "ep": 22,
+          "note": "",
+          "source": "https://www.douyin.com/video/7716407143737462057"
+        }
+      ],
+      "sources": [
+        {
+          "title": "发条电影的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAAGsLW3VCnOt0tbqglkHU8M-akjc-MIQZ3qPdcN3D4DTc"
+        }
+      ],
+      "highlights": [
+        "国风动画",
+        "道长",
+        "入坑方便"
+      ],
+      "reasons": [
+        "开篇：祖坟藏秘密，纸人替活人受煞。",
+        "九龙港篇的悬念：「满城的人都在走霉运，是谁把好运都抽走了？」",
+        "已更 22 集，作者剪了多条连看版；九龙港篇完整版 14.7 万赞。"
+      ],
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "",
+          "url": "https://www.douyin.com/video/7694553159812926735",
+          "date": "2026-10-09",
+          "likes": 52000
+        },
+        {
+          "ep": 2,
+          "title": "",
+          "url": "https://www.douyin.com/video/7694977444973006106",
+          "date": "2026-10-10",
+          "likes": 70000
+        },
+        {
+          "ep": 3,
+          "title": "",
+          "url": "https://www.douyin.com/video/7695376106391604490",
+          "date": "2026-10-11",
+          "likes": 23000
+        },
+        {
+          "ep": 4,
+          "title": "",
+          "url": "https://www.douyin.com/video/7696065032605551915",
+          "date": "2026-10-13",
+          "likes": 32000
+        },
+        {
+          "ep": 5,
+          "title": "",
+          "url": "https://www.douyin.com/video/7696777592841473330",
+          "date": "2026-10-15",
+          "likes": 74000
+        },
+        {
+          "ep": 6,
+          "title": "",
+          "url": "https://www.douyin.com/video/7697554495454154003",
+          "date": "2026-10-17",
+          "likes": 111000
+        },
+        {
+          "ep": 7,
+          "title": "",
+          "url": "https://www.douyin.com/video/7698319823477984539",
+          "date": "2026-10-19",
+          "likes": 51000
+        },
+        {
+          "ep": 8,
+          "title": "",
+          "url": "https://www.douyin.com/video/7699405736463338762",
+          "date": "2026-10-22",
+          "likes": 75000
+        },
+        {
+          "ep": 9,
+          "title": "",
+          "url": "https://www.douyin.com/video/7700171647294197018",
+          "date": "2026-10-24",
+          "likes": 48000
+        },
+        {
+          "ep": 10,
+          "title": "",
+          "url": "https://www.douyin.com/video/7700479009565576490",
+          "date": "2026-10-25",
+          "likes": 33000
+        },
+        {
+          "ep": 11,
+          "title": "",
+          "url": "https://www.douyin.com/video/7701240255612996899",
+          "date": "2026-10-27",
+          "likes": 17000
+        },
+        {
+          "ep": 12,
+          "title": "",
+          "url": "https://www.douyin.com/video/7702019949560073472",
+          "date": "2026-10-29",
+          "likes": 38000
+        },
+        {
+          "ep": 13,
+          "title": "",
+          "url": "https://www.douyin.com/video/7702779387048889600",
+          "date": "2026-10-31",
+          "likes": 92000
+        },
+        {
+          "ep": 14,
+          "title": "",
+          "url": "https://www.douyin.com/video/7703903496113753379",
+          "date": "2026-11-03",
+          "likes": 25000
+        },
+        {
+          "ep": 15,
+          "title": "",
+          "url": "https://www.douyin.com/video/7704981731203419418",
+          "date": "2026-11-06",
+          "likes": 18000
+        },
+        {
+          "ep": 16,
+          "title": "",
+          "url": "https://www.douyin.com/video/7707104359703694643",
+          "date": "2026-11-12",
+          "likes": 8888
+        },
+        {
+          "ep": 17,
+          "title": "",
+          "url": "https://www.douyin.com/video/7708342961070755123",
+          "date": "2026-11-15",
+          "likes": 23000
+        },
+        {
+          "ep": 18,
+          "title": "",
+          "url": "https://www.douyin.com/video/7709099832387833130",
+          "date": "2026-11-17",
+          "likes": 16000
+        },
+        {
+          "ep": 19,
+          "title": "",
+          "url": "https://www.douyin.com/video/7710200342167751946",
+          "date": "2026-11-20",
+          "likes": 38000
+        },
+        {
+          "ep": 20,
+          "title": "",
+          "url": "https://www.douyin.com/video/7711678091646537010",
+          "date": "2026-11-24",
+          "likes": 29000
+        },
+        {
+          "ep": 21,
+          "title": "",
+          "url": "https://www.douyin.com/video/7713843219326405926",
+          "date": "2026-11-30",
+          "likes": 14000
+        },
+        {
+          "ep": 22,
+          "title": "",
+          "url": "https://www.douyin.com/video/7716407143737462057",
+          "date": "2026-12-07",
+          "likes": 18000
+        }
+      ],
+      "extras": [
+        {
+          "title": "第1~4集连看（12.7万赞）",
+          "url": "https://www.douyin.com/video/7696164909314215231"
+        },
+        {
+          "title": "第5~7集连看（8290赞）",
+          "url": "https://www.douyin.com/video/7698785779983617306"
+        },
+        {
+          "title": "第8~11集连看（5567赞）",
+          "url": "https://www.douyin.com/video/7701551057347906831"
+        },
+        {
+          "title": "陆家祖坟完整版（5.7万赞）",
+          "url": "https://www.douyin.com/video/7702355139780152639"
+        },
+        {
+          "title": "第13-16集连看（5870赞）",
+          "url": "https://www.douyin.com/video/7707148201714896169"
+        },
+        {
+          "title": "第17~20集连看（8663赞）",
+          "url": "https://www.douyin.com/video/7711750788367863066"
+        },
+        {
+          "title": "九龙港篇完整版（14.7万赞）",
+          "url": "https://www.douyin.com/video/7717204619461512457"
+        },
+        {
+          "title": "镇龙钉3 第1集（5422赞）",
+          "url": "https://www.douyin.com/video/7717606395973061914"
+        }
+      ],
+      "heat": {
+        "topLikes": 147000,
+        "followers": 1054000,
+        "asOf": "2026-12-10"
+      },
+      "cover": "assets/covers/zhenlongding.jpg",
+      "oneLine": "自制国风 AI 动画：祖坟藏秘密，纸人替活人受煞，后面还有九龙港篇",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
     }
   ]
 }
