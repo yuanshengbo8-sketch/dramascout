@@ -169,12 +169,17 @@
     return `<button class="${cls}" data-follow="${esc(d.id)}" data-big="${big ? 1 : ''}" aria-pressed="${on}">${on ? ic('check') + '在追' : ic('plus') + '追剧'}</button>`;
   }
 
-  // 右上角的小火苗：按合集播放量显示热度，过亿最红
+  // 右上角的小火苗：按合集播放量显示热度，过亿最红；没有合集的剧，改用单集最高点赞
   function heatBadge(d) {
-    const n = d.heat.plays;
-    if (!n) return '';
-    const lv = n >= 1e8 ? 'h3' : n >= 1e7 ? 'h2' : 'h1';
-    return `<span class="p-heat ${lv}" title="抖音合集播放 ${fmtNum(n)}${d.heat.asOf ? `（${esc(d.heat.asOf)} 查看）` : ''}">${ic('flame')}${fmtNum(n).replace(' ', '')}</span>`;
+    const n = d.heat.plays, when = d.heat.asOf ? `（${esc(d.heat.asOf)} 查看）` : '';
+    if (n) {
+      const lv = n >= 1e8 ? 'h3' : n >= 1e7 ? 'h2' : 'h1';
+      return `<span class="p-heat ${lv}" title="抖音合集播放 ${fmtNum(n)}${when}">${ic('flame')}${fmtNum(n).replace(' ', '')}</span>`;
+    }
+    const t = d.heat.topLikes;
+    if (!t) return '';
+    const lv = t >= 1e6 ? 'h3' : t >= 1e5 ? 'h2' : 'h1';
+    return `<span class="p-heat ${lv}" title="这部剧没有合集，显示的是单集最高点赞 ${fmtNum(t)}${when}">${ic('flame')}${fmtNum(t).replace(' ', '')}赞</span>`;
   }
 
   function poster(d, asLink) {
