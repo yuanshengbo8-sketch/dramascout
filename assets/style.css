@@ -205,6 +205,10 @@ a.tag:hover { text-decoration: none; filter: brightness(.96); }
 
 /* ---------------------------------------------------------------- 剧集卡片 */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 18px; }
+/* 首页「新剧速递」固定 5 部：宽屏排成一行，窄屏横向滑动，不会剩一张孤零零换行 */
+.grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .grid.five { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(168px, 1fr); overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 8px; }
+  .grid.five > * { scroll-snap-align: start; } }
 .vcard { background: var(--card); border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column;
   transition: transform .25s var(--ease), box-shadow .25s var(--ease);
   animation: rise-in .35s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 30ms); }

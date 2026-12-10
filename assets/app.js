@@ -282,8 +282,8 @@
     const active = dramas.filter(d => d.status === '连载中').length;
     const recent = dramas.filter(d => daysAgo(d.updatedAt) <= 30).length;
     const mine = dramas.filter(d => follows[d.id]).length;
-    const hot = hotList('plays').slice(0, 5);
-    const fresh = dramas.filter(isNewShow).sort((a, b) => (b.premiere > a.premiere ? 1 : -1)).slice(0, 4);
+    const hot = hotList('month').slice(0, 5);
+    const fresh = dramas.filter(d => d.premiere).sort((a, b) => (b.premiere > a.premiere ? 1 : b.premiere < a.premiere ? -1 : 0)).slice(0, 5);
     $('#main').innerHTML = `
       <div class="head">
         <h1>抖音最火 AI 短剧，帮你先看一遍</h1>
@@ -296,10 +296,10 @@
         <div class="tile"><b>${recent}</b><span>部近 30 天有动态</span></div>
         <div class="tile"><b>${mine}</b><span>部我在追</span></div>
       </div>
-      ${hot.length ? `<div class="sec-head"><h2>现在最火</h2><span class="muted small">按抖音合集播放量排</span><span class="spacer"></span><a class="small" href="#/hot">看完整榜单</a></div>
-        <div class="card"><div class="list">${hot.map((x, i) => rankRow(x, i, 'plays')).join('')}</div></div>` : ''}
-      ${fresh.length ? `<div class="sec-head"><h2>新剧速递</h2><span class="muted small">最近 45 天内开播</span></div>
-        <div class="grid">${fresh.map(card).join('')}</div>` : ''}
+      ${hot.length ? `<div class="sec-head"><h2>本月最火</h2><span class="muted small">按近 30 天新发的集的点赞排，前 5 名</span><span class="spacer"></span><a class="small" href="#/hot?b=month">看完整榜单</a></div>
+        <div class="card"><div class="list">${hot.map((x, i) => rankRow(x, i, 'month')).join('')}</div></div>` : ''}
+      ${fresh.length ? `<div class="sec-head"><h2>新剧速递</h2><span class="muted small">最新开播的 5 部，新的在前</span></div>
+        <div class="grid five">${fresh.map(card).join('')}</div>` : ''}
       <div class="sec-head"><h2>找剧</h2></div>
       <div class="toolbar">
         <label class="search-wrap">${ic('search')}<input class="search" id="q" type="search" placeholder="搜剧名、作者、题材" aria-label="搜索剧集" value="${esc(state.q)}"></label>
@@ -455,7 +455,8 @@
         <span class="muted small">${esc(d.by)}${d.oneLine ? ` · ${esc(d.oneLine)}` : ''}</span></div>
       <div class="rank-v"><b>${fmtNum(v)}</b><span>${HOT[key][1]}</span></div></div>`;
 
-  function viewHot() {
+  function viewHot(q) {
+    if (q && HOT[q.get('b')]) state.hot = q.get('b');
     const key = HOT[state.hot] ? state.hot : 'plays';
     const list = hotList(key);
     const asOf = dramas.map(d => d.heat.asOf).filter(Boolean).sort().pop();
@@ -610,7 +611,7 @@
     const q = new URLSearchParams(qs || '');
     let title;
     if (path.startsWith('/d/')) title = viewDetail(decodeURIComponent(path.slice(3)));
-    else if (path === '/hot') title = viewHot();
+    else if (path === '/hot') title = viewHot(q);
     else if (path === '/updates') title = viewUpdates();
     else if (path === '/mine') title = viewMine();
     else if (path === '/submit') title = viewSubmit();
