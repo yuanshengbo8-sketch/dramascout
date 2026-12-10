@@ -1,0 +1,12 @@
+# RSS 文件在发布时自动生成（里面的网址取决于部署到哪）
+feed.xml
+_site/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.claude/
+# 临时的资料进度页，不发布
+_progress/
+# 更新助手的临时文件、备份和报告，不发布
+_update/

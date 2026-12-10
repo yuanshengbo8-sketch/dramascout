@@ -1,0 +1,33 @@
+name: 报更新
+description: 某部剧更新了，或者网站上的信息不对
+title: "[更新] "
+labels: ["更新"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: 剧名
+      placeholder: 例如：The Accident
+    validations:
+      required: true
+  - type: input
+    id: episode
+    attributes:
+      label: 现在更新到第几集
+      description: 不确定集数可以留空，在下面说明里写发生了什么。
+      placeholder: 例如：12
+  - type: input
+    id: date
+    attributes:
+      label: 你是哪天看到的
+      placeholder: 例如：2026-12-10
+  - type: textarea
+    id: note
+    attributes:
+      label: 补充说明
+      description: 比如完结了、停更了、第二季开播了，或者网站上哪条信息写错了。
+  - type: input
+    id: source
+    attributes:
+      label: 来源链接（选填）
+      description: 作者的抖音主页、那一集的分享链接，或者相关报道。

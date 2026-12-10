@@ -1,0 +1,43 @@
+name: 推荐新剧
+description: 推荐一部抖音创作者自己做的 AI 短剧
+title: "[新剧] "
+labels: ["新剧"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        收录的是**个人创作者或小团队**做的、发在**自己抖音账号**里的 AI 连续剧。
+        红果等平台批量上架的漫剧、搬运号和站外“全集”链接不收。
+  - type: input
+    id: title
+    attributes:
+      label: 剧名
+    validations:
+      required: true
+  - type: input
+    id: account
+    attributes:
+      label: 作者的抖音账号
+      description: 账号昵称，知道抖音号的话一起写上。
+      placeholder: 例如：锐驰电影（抖音号 Richmovie）
+    validations:
+      required: true
+  - type: input
+    id: genres
+    attributes:
+      label: 题材
+      placeholder: 例如：美高、悬疑
+  - type: input
+    id: episode
+    attributes:
+      label: 现在更新到第几集
+  - type: textarea
+    id: summary
+    attributes:
+      label: 一句话简介
+      description: 用你自己的话写，不要整段复制别处的文案。
+  - type: input
+    id: source
+    attributes:
+      label: 链接（选填）
+      description: 作者主页或某一集的分享链接，方便核实。

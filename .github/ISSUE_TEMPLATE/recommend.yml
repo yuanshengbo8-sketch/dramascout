@@ -1,0 +1,27 @@
+name: 写推荐理由
+description: 说说某部剧好看在哪，再打几个看点标签
+title: "[推荐理由] "
+labels: ["推荐理由"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: 剧名
+    validations:
+      required: true
+  - type: textarea
+    id: reasons
+    attributes:
+      label: 它好看在哪
+      description: 两三句就行，一句一条。说具体的：哪个角色、哪种剧情、哪里和别的剧不一样。尽量别剧透结局。
+      placeholder: |
+        女主遇事不躲，每集都有一次正面硬刚。
+        反转多，第三集之后节奏明显变快。
+    validations:
+      required: true
+  - type: input
+    id: highlights
+    attributes:
+      label: 看点标签
+      description: 几个短词，用顿号隔开，每个不超过 10 个字。
+      placeholder: 女主很帅、男主很帅、反转多

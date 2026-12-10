@@ -1,0 +1,44 @@
+# 每次 main 分支有改动：检查数据 → 生成 RSS → 发布到 GitHub Pages。
+# 第一次用之前，到仓库 Settings → Pages，把 Source 选成 “GitHub Actions”。
+name: 发布网站
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: 检查数据并生成 RSS
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: python tools/build.py
+      - name: 整理要发布的文件
+        run: |
+          mkdir _site
+          cp -r index.html feed.xml assets data .nojekyll _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
