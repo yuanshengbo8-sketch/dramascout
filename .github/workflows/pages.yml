@@ -40,5 +40,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # 打包好的文件要过几秒才查得到，等一下再发布，免得偶尔发布失败。
+      - name: 等打包文件就绪
+        run: sleep 30
       - id: deployment
         uses: actions/deploy-pages@v4
