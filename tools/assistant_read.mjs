@@ -117,13 +117,16 @@ try {
     const out = { id: job.id };
     try {
       out.profile = await retry(() => readProfile(job.profile, !job.col));
-      if (job.col) out.eps = await retry(() => readCol(job.col));
+      if (job.col) {
+        // 合集被作者删掉或换掉时页面会跳走：记下来，改按主页作品更新
+        try { out.eps = await retry(() => readCol(job.col)); } catch (e) { if (e instanceof Blocked) throw e; out.colGone = true; }
+      }
     } catch (e) {
       if (e instanceof Blocked) throw e;
       out.error = String(e.message || e).slice(0, 200);
     }
     await fs.writeFile(file, JSON.stringify(out, null, 1), "utf8");
-    console.log(`[${n}/${jobs.dramas.length}] ${job.title}：${out.error ? "没读成（" + out.error + "）" : "读好了" + (out.eps ? `，合集里 ${out.eps.length} 条` : "")}`);
+    console.log(`[${n}/${jobs.dramas.length}] ${job.title}：${out.error ? "没读成（" + out.error + "）" : "读好了" + (out.colGone ? "，合集打不开，按主页作品算" : "") + (out.eps ? `，合集里 ${out.eps.length} 条` : "")}`);
     await sleep(3500);
   }
   // 顺便搜几个固定的词，看看有没有新剧冒出来
@@ -156,7 +159,7 @@ try {
       if (!out.profileUrl) throw new Error("没找到作者主页");
       out.profile = await retry(() => readProfile(out.profileUrl, true));
       const flat = (t) => t.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
-      out.col = out.profile.cols.map((x) => ({ href: x.href, text: x.text, name: x.text.replace(/\s*[\d.]+[万亿]?\s*播放.*$/, "").trim() }))
+      out.col = out.profile.cols.map((x) => ({ href: x.href, text: x.text, name: (x.text.match(/《([^》]{1,30})》/)?.[1] || x.text.replace(/\s*[\d.]+[万亿]?\s*播放.*$/, "")).replace(/[：:]?\s*第[一二三四五六七八九十\d]+季.*$/, "").trim() }))
         .find((x) => flat(x.name).length >= 2 && flat(cand.text).includes(flat(x.name))) || null;
       if (out.col) out.eps = await retry(() => readCol(out.col.href));
     } catch (e) {

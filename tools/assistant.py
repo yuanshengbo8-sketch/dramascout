@@ -111,7 +111,7 @@ def author_ep(text: str) -> int | None:
         return None
     text = re.sub(r"\bEPO(?=\d)", "EP0", text, flags=re.I)  # 有的作者把 0 打成字母 O
     m = (re.search(r"第\s*([\d零一二三四五六七八九十百]+)\s*集", text) or re.search(r"\bEP\s*\.?\s*(\d+)", text, re.I)
-         or re.search(r"(?<![\d\-—~至到])([零一二三四五六七八九十百]+)集", text)
+         or re.search(r"(?<![\d\-—~至到全共第零一二三四五六七八九十百])(\d{1,3}|[零一二三四五六七八九十百]+)集", text)
          or re.search(r"(?<![A-Za-z])P(\d{1,3})(?!\d)", text) or re.search(r"》\s*(\d{1,3})(?![\d年月分.])", text))
     return cn_to_int(m.group(1)) if m else None
 
@@ -125,14 +125,16 @@ def clean_title(text: str, drama: dict, ep: int) -> str:
     t = re.split(r"#|@", text)[0]
     t = re.split(r"虚拟演绎|无不良引导|本(?:内容|片|作品|视频)(?:由|使用)|全片[由又]|出现PER", t)[0]
     for name in filter(None, [drama["title"], drama.get("aka")]):
-        t = re.sub(r"[《「]?" + re.escape(name) + r"[》」]?", " ", t, flags=re.I)
+        t = re.sub(r"《[^》]*" + re.escape(name) + r"[^》]*》|[《「]?" + re.escape(name) + r"[》」]?", " ", t, flags=re.I)
     t = re.sub(r"(全片|全集|本视频|本作品|本片)[^|｜。，,]*?(制作|生成)", " ", t)
     t = re.sub(r"第\s*[\d零一二三四五六七八九十百]+\s*集|\bEPO?\s*\.?\s*\d+(?:更新)?|(?<![A-Za-z])P\d{1,3}(?!\d)|^\s*\d{1,3}[\s:：]+|^\s*[零一二三四五六七八九十百]+集", " ", t, flags=re.I)
-    parts = [p.strip(" |｜:：—-−·「」《》[]【】()（）　") for p in re.split(r"[|｜]", t)]
+    t = re.sub(r"第\s*[一二三四五六七八九十\d]+\s*季", " ", t)
+    t = re.sub(r"[|｜]\s*\d{1,3}(?!\d)", "|", t)
+    parts = [p.strip(" ，,、|｜:：—-−·「」《》[]【】()（）　") for p in re.split(r"[|｜]", t)]
     t = next((p for p in parts if p), "")
     t = re.sub(r"\s+", " ", t)[:40].strip()
     t = t.rstrip("，,、。")
-    return t if t and not re.fullmatch(r"(?:自制|原创)\w{0,6}", t) else f"第 {ep} 集"
+    return t if t and not re.fullmatch(r"(?:自制|原创)\w{0,8}", t) else f"第 {ep} 集"
 
 
 def parse_work(text: str) -> tuple[int | None, str]:
@@ -421,6 +423,7 @@ def write_report(path: Path, today: str, notes: dict, summary: list[str]) -> Non
              links(notes["cand_ok"], lambda r: f"<li><b>《{e(r['title'])}》</b> {e(r['author'])} · {r['eps']} 集 · 普通一集 {e(show(round(r['score'])))} 赞：<a href='{e(r['url'])}' target=_blank rel=noopener>去抖音看</a></li>"),
              f"<p class=m>现在的最后一名是{e(notes['bar'])}。想收哪几部，把剧名告诉 Claude，它会看画面、写简介再加进来，同时顶掉最后一名。</p>",
              "<h2>名次变动（已自动处理）</h2>", ul(notes["swap"]),
+             "<h2>合集链接失效的剧</h2>", ul(notes["gone"]),
              "<h2>新出的集（已自动加进网站）</h2>", ul(notes["new_eps"]),
              "<h2>新的连看版、番外（已自动加进网站）</h2>", ul(notes["extras"]),
              "<h2>状态变化</h2>", ul(notes["status"]),
@@ -517,7 +520,7 @@ def main() -> int:
         s = state.get("queryStart", start)
         queries = [all_q[(s + i) % len(all_q)] for i in range(min(5, len(all_q)))]
 
-    notes = {k: [] for k in ("new_eps", "extras", "status", "heat", "older", "errors", "cols_new", "cols_old", "cand_ok", "cand_no", "swap")}
+    notes = {k: [] for k in ("new_eps", "extras", "status", "heat", "older", "errors", "cols_new", "cols_old", "cand_ok", "cand_no", "swap", "gone")}
     notes["blocked"] = notes["bar"] = ""
     jobs = {"dramas": [{"id": d["id"], "title": d["title"], "profile": d["account"]["url"].split("?")[0],
                         "col": d["url"] if col_id(d.get("url", "")) else ""} for d in targets if d["account"].get("url")],
@@ -543,6 +546,8 @@ def main() -> int:
         if out.get("error"):
             notes["errors"].append(f"《{d['title']}》：{out['error']}")
             continue
+        if out.get("colGone"):
+            notes["gone"].append(f"《{d['title']}》的合集在抖音上打不开了，网站上的链接要换（{d['url']}）")
         apply_one(d, out, today, notes)
     other_collections(db, outs, state, notes)
     fresh = {i for i, o in outs.items() if not o.get("error")}
@@ -602,7 +607,7 @@ def main() -> int:
     if notes["cand_ok"]:
         print("\n可以进来的新剧：")
         print("\n".join(f"  《{r['title']}》{r['author']}，{r['eps']} 集，普通一集 {show(round(r['score']))} 赞  {r['url']}" for r in notes["cand_ok"]))
-    for key, title in (("swap", "名次变动"), ("new_eps", "新出的集"), ("status", "状态变化")):
+    for key, title in (("swap", "名次变动"), ("gone", "合集链接失效"), ("new_eps", "新出的集"), ("status", "状态变化")):
         if notes[key]:
             print(f"\n{title}：")
             print("\n".join("  " + x for x in notes[key]))
