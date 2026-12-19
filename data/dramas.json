@@ -3403,114 +3403,6 @@
       "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
     },
     {
-      "id": "shenhai-zhixia",
-      "title": "深海之下",
-      "aka": "",
-      "creators": [
-        "脑袋空空"
-      ],
-      "account": {
-        "name": "脑袋空空",
-        "id": "89167560158",
-        "url": "https://www.douyin.com/user/MS4wLjABAAAArcVXF44ZujFxDg-uh1DG3FN4RqLM8RE-vBANNCCMdio"
-      },
-      "genres": [
-        "悬疑"
-      ],
-      "status": "连载中",
-      "premiere": "2026-10-16",
-      "schedule": "",
-      "summary": "规则怪谈式悬疑剧：每集围绕一条新规则展开，如禁止主动以暴力伤害他人、午夜时分房门关闭的客舱不得亮灯、镜子房的门禁止打开；番外01主角自称苏绫，要活下去。",
-      "platforms": [],
-      "log": [
-        {
-          "date": "2026-10-16",
-          "ep": 1,
-          "note": "首集上线",
-          "source": "https://www.douyin.com/video/7697202353790848319"
-        },
-        {
-          "date": "2026-11-17",
-          "ep": 4,
-          "note": "",
-          "source": "https://www.douyin.com/video/7708910492584119578"
-        }
-      ],
-      "sources": [
-        {
-          "title": "脑袋空空的抖音主页",
-          "url": "https://www.douyin.com/user/MS4wLjABAAAArcVXF44ZujFxDg-uh1DG3FN4RqLM8RE-vBANNCCMdio"
-        },
-        {
-          "title": "《深海之下》抖音合集",
-          "url": "https://www.douyin.com/collection/7699077092935206962"
-        }
-      ],
-      "highlights": [
-        "规则怪谈",
-        "入坑方便"
-      ],
-      "reasons": [
-        "每集围绕一条新规则展开，比如「午夜时分房门关闭的客舱不得亮灯」。",
-        "第一集 21.4 万赞，合集播放 935 万。",
-        "目前 4 集，前三集有连看版。"
-      ],
-      "url": "https://www.douyin.com/collection/7699077092935206962",
-      "episodes": [
-        {
-          "ep": 1,
-          "title": "规则二：禁止主动以暴力伤害他人",
-          "url": "https://www.douyin.com/video/7697202353790848319",
-          "date": "2026-10-16",
-          "likes": 216000
-        },
-        {
-          "ep": 2,
-          "title": "规则三：午夜客舱不得亮灯",
-          "url": "https://www.douyin.com/video/7700018134459206950",
-          "date": "2026-10-24",
-          "likes": 21000
-        },
-        {
-          "ep": 3,
-          "title": "规则四：禁止打开镜子房的门",
-          "url": "https://www.douyin.com/video/7702332762040077595",
-          "date": "2026-10-30",
-          "likes": 14000
-        },
-        {
-          "ep": 4,
-          "title": "EP04（上）这集没有新规则",
-          "url": "https://www.douyin.com/video/7708910492584119578",
-          "date": "2026-11-17",
-          "likes": 7557
-        }
-      ],
-      "extras": [
-        {
-          "title": "番外01 我叫苏绫，我要活下去",
-          "url": "https://www.douyin.com/video/7705511727059750144"
-        },
-        {
-          "title": "一阶段纯享版(EP01-03连看)",
-          "url": "https://www.douyin.com/video/7702857542061346075"
-        },
-        {
-          "title": "原创规则悬疑剧 60分钟精修纯享版 一个人吭哧吭哧做了两个月，60分钟阶段性汇总",
-          "url": "https://www.douyin.com/video/7719829279202151723"
-        }
-      ],
-      "heat": {
-        "topLikes": 216000,
-        "plays": 9677000,
-        "followers": 49000,
-        "asOf": "2026-12-20"
-      },
-      "cover": "assets/covers/shenhai-zhixia.jpg",
-      "oneLine": "每集多一条规则的悬疑剧，比如午夜客舱不得亮灯",
-      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
-    },
-    {
       "id": "yongyemen",
       "title": "永夜门",
       "aka": "",
@@ -24223,6 +24115,92 @@
       "cover": "assets/covers/yizhao-chengming.jpg",
       "oneLine": "影后被匿名账号逐条翻出成名前的旧事",
       "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 19 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "meirenpi",
+      "title": "美人皮",
+      "aka": "",
+      "creators": [
+        "马哥讲故事"
+      ],
+      "account": {
+        "name": "马哥讲故事",
+        "id": "87876999955",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAA7gziLveVxep6Uir5fnR2MaTL_Iugp65cu36WW4AmG5bw0aa1sib9_RiNZiLv54Hv"
+      },
+      "genres": [
+        "悬疑",
+        "奇幻",
+        "现实"
+      ],
+      "status": "连载中",
+      "premiere": "2026-12-17",
+      "schedule": "2026-12-17 开播，头三天每天更新一集；作者没有写固定的更新时间。",
+      "summary": "作者的介绍是：一张人皮面膜，七天绝美容颜。主播林悦靠它换来美貌，随后遭到反噬。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-12-17",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7720233280141937958"
+        },
+        {
+          "date": "2026-12-19",
+          "ep": 3,
+          "note": "",
+          "source": "https://www.douyin.com/video/7720938376492305691"
+        }
+      ],
+      "sources": [
+        {
+          "title": "马哥讲故事的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAA7gziLveVxep6Uir5fnR2MaTL_Iugp65cu36WW4AmG5bw0aa1sib9_RiNZiLv54Hv"
+        }
+      ],
+      "highlights": [
+        "人皮面膜",
+        "容貌焦虑",
+        "反噬",
+        "惊悚"
+      ],
+      "reasons": [
+        "讲一张能换来七天美貌的人皮面膜，主播林悦用了之后遭到反噬。",
+        "写实画风的惊悚故事，每集约 7 分钟；刚开播，目前只有 3 集。",
+        "第一集 14.1 万赞，第二、三集仍有 8.8 万和 9.0 万赞。"
+      ],
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "第 1 集",
+          "url": "https://www.douyin.com/video/7720233280141937958",
+          "date": "2026-12-17",
+          "likes": 141000
+        },
+        {
+          "ep": 2,
+          "title": "第 2 集",
+          "url": "https://www.douyin.com/video/7720510655048011035",
+          "date": "2026-12-18",
+          "likes": 88000
+        },
+        {
+          "ep": 3,
+          "title": "第 3 集",
+          "url": "https://www.douyin.com/video/7720938376492305691",
+          "date": "2026-12-19",
+          "likes": 90000
+        }
+      ],
+      "extras": [],
+      "heat": {
+        "topLikes": 141000,
+        "followers": 76000,
+        "asOf": "2026-12-20"
+      },
+      "cover": "assets/covers/meirenpi.jpg",
+      "oneLine": "一张人皮面膜换来七天美貌，代价是反噬",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 20 日的公开数据整理，数字是当天的；不代表每个人的口味。"
     }
   ]
 }
