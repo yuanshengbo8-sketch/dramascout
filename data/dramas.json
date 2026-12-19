@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "genres": [
     "美高",
     "欧美",
@@ -688,9 +688,9 @@
       ],
       "heat": {
         "topLikes": 154000,
-        "plays": 11793000,
+        "plays": 11803000,
         "followers": 626000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "oneLine": "被陷害封杀的篮球天才戴上面具，回高中球场一场场打回来"
     },
@@ -726,6 +726,12 @@
           "ep": 25,
           "note": "",
           "source": "https://www.douyin.com/video/7716416010256993572"
+        },
+        {
+          "date": "2026-12-12",
+          "ep": 26,
+          "note": "",
+          "source": "https://www.douyin.com/video/7718106415562296585"
         }
       ],
       "sources": [
@@ -794,7 +800,7 @@
           "title": "入世",
           "url": "https://www.douyin.com/video/7672641867095362856",
           "date": "2026-08-11",
-          "likes": 396000
+          "likes": 397000
         },
         {
           "ep": 14,
@@ -829,14 +835,14 @@
           "title": "异兽",
           "url": "https://www.douyin.com/video/7690377908375915839",
           "date": "2026-09-28",
-          "likes": 254000
+          "likes": 255000
         },
         {
           "ep": 19,
           "title": "树根",
           "url": "https://www.douyin.com/video/7693759887918058786",
           "date": "2026-10-07",
-          "likes": 231000
+          "likes": 233000
         },
         {
           "ep": 20,
@@ -850,35 +856,42 @@
           "title": "风雨欲来",
           "url": "https://www.douyin.com/video/7699514574873169193",
           "date": "2026-10-22",
-          "likes": 125000
+          "likes": 126000
         },
         {
           "ep": 22,
           "title": "黑雨",
           "url": "https://www.douyin.com/video/7704198847576165672",
           "date": "2026-11-04",
-          "likes": 82000
+          "likes": 84000
         },
         {
           "ep": 23,
           "title": "惊蛰",
           "url": "https://www.douyin.com/video/7707521545677163810",
           "date": "2026-11-13",
-          "likes": 86000
+          "likes": 87000
         },
         {
           "ep": 24,
           "title": "明灯",
           "url": "https://www.douyin.com/video/7710876603785514240",
           "date": "2026-11-22",
-          "likes": 56000
+          "likes": 57000
         },
         {
           "ep": 25,
           "title": "相变",
           "url": "https://www.douyin.com/video/7716416010256993572",
           "date": "2026-12-07",
-          "likes": 43000
+          "likes": 46000
+        },
+        {
+          "ep": 26,
+          "title": "抖音精选App独家】 （26-出土",
+          "url": "https://www.douyin.com/video/7718106415562296585",
+          "date": "2026-12-12",
+          "likes": 44000
         }
       ],
       "extras": [
@@ -893,9 +906,9 @@
       ],
       "heat": {
         "topLikes": 718000,
-        "plays": 440000000,
-        "followers": 1872000,
-        "asOf": "2026-12-10"
+        "plays": 450000000,
+        "followers": 1868000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/guixu.jpg",
       "oneLine": "从一桩失踪案和第一只巨蚁开始的末日求生，一个人做的"
@@ -967,49 +980,49 @@
           "title": "完美校园明星不为人知的一面",
           "url": "https://www.douyin.com/video/7695688530051431089",
           "date": "2026-10-12",
-          "likes": 3524000
+          "likes": 3536000
         },
         {
           "ep": 2,
           "title": "完美背后是破碎与重建",
           "url": "https://www.douyin.com/video/7697856190857167857",
           "date": "2026-10-18",
-          "likes": 829000
+          "likes": 834000
         },
         {
           "ep": 3,
           "title": "猎物马上就要上钩",
           "url": "https://www.douyin.com/video/7700205679987183205",
           "date": "2026-10-24",
-          "likes": 561000
+          "likes": 565000
         },
         {
           "ep": 4,
           "title": "新人物解锁",
           "url": "https://www.douyin.com/video/7703006700592545915",
           "date": "2026-11-01",
-          "likes": 212000
+          "likes": 217000
         },
         {
           "ep": 5,
           "title": "是表演还是真心",
           "url": "https://www.douyin.com/video/7705300431674035121",
           "date": "2026-11-07",
-          "likes": 219000
+          "likes": 224000
         },
         {
           "ep": 6,
           "title": "开启职场新副本",
           "url": "https://www.douyin.com/video/7710899653722143995",
           "date": "2026-11-22",
-          "likes": 96000
+          "likes": 103000
         },
         {
           "ep": 7,
           "title": "漂亮的玫瑰都是带刺的",
           "url": "https://www.douyin.com/video/7713532738112237307",
           "date": "2026-11-29",
-          "likes": 63000
+          "likes": 71000
         }
       ],
       "url": "https://www.douyin.com/collection/7704238266702104626",
@@ -1020,10 +1033,10 @@
         }
       ],
       "heat": {
-        "topLikes": 3524000,
-        "plays": 76814000,
-        "followers": 692000,
-        "asOf": "2026-12-10"
+        "topLikes": 3536000,
+        "plays": 79039000,
+        "followers": 691000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/shame.jpg",
       "oneLine": "私家侦探遇上美高男神，完美校园明星背后另有一面",
@@ -1345,9 +1358,9 @@
       ],
       "heat": {
         "topLikes": 1428000,
-        "plays": 41687000,
-        "followers": 193000,
-        "asOf": "2026-12-10"
+        "plays": 41726000,
+        "followers": 192000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/dongbeihua-gaoleng-xueba.jpg"
     },
@@ -2103,7 +2116,7 @@
         "topLikes": 1317000,
         "plays": 130000000,
         "followers": 838000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/huangmengou.jpg"
     },
@@ -3470,7 +3483,7 @@
           "title": "EP04（上）这集没有新规则",
           "url": "https://www.douyin.com/video/7708910492584119578",
           "date": "2026-11-17",
-          "likes": 7515
+          "likes": 7557
         }
       ],
       "extras": [
@@ -3489,9 +3502,9 @@
       ],
       "heat": {
         "topLikes": 216000,
-        "plays": 9639000,
-        "followers": 48000,
-        "asOf": "2026-12-19"
+        "plays": 9677000,
+        "followers": 49000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/shenhai-zhixia.jpg",
       "oneLine": "每集多一条规则的悬疑剧，比如午夜客舱不得亮灯",
@@ -3689,56 +3702,56 @@
           "title": "",
           "url": "https://www.douyin.com/video/7695273171037031714",
           "date": "2026-10-11",
-          "likes": 262000
+          "likes": 300000
         },
         {
           "ep": 2,
           "title": "",
           "url": "https://www.douyin.com/video/7698442803478678822",
           "date": "2026-10-20",
-          "likes": 353000
+          "likes": 387000
         },
         {
           "ep": 3,
           "title": "新的小丑",
           "url": "https://www.douyin.com/video/7701325962247507227",
           "date": "2026-10-27",
-          "likes": 79000
+          "likes": 103000
         },
         {
           "ep": 4,
           "title": "小情侣的助攻",
           "url": "https://www.douyin.com/video/7703640156502363430",
           "date": "2026-11-03",
-          "likes": 121000
+          "likes": 151000
         },
         {
           "ep": 5,
           "title": "恐怕要出意外",
           "url": "https://www.douyin.com/video/7705842149308304690",
           "date": "2026-11-09",
-          "likes": 232000
+          "likes": 267000
         },
         {
           "ep": 6,
           "title": "芊一又玩脱了",
           "url": "https://www.douyin.com/video/7706971444772736271",
           "date": "2026-11-12",
-          "likes": 243000
+          "likes": 282000
         },
         {
           "ep": 7,
           "title": "芊一都敢惹",
           "url": "https://www.douyin.com/video/7710910466242989312",
           "date": "2026-11-22",
-          "likes": 220000
+          "likes": 258000
         },
         {
           "ep": 8,
           "title": "越界",
           "url": "https://www.douyin.com/video/7713604027124174143",
           "date": "2026-11-29",
-          "likes": 262000
+          "likes": 339000
         }
       ],
       "extras": [
@@ -3749,13 +3762,17 @@
         {
           "title": "第二阶段预告",
           "url": "https://www.douyin.com/video/7708233658439634202"
+        },
+        {
+          "title": "“就算不是为我准备的 我也很喜欢”圣诞节番外篇！",
+          "url": "https://www.douyin.com/video/7717884576239996223"
         }
       ],
       "heat": {
-        "topLikes": 353000,
-        "plays": 69834000,
-        "followers": 632000,
-        "asOf": "2026-12-10"
+        "topLikes": 387000,
+        "plays": 120000000,
+        "followers": 912000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/wode-faxiao-bu-haore.jpg",
       "oneLine": "女生林芊一和发小沈汐的校园恋爱奇幻故事",
@@ -3941,7 +3958,7 @@
           "title": "第一季终章（上）",
           "url": "https://www.douyin.com/video/7699430111677877513",
           "date": "2026-10-22",
-          "likes": 7423
+          "likes": 7431
         },
         {
           "ep": 7,
@@ -3967,9 +3984,9 @@
       ],
       "heat": {
         "topLikes": 103000,
-        "plays": 10201000,
+        "plays": 10210000,
         "followers": 40000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/haojie-mori.jpg",
       "oneLine": "一个人做的丧尸末日剧，真人画风，第一季七集已完结",
@@ -4163,9 +4180,9 @@
       "extras": [],
       "heat": {
         "topLikes": 1021000,
-        "plays": 40068000,
+        "plays": 40070000,
         "followers": 75000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/dinglou-zhishang.jpg",
       "oneLine": "娱乐圈背景的女性成长故事，主角小花妹妹出事又被解约",
@@ -4315,6 +4332,12 @@
           "ep": 7,
           "note": "",
           "source": "https://www.douyin.com/video/7716814204900003110"
+        },
+        {
+          "date": "2026-12-17",
+          "ep": 8,
+          "note": "",
+          "source": "https://www.douyin.com/video/7720215789172739363"
         }
       ],
       "sources": [
@@ -4343,49 +4366,56 @@
           "title": "初见",
           "url": "https://www.douyin.com/video/7666071905723501870",
           "date": "2026-07-24",
-          "likes": 209000
+          "likes": 216000
         },
         {
           "ep": 2,
           "title": "“她”",
           "url": "https://www.douyin.com/video/7674175971733392659",
           "date": "2026-08-15",
-          "likes": 86000
+          "likes": 87000
         },
         {
           "ep": 3,
           "title": "零日",
           "url": "https://www.douyin.com/video/7679627417572429092",
           "date": "2026-08-30",
-          "likes": 587000
+          "likes": 588000
         },
         {
           "ep": 4,
           "title": "源契",
           "url": "https://www.douyin.com/video/7689143123192155434",
           "date": "2026-09-25",
-          "likes": 1062000
+          "likes": 1079000
         },
         {
           "ep": 5,
           "title": "未来之路",
           "url": "https://www.douyin.com/video/7697584940656938276",
           "date": "2026-10-17",
-          "likes": 246000
+          "likes": 253000
         },
         {
           "ep": 6,
           "title": "云海启航",
           "url": "https://www.douyin.com/video/7705302644448972070",
           "date": "2026-11-07",
-          "likes": 98000
+          "likes": 103000
         },
         {
           "ep": 7,
           "title": "异种决斗",
           "url": "https://www.douyin.com/video/7716814204900003110",
           "date": "2026-12-08",
-          "likes": 15000
+          "likes": 22000
+        },
+        {
+          "ep": 8,
+          "title": "余生所系",
+          "url": "https://www.douyin.com/video/7720215789172739363",
+          "date": "2026-12-17",
+          "likes": 21000
         }
       ],
       "extras": [
@@ -4399,10 +4429,10 @@
         }
       ],
       "heat": {
-        "topLikes": 1062000,
-        "plays": 59139000,
-        "followers": 324000,
-        "asOf": "2026-12-10"
+        "topLikes": 1079000,
+        "plays": 61109000,
+        "followers": 329000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/yizhong-jiyuan.jpg",
       "oneLine": "灾变后生物异变，少年林烬带着刀盾狗和白泽去闯赋能者考核",
@@ -4889,7 +4919,7 @@
           "title": "番茄炒蛋是放盐还是放糖",
           "url": "https://www.douyin.com/video/7696489940930071850",
           "date": "2026-10-14",
-          "likes": 8043
+          "likes": 8047
         },
         {
           "ep": 26,
@@ -4903,7 +4933,7 @@
           "title": "尴尬的见家长环节",
           "url": "https://www.douyin.com/video/7699015626152594726",
           "date": "2026-10-21",
-          "likes": 6515
+          "likes": 6520
         },
         {
           "ep": 28,
@@ -4917,14 +4947,14 @@
           "title": "第 29 集",
           "url": "https://www.douyin.com/video/7702482005652442431",
           "date": "2026-10-30",
-          "likes": 2847
+          "likes": 2852
         },
         {
           "ep": 30,
           "title": "老爸要成富二代？",
           "url": "https://www.douyin.com/video/7704656262130109739",
           "date": "2026-11-05",
-          "likes": 9414
+          "likes": 9418
         }
       ],
       "extras": [
@@ -4939,9 +4969,9 @@
       ],
       "heat": {
         "topLikes": 292000,
-        "plays": 54839000,
-        "followers": 178000,
-        "asOf": "2026-12-19"
+        "plays": 54842000,
+        "followers": 179000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/quanjia-daichuli.jpg",
       "oneLine": "一个人做的家庭喜剧，催婚相亲闹完，全家又去了日本",
@@ -5095,7 +5125,7 @@
         "topLikes": 424000,
         "plays": 10734000,
         "followers": 223000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/off-limits.jpg",
       "oneLine": "重组家庭里多了个新哥哥，两个人越走越近",
@@ -6138,7 +6168,7 @@
         "日韩风",
         "奇幻"
       ],
-      "status": "连载中",
+      "status": "久未更新",
       "premiere": "2026-09-24",
       "schedule": "10 月 18 日第 3 集之后还没有新一集；作者发过「第一季 1-3 合集」",
       "summary": "当过女拳王的重庆幺妹，穿越成了韩国女团里总被欺负的爱豆，看她怎么破局。作者说这是一个关于女性成长的群像故事。",
@@ -6185,21 +6215,21 @@
           "title": "重庆幺妹穿成韩国女团成员",
           "url": "https://www.douyin.com/video/7689035346838850879",
           "date": "2026-09-24",
-          "likes": 593000
+          "likes": 595000
         },
         {
           "ep": 2,
           "title": "拳王来整顿韩娱了",
           "url": "https://www.douyin.com/video/7693771563396648238",
           "date": "2026-10-07",
-          "likes": 150000
+          "likes": 151000
         },
         {
           "ep": 3,
           "title": "惹我？你踢到钢板了",
           "url": "https://www.douyin.com/video/7697741087804263721",
           "date": "2026-10-18",
-          "likes": 86000
+          "likes": 87000
         }
       ],
       "extras": [
@@ -6217,10 +6247,10 @@
         }
       ],
       "heat": {
-        "topLikes": 593000,
-        "plays": 16040000,
-        "followers": 1877000,
-        "asOf": "2026-12-10"
+        "topLikes": 595000,
+        "plays": 16171000,
+        "followers": 1873000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/quanli-zhixia.jpg",
       "oneLine": "当过女拳王的重庆幺妹，穿成了被欺负的韩国女团爱豆",
@@ -7239,6 +7269,12 @@
           "ep": 15,
           "note": "",
           "source": "https://www.douyin.com/video/7720827142350654774"
+        },
+        {
+          "date": "2026-12-20",
+          "ep": 16,
+          "note": "",
+          "source": "https://www.douyin.com/video/7721119738847382793"
         }
       ],
       "sources": [
@@ -7275,7 +7311,7 @@
           "title": "给你一颗糖",
           "url": "https://www.douyin.com/video/7707463108092054799",
           "date": "2026-11-13",
-          "likes": 80000
+          "likes": 81000
         },
         {
           "ep": 3,
@@ -7289,7 +7325,7 @@
           "title": "这回听狗的",
           "url": "https://www.douyin.com/video/7709208934770347327",
           "date": "2026-11-18",
-          "likes": 63000
+          "likes": 64000
         },
         {
           "ep": 5,
@@ -7338,35 +7374,42 @@
           "title": "地狱不空，誓不成佛",
           "url": "https://www.douyin.com/video/7719526459055918399",
           "date": "2026-12-15",
-          "likes": 5428
+          "likes": 5671
         },
         {
           "ep": 12,
           "title": "真假鸟老板",
           "url": "https://www.douyin.com/video/7719901370744147251",
           "date": "2026-12-16",
-          "likes": 8152
+          "likes": 8482
         },
         {
           "ep": 13,
           "title": "吃这边，干净",
           "url": "https://www.douyin.com/video/7720267184412298515",
           "date": "2026-12-17",
-          "likes": 4768
+          "likes": 5046
         },
         {
           "ep": 14,
           "title": "我闺女才二十六",
           "url": "https://www.douyin.com/video/7720416877519965482",
           "date": "2026-12-18",
-          "likes": 3985
+          "likes": 4131
         },
         {
           "ep": 15,
           "title": "您受累，抬一下",
           "url": "https://www.douyin.com/video/7720827142350654774",
           "date": "2026-12-19",
-          "likes": 3340
+          "likes": 8952
+        },
+        {
+          "ep": 16,
+          "title": "水里那个我，先动了",
+          "url": "https://www.douyin.com/video/7721119738847382793",
+          "date": "2026-12-20",
+          "likes": 105
         }
       ],
       "extras": [
@@ -7377,9 +7420,9 @@
       ],
       "heat": {
         "topLikes": 274000,
-        "plays": 19479000,
-        "followers": 158000,
-        "asOf": "2026-12-19"
+        "plays": 20266000,
+        "followers": 159000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/bie-chaichuan-tamen.jpg",
       "oneLine": "作者自称「都市规则怪谈惊悚剧集」，每集一个标题，如《猪妞》《给你一颗糖》",
@@ -7594,7 +7637,7 @@
           "title": "落入圈套",
           "url": "https://www.douyin.com/video/7690887210110831923",
           "date": "2026-09-29",
-          "likes": 30000
+          "likes": 31000
         },
         {
           "ep": 7,
@@ -7755,7 +7798,7 @@
           "title": "谁入了谁的局",
           "url": "https://www.douyin.com/video/7713892790639365410",
           "date": "2026-11-30",
-          "likes": 21000
+          "likes": 22000
         },
         {
           "ep": 31,
@@ -7776,7 +7819,7 @@
           "title": "初雪之夜",
           "url": "https://www.douyin.com/video/7719468671621532954",
           "date": "2026-12-15",
-          "likes": 11000
+          "likes": 12000
         },
         {
           "ep": 34,
@@ -7794,9 +7837,9 @@
       ],
       "heat": {
         "topLikes": 160000,
-        "plays": 32676000,
+        "plays": 32879000,
         "followers": 118000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/di-qi-xi.jpg",
       "oneLine": "韩文剧名《제7석》的自制短剧，从「掉下来的女孩」讲起，牵出财阀的游戏和旧案",
@@ -8115,9 +8158,9 @@
       "extras": [],
       "heat": {
         "topLikes": 168000,
-        "plays": 21853000,
+        "plays": 21862000,
         "followers": 132000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/zaoshen-jihua.jpg",
       "oneLine": "原创末日丧尸故事，有 2033 年的「异变者」篇章，后续还有东瀛篇和半岛篇",
@@ -8350,7 +8393,7 @@
       "heat": {
         "topLikes": 107000,
         "followers": 20000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/hunchuan-siduitou.jpg",
       "oneLine": "魂穿死对头：为了报复他，帮他立了个「新人设」",
@@ -8934,7 +8977,7 @@
           "title": "第二季第一集",
           "url": "https://www.douyin.com/video/7667060441373265162",
           "date": "2026-07-27",
-          "likes": 7231
+          "likes": 7232
         },
         {
           "ep": 6,
@@ -8955,7 +8998,7 @@
           "title": "第二季第四集：华夏队遭遇重大危机",
           "url": "https://www.douyin.com/video/7671580575135714598",
           "date": "2026-08-08",
-          "likes": 20000
+          "likes": 19000
         },
         {
           "ep": 9,
@@ -9009,9 +9052,9 @@
       ],
       "heat": {
         "topLikes": 116000,
-        "plays": 14075000,
+        "plays": 14076000,
         "followers": 216000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/tibuxi-nanlan.jpg",
       "oneLine": "江宁从替补席打起的篮球故事，第二季是华夏队对米国队的中美大战",
@@ -9190,35 +9233,35 @@
           "title": "pandor2",
           "url": "https://www.douyin.com/video/7695242147661942079",
           "date": "2026-10-11",
-          "likes": 350000
+          "likes": 351000
         },
         {
           "ep": 3,
           "title": "Pandora（第3集）",
           "url": "https://www.douyin.com/video/7697547964532755766",
           "date": "2026-10-17",
-          "likes": 344000
+          "likes": 350000
         },
         {
           "ep": 4,
           "title": "Pandora 4",
           "url": "https://www.douyin.com/video/7699787159955377448",
           "date": "2026-10-23",
-          "likes": 136000
+          "likes": 138000
         },
         {
           "ep": 5,
           "title": "pandas5：英雄的温顺",
           "url": "https://www.douyin.com/video/7701625824260181298",
           "date": "2026-10-28",
-          "likes": 79000
+          "likes": 80000
         },
         {
           "ep": 6,
           "title": "Pandora6",
           "url": "https://www.douyin.com/video/7708345396308757770",
           "date": "2026-11-15",
-          "likes": 37000
+          "likes": 39000
         }
       ],
       "extras": [
@@ -9228,9 +9271,9 @@
         }
       ],
       "heat": {
-        "topLikes": 350000,
-        "followers": 133000,
-        "asOf": "2026-12-10"
+        "topLikes": 351000,
+        "followers": 134000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/pandora.jpg",
       "oneLine": "一个人写和制作的 bg 向故事，作者只给了标签：小丑、反派、掉马、忠犬",
@@ -9789,7 +9832,7 @@
           "title": "",
           "url": "https://www.douyin.com/video/7715069525619739944",
           "date": "2026-12-03",
-          "likes": 14000
+          "likes": 15000
         },
         {
           "ep": 4,
@@ -9814,8 +9857,8 @@
       ],
       "heat": {
         "topLikes": 150000,
-        "followers": 31000,
-        "asOf": "2026-12-19"
+        "followers": 32000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/heixiang-wuyan.jpg",
       "oneLine": "作者没写剧情，只标注「本故事纯属虚构，内含微恐元素」，目前 5 集",
@@ -9895,7 +9938,7 @@
           "title": "",
           "url": "https://www.douyin.com/video/7701746994548722978",
           "date": "2026-10-28",
-          "likes": 8936
+          "likes": 8941
         },
         {
           "ep": 4,
@@ -9923,7 +9966,7 @@
           "title": "",
           "url": "https://www.douyin.com/video/7704027983920565519",
           "date": "2026-11-04",
-          "likes": 212000
+          "likes": 211000
         },
         {
           "ep": 8,
@@ -9986,10 +10029,10 @@
         }
       ],
       "heat": {
-        "topLikes": 212000,
-        "plays": 15495000,
-        "followers": 1299000,
-        "asOf": "2026-12-19"
+        "topLikes": 211000,
+        "plays": 15507000,
+        "followers": 1300000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/huixie.jpg",
       "oneLine": "作者称为「自制 AI 微恐短剧」，共 14 集，另有一条完整版",
@@ -10270,6 +10313,12 @@
           "ep": 19,
           "note": "",
           "source": "https://www.douyin.com/video/7717978393429527808"
+        },
+        {
+          "date": "2026-12-18",
+          "ep": 20,
+          "note": "",
+          "source": "https://www.douyin.com/video/7720658308360686911"
         }
       ],
       "sources": [
@@ -10427,6 +10476,13 @@
           "url": "https://www.douyin.com/video/7717978393429527808",
           "date": "2026-12-11",
           "likes": 11000
+        },
+        {
+          "ep": 20,
+          "title": "幻觉",
+          "url": "https://www.douyin.com/video/7720658308360686911",
+          "date": "2026-12-18",
+          "likes": 3164
         }
       ],
       "extras": [
@@ -10437,9 +10493,9 @@
       ],
       "heat": {
         "topLikes": 264000,
-        "plays": 36861000,
+        "plays": 37005000,
         "followers": 244000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/shitu.jpg",
       "oneLine": "全球怪病蔓延、城市封锁，一个上班族抢到唯一没停运的列车车票",
@@ -10998,21 +11054,21 @@
           "title": "",
           "url": "https://www.douyin.com/video/7662314659604663586",
           "date": "2026-07-14",
-          "likes": 62000
+          "likes": 63000
         },
         {
           "ep": 2,
           "title": "",
           "url": "https://www.douyin.com/video/7663477856319704339",
           "date": "2026-07-17",
-          "likes": 17000
+          "likes": 18000
         },
         {
           "ep": 3,
           "title": "",
           "url": "https://www.douyin.com/video/7664451319373122842",
           "date": "2026-07-20",
-          "likes": 81000
+          "likes": 82000
         },
         {
           "ep": 4,
@@ -11152,7 +11208,7 @@
           "title": "第八案：引蛇出洞",
           "url": "https://www.douyin.com/video/7719834066438130953",
           "date": "2026-12-16",
-          "likes": 8799
+          "likes": 9212
         }
       ],
       "extras": [
@@ -11164,7 +11220,7 @@
       "heat": {
         "topLikes": 280000,
         "followers": 244000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/moying-zhuixiong.jpg",
       "oneLine": "漫画师三年前画的一章，作案手法和埋尸地点和三年后的凶案高度吻合",
@@ -11230,22 +11286,22 @@
           "title": "第九次攻略男主失败，我转头攻略系统",
           "url": "https://www.douyin.com/video/7683460635304168730",
           "date": "2026-09-09",
-          "likes": 154000
+          "likes": 155000
         },
         {
           "ep": 2,
           "title": "这难道就是爱情的苦吗？",
           "url": "https://www.douyin.com/video/7686788655842659634",
           "date": "2026-09-18",
-          "likes": 219000
+          "likes": 220000
         }
       ],
       "extras": [],
       "heat": {
-        "topLikes": 219000,
-        "plays": 6079000,
-        "followers": 207000,
-        "asOf": "2026-12-10"
+        "topLikes": 220000,
+        "plays": 6131000,
+        "followers": 246000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/tongzi-ailian.jpg",
       "oneLine": "第九次攻略男主失败后，她转头去攻略系统",
@@ -11652,14 +11708,14 @@
           "title": "EP03",
           "url": "https://www.douyin.com/video/7710994259042593195",
           "date": "2026-11-22",
-          "likes": 9208
+          "likes": 9217
         },
         {
           "ep": 4,
           "title": "EP04",
           "url": "https://www.douyin.com/video/7713909957518958291",
           "date": "2026-11-30",
-          "likes": 7072
+          "likes": 7095
         }
       ],
       "extras": [
@@ -11674,9 +11730,9 @@
       ],
       "heat": {
         "topLikes": 210000,
-        "plays": 19739000,
+        "plays": 21504000,
         "followers": 59000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/yueguang-zhixia.jpg",
       "oneLine": "异乡少女随再婚的妈妈住进古堡，继兄是吸血鬼，还要遵守怪异规则",
@@ -12476,9 +12532,9 @@
       "extras": [],
       "heat": {
         "topLikes": 250000,
-        "plays": 10963000,
+        "plays": 10964000,
         "followers": 292000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/aoshu-zhi-zei.jpg",
       "oneLine": "原创西幻 CG 动画，目前 3 集",
@@ -12609,6 +12665,12 @@
           "ep": 22,
           "note": "",
           "source": "https://www.douyin.com/video/7716407143737462057"
+        },
+        {
+          "date": "2026-12-19",
+          "ep": 23,
+          "note": "",
+          "source": "https://www.douyin.com/video/7720900554481880361"
         }
       ],
       "sources": [
@@ -12633,154 +12695,161 @@
           "title": "",
           "url": "https://www.douyin.com/video/7694553159812926735",
           "date": "2026-10-09",
-          "likes": 52000
+          "likes": 65000
         },
         {
           "ep": 2,
           "title": "",
           "url": "https://www.douyin.com/video/7694977444973006106",
           "date": "2026-10-10",
-          "likes": 70000
+          "likes": 74000
         },
         {
           "ep": 3,
           "title": "",
           "url": "https://www.douyin.com/video/7695376106391604490",
           "date": "2026-10-11",
-          "likes": 23000
+          "likes": 25000
         },
         {
           "ep": 4,
           "title": "",
           "url": "https://www.douyin.com/video/7696065032605551915",
           "date": "2026-10-13",
-          "likes": 32000
+          "likes": 36000
         },
         {
           "ep": 5,
           "title": "",
           "url": "https://www.douyin.com/video/7696777592841473330",
           "date": "2026-10-15",
-          "likes": 74000
+          "likes": 78000
         },
         {
           "ep": 6,
           "title": "",
           "url": "https://www.douyin.com/video/7697554495454154003",
           "date": "2026-10-17",
-          "likes": 111000
+          "likes": 125000
         },
         {
           "ep": 7,
           "title": "",
           "url": "https://www.douyin.com/video/7698319823477984539",
           "date": "2026-10-19",
-          "likes": 51000
+          "likes": 54000
         },
         {
           "ep": 8,
           "title": "",
           "url": "https://www.douyin.com/video/7699405736463338762",
           "date": "2026-10-22",
-          "likes": 75000
+          "likes": 84000
         },
         {
           "ep": 9,
           "title": "",
           "url": "https://www.douyin.com/video/7700171647294197018",
           "date": "2026-10-24",
-          "likes": 48000
+          "likes": 51000
         },
         {
           "ep": 10,
           "title": "",
           "url": "https://www.douyin.com/video/7700479009565576490",
           "date": "2026-10-25",
-          "likes": 33000
+          "likes": 35000
         },
         {
           "ep": 11,
           "title": "",
           "url": "https://www.douyin.com/video/7701240255612996899",
           "date": "2026-10-27",
-          "likes": 17000
+          "likes": 19000
         },
         {
           "ep": 12,
           "title": "",
           "url": "https://www.douyin.com/video/7702019949560073472",
           "date": "2026-10-29",
-          "likes": 38000
+          "likes": 42000
         },
         {
           "ep": 13,
           "title": "",
           "url": "https://www.douyin.com/video/7702779387048889600",
           "date": "2026-10-31",
-          "likes": 92000
+          "likes": 96000
         },
         {
           "ep": 14,
           "title": "",
           "url": "https://www.douyin.com/video/7703903496113753379",
           "date": "2026-11-03",
-          "likes": 25000
+          "likes": 27000
         },
         {
           "ep": 15,
           "title": "",
           "url": "https://www.douyin.com/video/7704981731203419418",
           "date": "2026-11-06",
-          "likes": 18000
+          "likes": 20000
         },
         {
           "ep": 16,
           "title": "",
           "url": "https://www.douyin.com/video/7707104359703694643",
           "date": "2026-11-12",
-          "likes": 8888
+          "likes": 18000
         },
         {
           "ep": 17,
           "title": "",
           "url": "https://www.douyin.com/video/7708342961070755123",
           "date": "2026-11-15",
-          "likes": 23000
+          "likes": 43000
         },
         {
           "ep": 18,
           "title": "",
           "url": "https://www.douyin.com/video/7709099832387833130",
           "date": "2026-11-17",
-          "likes": 16000
+          "likes": 21000
         },
         {
           "ep": 19,
           "title": "",
           "url": "https://www.douyin.com/video/7710200342167751946",
           "date": "2026-11-20",
-          "likes": 38000
+          "likes": 46000
         },
         {
           "ep": 20,
           "title": "",
           "url": "https://www.douyin.com/video/7711678091646537010",
           "date": "2026-11-24",
-          "likes": 29000
+          "likes": 44000
         },
         {
           "ep": 21,
           "title": "",
           "url": "https://www.douyin.com/video/7713843219326405926",
           "date": "2026-11-30",
-          "likes": 14000
+          "likes": 17000
         },
         {
           "ep": 22,
           "title": "",
           "url": "https://www.douyin.com/video/7716407143737462057",
           "date": "2026-12-07",
-          "likes": 18000
+          "likes": 26000
+        },
+        {
+          "ep": 23,
+          "title": "自制动画 3」三人误闯神秘森林，被猿人活捉，竟揭开了几十年前的诡异往事！",
+          "url": "https://www.douyin.com/video/7720900554481880361",
+          "date": "2026-12-19",
+          "likes": 2713
         }
       ],
       "extras": [
@@ -12818,9 +12887,9 @@
         }
       ],
       "heat": {
-        "topLikes": 147000,
-        "followers": 1054000,
-        "asOf": "2026-12-10"
+        "topLikes": 125000,
+        "followers": 1169000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/zhenlongding.jpg",
       "oneLine": "自制国风 AI 动画：祖坟藏秘密，纸人替活人受煞，后面还有九龙港篇",
@@ -13037,7 +13106,7 @@
           "title": "第二季EP06",
           "url": "https://www.douyin.com/video/7720530694014897408",
           "date": "2026-12-18",
-          "likes": 12000
+          "likes": 15000
         }
       ],
       "extras": [
@@ -13053,7 +13122,7 @@
       "heat": {
         "topLikes": 311000,
         "followers": 153000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/liangzhi-mao.jpg",
       "oneLine": "团团和阿梨是两只猫变成的少女，陈屿带着她们四处出行",
@@ -13121,22 +13190,22 @@
           "title": "我的心已经等你几千年",
           "url": "https://www.douyin.com/video/7710520993998982442",
           "date": "2026-11-21",
-          "likes": 356000
+          "likes": 384000
         },
         {
           "ep": 2,
           "title": "凭什么，让我一个人记了千年",
           "url": "https://www.douyin.com/video/7713050145755041034",
           "date": "2026-11-28",
-          "likes": 82000
+          "likes": 90000
         }
       ],
       "extras": [],
       "heat": {
-        "topLikes": 356000,
-        "plays": 8277000,
-        "followers": 67000,
-        "asOf": "2026-12-10"
+        "topLikes": 384000,
+        "plays": 9547000,
+        "followers": 74000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/dayao.jpg",
       "oneLine": "妖怪早就混在人间上班、交房租，管它们的是不挂牌的「妖管局」",
@@ -13204,7 +13273,7 @@
           "title": "我是顶级杀手，却多了个洋人妹妹",
           "url": "https://www.douyin.com/video/7682196601162550547",
           "date": "2026-09-06",
-          "likes": 223000
+          "likes": 225000
         },
         {
           "ep": 2,
@@ -13218,98 +13287,98 @@
           "title": "第一次带妹妹执行任务（加长修改版）",
           "url": "https://www.douyin.com/video/7685151441685712170",
           "date": "2026-09-14",
-          "likes": 67000
+          "likes": 68000
         },
         {
           "ep": 4,
           "title": "洋妹妹被悬赏？",
           "url": "https://www.douyin.com/video/7686595590129519887",
           "date": "2026-09-18",
-          "likes": 187000
+          "likes": 188000
         },
         {
           "ep": 5,
           "title": "继妹开始怀疑我是杀手",
           "url": "https://www.douyin.com/video/7688935507589401883",
           "date": "2026-09-24",
-          "likes": 88000
+          "likes": 89000
         },
         {
           "ep": 6,
           "title": "哥哥暴露身份？",
           "url": "https://www.douyin.com/video/7690536825152195890",
           "date": "2026-09-28",
-          "likes": 422000
+          "likes": 425000
         },
         {
           "ep": 7,
           "title": "杀手哥哥坦白局",
           "url": "https://www.douyin.com/video/7691525433753455912",
           "date": "2026-10-01",
-          "likes": 382000
+          "likes": 384000
         },
         {
           "ep": 8,
           "title": "哥哥身世逐渐揭晓",
           "url": "https://www.douyin.com/video/7692976970891627818",
           "date": "2026-10-05",
-          "likes": 439000
+          "likes": 441000
         },
         {
           "ep": 9,
           "title": "渡鸦计划完全暴露",
           "url": "https://www.douyin.com/video/7694796852184616211",
           "date": "2026-10-10",
-          "likes": 252000
+          "likes": 255000
         },
         {
           "ep": 10,
           "title": "悬赏危机暂时解除",
           "url": "https://www.douyin.com/video/7697211718459526400",
           "date": "2026-10-16",
-          "likes": 149000
+          "likes": 151000
         },
         {
           "ep": 11,
           "title": "贾思敏生父身份曝光",
           "url": "https://www.douyin.com/video/7698886719076142386",
           "date": "2026-10-21",
-          "likes": 151000
+          "likes": 153000
         },
         {
           "ep": 12,
           "title": "继妹悬赏金额加码",
           "url": "https://www.douyin.com/video/7700848084150013193",
           "date": "2026-10-26",
-          "likes": 110000
+          "likes": 112000
         },
         {
           "ep": 13,
           "title": "哥哥曾经的搭档成赏金猎人",
           "url": "https://www.douyin.com/video/7703545621575208202",
           "date": "2026-11-02",
-          "likes": 122000
+          "likes": 124000
         },
         {
           "ep": 14,
           "title": "最强大脑贾思敏的学习能力",
           "url": "https://www.douyin.com/video/7705716412760820992",
           "date": "2026-11-08",
-          "likes": 104000
+          "likes": 107000
         },
         {
           "ep": 15,
           "title": "内鬼另有其人？",
           "url": "https://www.douyin.com/video/7708349749253901568",
           "date": "2026-11-15",
-          "likes": 211000
+          "likes": 216000
         },
         {
           "ep": 16,
           "title": "阿寺身份反转，内鬼暴露",
           "url": "https://www.douyin.com/video/7710604119689481482",
           "date": "2026-11-21",
-          "likes": 87000
+          "likes": 90000
         }
       ],
       "extras": [
@@ -13331,10 +13400,10 @@
         }
       ],
       "heat": {
-        "topLikes": 439000,
-        "plays": 68397000,
-        "followers": 766000,
-        "asOf": "2026-12-10"
+        "topLikes": 441000,
+        "plays": 69472000,
+        "followers": 778000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/dingji-shashou-daimei.jpg",
       "oneLine": "「世界最顶级的杀手」多了个洋人继妹，一边带妹一边应付悬赏",
@@ -13564,7 +13633,7 @@
           "title": "",
           "url": "https://www.douyin.com/video/7711194177333218560",
           "date": "2026-11-23",
-          "likes": 4980
+          "likes": 5008
         }
       ],
       "extras": [
@@ -13575,9 +13644,9 @@
       ],
       "heat": {
         "topLikes": 245000,
-        "plays": 18103000,
+        "plays": 18129000,
         "followers": 93000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/kung-fu-girl.jpg",
       "oneLine": "校园故事：女主不怕校霸，又有人莫名叫她「表妹」",
@@ -13811,14 +13880,14 @@
           "title": "十五年前的废校",
           "url": "https://www.douyin.com/video/7690978313665400118",
           "date": "2026-09-29",
-          "likes": 6762
+          "likes": 6763
         },
         {
           "ep": 7,
           "title": "查个旧账，差点把自己查没了",
           "url": "https://www.douyin.com/video/7693190212414917923",
           "date": "2026-10-05",
-          "likes": 4785
+          "likes": 4783
         }
       ],
       "extras": [
@@ -13829,9 +13898,9 @@
       ],
       "heat": {
         "topLikes": 760000,
-        "plays": 53992000,
-        "followers": 95000,
-        "asOf": "2026-12-19"
+        "plays": 53995000,
+        "followers": 94000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/quancun-zhuang-sangshi.jpg",
       "oneLine": "全村都在装丧尸，规矩是「活人一律不准像活人」",
@@ -14189,7 +14258,7 @@
           "title": "",
           "url": "https://www.douyin.com/video/7674963638461095161",
           "date": "2026-08-17",
-          "likes": 339000
+          "likes": 341000
         },
         {
           "ep": 2,
@@ -14203,28 +14272,28 @@
           "title": "",
           "url": "https://www.douyin.com/video/7677624871669051249",
           "date": "2026-08-24",
-          "likes": 183000
+          "likes": 184000
         },
         {
           "ep": 4,
           "title": "",
           "url": "https://www.douyin.com/video/7678654371135265467",
           "date": "2026-08-27",
-          "likes": 216000
+          "likes": 217000
         },
         {
           "ep": 5,
           "title": "",
           "url": "https://www.douyin.com/video/7679786760994610043",
           "date": "2026-08-30",
-          "likes": 1001000
+          "likes": 1003000
         },
         {
           "ep": 6,
           "title": "",
           "url": "https://www.douyin.com/video/7680894467406276837",
           "date": "2026-09-02",
-          "likes": 170000
+          "likes": 171000
         },
         {
           "ep": 7,
@@ -14245,14 +14314,14 @@
           "title": "",
           "url": "https://www.douyin.com/video/7685712518098039674",
           "date": "2026-09-15",
-          "likes": 311000
+          "likes": 312000
         },
         {
           "ep": 10,
           "title": "",
           "url": "https://www.douyin.com/video/7687214086904145786",
           "date": "2026-09-19",
-          "likes": 272000
+          "likes": 273000
         },
         {
           "ep": 11,
@@ -14266,21 +14335,21 @@
           "title": "",
           "url": "https://www.douyin.com/video/7689806353468563065",
           "date": "2026-09-26",
-          "likes": 190000
+          "likes": 191000
         },
         {
           "ep": 13,
           "title": "",
           "url": "https://www.douyin.com/video/7690600091569416123",
           "date": "2026-09-28",
-          "likes": 180000
+          "likes": 181000
         },
         {
           "ep": 14,
           "title": "",
           "url": "https://www.douyin.com/video/7692410507898473338",
           "date": "2026-10-03",
-          "likes": 195000
+          "likes": 196000
         },
         {
           "ep": 15,
@@ -14301,50 +14370,50 @@
           "title": "",
           "url": "https://www.douyin.com/video/7698667385088211579",
           "date": "2026-10-20",
-          "likes": 136000
+          "likes": 137000
         },
         {
           "ep": 18,
           "title": "",
           "url": "https://www.douyin.com/video/7700955565397161145",
           "date": "2026-10-26",
-          "likes": 167000
+          "likes": 168000
         },
         {
           "ep": 19,
           "title": "",
           "url": "https://www.douyin.com/video/7703401383600765819",
           "date": "2026-11-02",
-          "likes": 104000
+          "likes": 105000
         },
         {
           "ep": 20,
           "title": "",
           "url": "https://www.douyin.com/video/7704942772398610249",
           "date": "2026-11-06",
-          "likes": 100000
+          "likes": 101000
         },
         {
           "ep": 21,
           "title": "",
           "url": "https://www.douyin.com/video/7706842602713496561",
           "date": "2026-11-11",
-          "likes": 105000
+          "likes": 107000
         },
         {
           "ep": 22,
           "title": "",
           "url": "https://www.douyin.com/video/7713532483900770298",
           "date": "2026-11-29",
-          "likes": 128000
+          "likes": 134000
         }
       ],
       "extras": [],
       "heat": {
-        "topLikes": 1001000,
-        "plays": 160000000,
-        "followers": 789000,
-        "asOf": "2026-12-10"
+        "topLikes": 1003000,
+        "plays": 170000000,
+        "followers": 791000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/nova.jpg",
       "oneLine": "把闺蜜捧成世一 idol 却被她夺去一切，重生在西南山村，要把一切拿回来",
@@ -14587,14 +14656,14 @@
           "title": "步入高中生活也快三个月了，我们几个的关系也在开始慢慢变化...",
           "url": "https://www.douyin.com/video/7719405267984665871",
           "date": "2026-12-15",
-          "likes": 23000
+          "likes": 24000
         },
         {
           "ep": 9,
           "title": "在我跟发小上高中的第一百一十三天里，我以为大家都忘记了我生日，但没想到……其实有",
           "url": "https://www.douyin.com/video/7720519117236636966",
           "date": "2026-12-18",
-          "likes": 18000
+          "likes": 21000
         }
       ],
       "extras": [
@@ -14605,9 +14674,9 @@
       ],
       "heat": {
         "topLikes": 184000,
-        "plays": 38882000,
+        "plays": 39296000,
         "followers": 178000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/wode-xuesheng-shidai.jpg",
       "oneLine": "高二刚开学，发小帮我追一见钟情的女神，我以为的情敌却转学过来了",
@@ -15239,7 +15308,7 @@
           "title": "第五集",
           "url": "https://www.douyin.com/video/7699832288032443699",
           "date": "2026-10-23",
-          "likes": 7829
+          "likes": 7842
         }
       ],
       "extras": [
@@ -15250,9 +15319,9 @@
       ],
       "heat": {
         "topLikes": 48000,
-        "plays": 11092000,
+        "plays": 11112000,
         "followers": 878000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/yichang-zhiwai.jpg",
       "oneLine": "作者称为「原创怪谈悬疑剧」，和《雨夜之下》是同一位作者，目前 5 集",
@@ -15343,7 +15412,7 @@
           "title": "",
           "url": "https://www.douyin.com/video/7697126413728967333",
           "date": "2026-10-16",
-          "likes": 8352
+          "likes": 8354
         }
       ],
       "extras": [
@@ -15359,7 +15428,7 @@
       "heat": {
         "topLikes": 195000,
         "followers": 23000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/wuli-mixin.jpg",
       "oneLine": "粤语 AI 漫剧：和我有露水情缘的男人，竟然是我素未谋面的老公",
@@ -15830,7 +15899,7 @@
         "古风",
         "奇幻"
       ],
-      "status": "久未更新",
+      "status": "连载中",
       "premiere": "2026-06-16",
       "schedule": "2026-11-18 发布《小江湖》下一集预告，称很快就来",
       "summary": "虫虫 x 武侠小故事，每话一个小故事（第01话 爸爸去哪儿、第02话 刀和小番茄、第03话 白头发的少女、第04话 爸爸的计划）；作者没写详细剧情。",
@@ -15847,6 +15916,12 @@
           "ep": 4,
           "note": "",
           "source": "https://www.douyin.com/video/7668604622747077934"
+        },
+        {
+          "date": "2026-12-11",
+          "ep": 5,
+          "note": "",
+          "source": "https://www.douyin.com/video/7717936690999889193"
         }
       ],
       "sources": [
@@ -15898,6 +15973,13 @@
           "url": "https://www.douyin.com/video/7668604622747077934",
           "date": "2026-07-31",
           "likes": 88000
+        },
+        {
+          "ep": 5,
+          "title": "救爸爸的方法（制胜之道不在刀，而在心） 简单的故事，复杂的人物。后续加急制作中！",
+          "url": "https://www.douyin.com/video/7717936690999889193",
+          "date": "2026-12-11",
+          "likes": 33000
         }
       ],
       "extras": [
@@ -15912,9 +15994,9 @@
       ],
       "heat": {
         "topLikes": 662000,
-        "plays": 48175000,
-        "followers": 768000,
-        "asOf": "2026-12-10"
+        "plays": 48281000,
+        "followers": 770000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/xiao-jianghu.jpg",
       "oneLine": "虫虫演武侠，每话一个小故事，4话就能看完",
@@ -16352,7 +16434,7 @@
           "title": "与第三集重写版同视频",
           "url": "https://www.douyin.com/video/7697580288603942502",
           "date": "2026-10-17",
-          "likes": 4338
+          "likes": 4342
         },
         {
           "ep": 5,
@@ -16366,7 +16448,7 @@
           "title": "",
           "url": "https://www.douyin.com/video/7704161293007943026",
           "date": "2026-11-04",
-          "likes": 8667
+          "likes": 8673
         },
         {
           "ep": 7,
@@ -16401,7 +16483,7 @@
           "title": "第 11 集",
           "url": "https://www.douyin.com/video/7719555449972059803",
           "date": "2026-12-15",
-          "likes": 20000
+          "likes": 22000
         }
       ],
       "extras": [
@@ -16412,8 +16494,8 @@
       ],
       "heat": {
         "topLikes": 83000,
-        "followers": 125000,
-        "asOf": "2026-12-19"
+        "followers": 126000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/xie-bu-ya-zheng.jpg",
       "oneLine": "原创悬疑刑侦短剧，作者没写剧情，只标了题材",
@@ -17062,14 +17144,14 @@
           "title": "那是我失踪多年的亲老汉",
           "url": "https://www.douyin.com/video/7689048581933076337",
           "date": "2026-09-24",
-          "likes": 198000
+          "likes": 199000
         },
         {
           "ep": 4,
           "title": "这就玩不起了",
           "url": "https://www.douyin.com/video/7691789463098498490",
           "date": "2026-10-02",
-          "likes": 120000
+          "likes": 121000
         },
         {
           "ep": 5,
@@ -17112,9 +17194,9 @@
       ],
       "heat": {
         "topLikes": 382000,
-        "plays": 37018000,
-        "followers": 905000,
-        "asOf": "2026-12-10"
+        "plays": 37353000,
+        "followers": 908000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/kuaguo-yijiaren.jpg",
       "oneLine": "妈妈找了个外国富豪老头，一家人跨国重组",
@@ -17160,6 +17242,12 @@
           "ep": 15,
           "note": "",
           "source": "https://www.douyin.com/video/7719025208316775716"
+        },
+        {
+          "date": "2026-12-19",
+          "ep": 16,
+          "note": "",
+          "source": "https://www.douyin.com/video/7720932694531591466"
         }
       ],
       "sources": [
@@ -17189,7 +17277,7 @@
           "title": "第一季 Ep1",
           "url": "https://www.douyin.com/video/7691262948496510244",
           "date": "2026-09-30",
-          "likes": 8543
+          "likes": 8641
         },
         {
           "ep": 2,
@@ -17217,7 +17305,7 @@
           "title": "第一季 Ep5",
           "url": "https://www.douyin.com/video/7700504282780503359",
           "date": "2026-10-25",
-          "likes": 21000
+          "likes": 22000
         },
         {
           "ep": 6,
@@ -17259,35 +17347,42 @@
           "title": "第二季 Ep1",
           "url": "https://www.douyin.com/video/7711676700169481123",
           "date": "2026-11-24",
-          "likes": 61000
+          "likes": 62000
         },
         {
           "ep": 12,
           "title": "第二季 Ep2",
           "url": "https://www.douyin.com/video/7713153505011699648",
           "date": "2026-11-28",
-          "likes": 153000
+          "likes": 154000
         },
         {
           "ep": 13,
           "title": "第二季 Ep3（作者标13）",
           "url": "https://www.douyin.com/video/7716502945189104938",
           "date": "2026-12-07",
-          "likes": 37000
+          "likes": 38000
         },
         {
           "ep": 14,
           "title": "世妍知道沈舟还没准备好，但这次试探让两个人的心里都有了答案....",
           "url": "https://www.douyin.com/video/7717557408964283657",
           "date": "2026-12-10",
-          "likes": 56000
+          "likes": 57000
         },
         {
           "ep": 15,
           "title": "感情的开始像是美好的童话，可是小时候看的那些童话，只有长大以后才知道其中的深意.",
           "url": "https://www.douyin.com/video/7719025208316775716",
           "date": "2026-12-14",
-          "likes": 52000
+          "likes": 53000
+        },
+        {
+          "ep": 16,
+          "title": "真正值得我们守护的，不是一份没有结果的感情，该是一份不轻言放弃的挚爱",
+          "url": "https://www.douyin.com/video/7720932694531591466",
+          "date": "2026-12-19",
+          "likes": 35000
         }
       ],
       "extras": [
@@ -17297,10 +17392,10 @@
         }
       ],
       "heat": {
-        "topLikes": 153000,
-        "plays": 12209000,
-        "followers": 162000,
-        "asOf": "2026-12-19"
+        "topLikes": 154000,
+        "plays": 12651000,
+        "followers": 163000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/fangdong-jiejie.jpg",
       "oneLine": "刚毕业情侣租房，遇到做网红的美女房东",
@@ -17368,43 +17463,43 @@
           "title": "什么？图片仅供参考吗？",
           "url": "https://www.douyin.com/video/7709329330316381475",
           "date": "2026-11-18",
-          "likes": 143000
+          "likes": 186000
         },
         {
           "ep": 2,
           "title": "今天还是老样子吗？",
           "url": "https://www.douyin.com/video/7710202047835966730",
           "date": "2026-11-20",
-          "likes": 346000
+          "likes": 435000
         },
         {
           "ep": 3,
           "title": "有招牌菜才有竞争力吗？",
           "url": "https://www.douyin.com/video/7711933857611762984",
           "date": "2026-11-25",
-          "likes": 172000
+          "likes": 230000
         },
         {
           "ep": 4,
           "title": "停电了，还能做生意吗？",
           "url": "https://www.douyin.com/video/7713840339932564787",
           "date": "2026-11-30",
-          "likes": 188000
+          "likes": 248000
         },
         {
           "ep": 5,
           "title": "空饭盒还有救吗？",
           "url": "https://www.douyin.com/video/7717600295898926351",
           "date": "2026-12-10",
-          "likes": 92000
+          "likes": 186000
         }
       ],
       "extras": [],
       "heat": {
-        "topLikes": 346000,
-        "plays": 11254000,
-        "followers": 195000,
-        "asOf": "2026-12-10"
+        "topLikes": 435000,
+        "plays": 19648000,
+        "followers": 317000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/kong-fanhe.jpg",
       "oneLine": "球球和阿飞经营小店，每集一个店里的小故事",
@@ -18391,7 +18486,7 @@
           "title": "规矩这东西，下次一定遵守",
           "url": "https://www.douyin.com/video/7700612721738385371",
           "date": "2026-10-25",
-          "likes": 147000
+          "likes": 149000
         }
       ],
       "extras": [
@@ -18402,9 +18497,9 @@
       ],
       "heat": {
         "topLikes": 336000,
-        "plays": 18645000,
-        "followers": 1181000,
-        "asOf": "2026-12-10"
+        "plays": 18723000,
+        "followers": 1177000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/sishen-shisan.jpg",
       "oneLine": "作者只说是“一个关于死亡的故事”，目前 3 集",
@@ -18897,7 +18992,7 @@
           "title": "大结局",
           "url": "https://www.douyin.com/video/7702446426382503218",
           "date": "2026-10-30",
-          "likes": 5811
+          "likes": 5833
         }
       ],
       "extras": [
@@ -18912,8 +19007,8 @@
       ],
       "heat": {
         "topLikes": 118000,
-        "followers": 515000,
-        "asOf": "2026-12-19"
+        "followers": 516000,
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/qizi-de-mimi.jpg",
       "oneLine": "婚姻里的秘密一层层揭开，8集就完结",
@@ -19191,7 +19286,7 @@
           "title": "",
           "url": "https://www.douyin.com/video/7712319833974590783",
           "date": "2026-11-26",
-          "likes": 5714
+          "likes": 5717
         },
         {
           "ep": 4,
@@ -19205,7 +19300,7 @@
       "heat": {
         "topLikes": 126000,
         "followers": 58000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/wode-huanpi-jihua.jpg",
       "oneLine": "灵异惊悚故事，作者只标了女性安全等标签",
@@ -23277,7 +23372,7 @@
           "title": "伤兵命悬一线，十位普通人带着血浆赶来救命",
           "url": "https://www.douyin.com/video/7710522615017819443",
           "date": "2026-11-21",
-          "likes": 31000
+          "likes": 32000
         },
         {
           "ep": 21,
@@ -23333,7 +23428,7 @@
           "title": "日军摸黑来袭，东亭的百门炮响了！",
           "url": "https://www.douyin.com/video/7712292248553147698",
           "date": "2026-11-26",
-          "likes": 21000
+          "likes": 22000
         },
         {
           "ep": 29,
@@ -23389,7 +23484,7 @@
           "title": "指定：召唤军工人员！",
           "url": "https://www.douyin.com/video/7714626064240135465",
           "date": "2026-12-02",
-          "likes": 8913
+          "likes": 8990
         },
         {
           "ep": 37,
@@ -23403,7 +23498,7 @@
           "title": "一部分按计划撤往工厂，一部分去吴桥救援！",
           "url": "https://www.douyin.com/video/7717562578855103753",
           "date": "2026-12-10",
-          "likes": 15000
+          "likes": 16000
         },
         {
           "ep": 39,
@@ -23452,7 +23547,7 @@
           "title": "一封家书让骆明川落泪，一碗热粥暖了撤离的人",
           "url": "https://www.douyin.com/video/7719837163155688704",
           "date": "2026-12-16",
-          "likes": 16000
+          "likes": 17000
         },
         {
           "ep": 46,
@@ -23473,7 +23568,7 @@
           "title": "日军中了假船的圈套！河湾炮声刚停，更艰难的撤离即将开始",
           "url": "https://www.douyin.com/video/7720797792188370210",
           "date": "2026-12-19",
-          "likes": 7369
+          "likes": 10000
         }
       ],
       "extras": [
@@ -23489,7 +23584,7 @@
       "heat": {
         "topLikes": 246000,
         "followers": 329000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-20"
       },
       "cover": "assets/covers/baibei-huan-shanhe.jpg",
       "oneLine": "陆骁押命豪赌，带着特殊能力支援东亭防线",
