@@ -242,7 +242,7 @@ def apply_one(d: dict, out: dict, today: str, notes: dict) -> None:
             continue
         top = max((e["ep"] for e in d.get("episodes", [])), default=0)
         want = author_ep(text)
-        if k not in in_col and (want <= top if want else in_col):
+        if k not in in_col and not (want and want > top):
             older.append((date, "（可能是重发或番外）" + text[:50], url))  # 合集外的作品要写明集数，而且比库里的大
             continue
         if not mentions(text.split("#")[0], d) and not (k in in_col and want and want > top):  # 合集里常混进别的片子、请假通知
