@@ -1,17 +1,21 @@
 """剧探更新助手：双击「更新助手.bat」就会运行这个文件。
 
-它做四件事：
-  1. 用你电脑上已登录抖音的 Ego 浏览器，把库里每部剧的作者主页和合集页读一遍（只读，不点赞不关注不下载）。
-  2. 发现新的一集就自动加进去；点赞、播放量、粉丝数刷新成今天的；
+网站上始终只放数据最好的 150 部（怎么排看 tools/library.py）。它做五件事：
+  1. 用你电脑上已登录抖音的 Ego 浏览器搜新剧（只读，不点赞不关注不下载），再打开作者主页核对：
+     缺集的、只有第一集火的、疑似二创或引流的，直接筛掉。
+  2. 刷新排在最后的 30 部，另外轮着看 15 部别的剧和 5 部已下架的：补新的一集，更新点赞和播放量，
      超过 60 天没更新的标成「久未更新」（「已完结」只有作者明说才算，助手不会自己标）。
-  3. 作者新开的合集（可能是续集或新剧）和搜索到的新剧，只列在报告里，等你决定收不收。
-  4. 改动前先备份，改完检查数据，然后发布到 GitHub（网站会自动更新，所有人刷新就能看到），最后打开一份报告给你看。
+  3. 重新排名：已下架的剧数据涨回来了，就自动顶掉最后一名；被顶掉的移到 data/archive.json，资料保留。
+  4. 数据比最后一名好的新剧写进报告里的「可以进来的新剧」。是不是真人、是不是二创要人看一眼，
+     简介和封面也要有人写，所以新剧等你点头后再加；加进来时同样顶掉最后一名（library.py trim）。
+  5. 改动前先备份，改完检查数据，然后发布到 GitHub（网站会自动更新），最后打开一份报告给你看。
 
 抖音弹出验证时助手会停下。你到 Ego 浏览器里手动通过，再双击一次，会从停下的地方接着读。
 
 可选参数（平时用不到）：
     --only id1,id2     只检查这几部
     --no-find-new      不搜索新剧
+    --all              把库里的剧全部看一遍（很久，平时用不到）
     --no-browser       不开浏览器，只用今天已经读到的内容重新比对
     --dry-run          只出报告，不改数据
     --no-open          不自动打开报告
@@ -32,12 +36,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
+import library  # noqa: E402
 
 ROOT = build.ROOT
 TZ = dt.timezone(dt.timedelta(hours=8))
 STALE_DAYS = 60
 HOT_LIKES = 100_000  # 搜索到的新剧，点赞过 10 万才提醒
+TAIL, ROTATE, ARCHIVED = 30, 15, 5  # 每次刷新：最后 30 名 + 轮换 15 部 + 已下架 5 部
+MAX_CANDS = 12  # 每次最多核对几部新剧
+WEAK = 5_000  # 第 2 集起的普通一集、最近三集都要高于这个数
+BAD_RE = re.compile(r"二创|同人|红果|番茄|知乎|萌宠|付费|全集免费|小说推文|真人短剧")
 EXTRA_RE = re.compile(r"合集|纯享|完整版|精剪|连看|花絮|预告|番外|特别篇|电影版|彩蛋|片花|幕后|Q&A|\d+\s*分钟", re.I)
+RANGE_RE = re.compile(r"(?:EP|P|第)\s*\d+\s*集?\s*[-—–~～至到]\s*(?:EP|第)?\s*\d+|\d+\s*[-—–~～至到]\s*\d+\s*集", re.I)  # 合并版：EP01-EP03
 CN_NUM = {c: i for i, c in enumerate("零一二三四五六七八九")}
 
 
@@ -99,21 +109,30 @@ def author_ep(text: str) -> int | None:
     """作者自己写的集数：第八集 / 第 12 集 / EP03。写了「第二季」的不算（季内重新编号）。"""
     if re.search(r"第[二三四五六七八九十\d]+季|S\d", text):
         return None
+    text = re.sub(r"\bEPO(?=\d)", "EP0", text, flags=re.I)  # 有的作者把 0 打成字母 O
     m = (re.search(r"第\s*([\d零一二三四五六七八九十百]+)\s*集", text) or re.search(r"\bEP\s*\.?\s*(\d+)", text, re.I)
-         or re.search(r"(?<![\d\-—~至到])([零一二三四五六七八九十百]+)集", text))
+         or re.search(r"(?<![\d\-—~至到])([零一二三四五六七八九十百]+)集", text)
+         or re.search(r"(?<![A-Za-z])P(\d{1,3})(?!\d)", text) or re.search(r"》\s*(\d{1,3})(?![\d年月分.])", text))
     return cn_to_int(m.group(1)) if m else None
 
 
 def clean_title(text: str, drama: dict, ep: int) -> str:
+    named = re.search(r"第\s*[\d零一二三四五六七八九十百]+\s*集\s*[:：]?\s*《([^》]{1,30})》", text)
+    if named:
+        return named.group(1).strip()
+    text = re.sub(r"「本(?:作品|视频)[^」]*」", " ", text)
+    text = re.sub(r"^\s*本(?:作品|视频|片)由\s*@?\w*?\s*(?:制作|生成|创作)", " ", text)
     t = re.split(r"#|@", text)[0]
+    t = re.split(r"虚拟演绎|无不良引导|本(?:内容|片|作品|视频)(?:由|使用)|全片[由又]|出现PER", t)[0]
     for name in filter(None, [drama["title"], drama.get("aka")]):
         t = re.sub(r"[《「]?" + re.escape(name) + r"[》」]?", " ", t, flags=re.I)
     t = re.sub(r"(全片|全集|本视频|本作品|本片)[^|｜。，,]*?(制作|生成)", " ", t)
-    t = re.sub(r"第\s*[\d零一二三四五六七八九十百]+\s*集|\bEP\s*\.?\s*\d+|^\s*[零一二三四五六七八九十百]+集", " ", t, flags=re.I)
-    parts = [p.strip(" |｜:：—-·「」《》[]【】()（）　") for p in re.split(r"[|｜]", t)]
+    t = re.sub(r"第\s*[\d零一二三四五六七八九十百]+\s*集|\bEPO?\s*\.?\s*\d+(?:更新)?|(?<![A-Za-z])P\d{1,3}(?!\d)|^\s*\d{1,3}[\s:：]+|^\s*[零一二三四五六七八九十百]+集", " ", t, flags=re.I)
+    parts = [p.strip(" |｜:：—-−·「」《》[]【】()（）　") for p in re.split(r"[|｜]", t)]
     t = next((p for p in parts if p), "")
     t = re.sub(r"\s+", " ", t)[:40].strip()
-    return t or f"第 {ep} 集"
+    t = t.rstrip("，,、。")
+    return t if t and not re.fullmatch(r"(?:自制|原创)\w{0,6}", t) else f"第 {ep} 集"
 
 
 def parse_work(text: str) -> tuple[int | None, str]:
@@ -135,14 +154,14 @@ def run_browser(work: Path, jobs: dict) -> str:
     exe = shutil.which("ego-browser")
     if not exe:
         return "没有找到 Ego 浏览器的命令（ego-browser）。请先装好 Ego lite 并登录抖音，再运行一次。"
-    for sub in ("out", "prof", "search"):
+    for sub in ("out", "prof", "search", "cand"):
         (work / sub).mkdir(parents=True, exist_ok=True)
     (work / "BLOCKED.txt").unlink(missing_ok=True)
     (work / "jobs.json").write_text(json.dumps(jobs, ensure_ascii=False, indent=1), encoding="utf-8")
     script = (Path(__file__).with_name("assistant_read.mjs")).read_text(encoding="utf-8").replace("__WORK__", work.as_posix())
     run_file = work / "run.mjs"
     run_file.write_text(script, encoding="utf-8")
-    print("正在用 Ego 浏览器读抖音页面，50 部剧大约要 20 分钟。这期间可以去做别的事，不要关 Ego 浏览器。\n")
+    print("正在用 Ego 浏览器读抖音页面，大约要半个小时。这期间可以去做别的事，不要关 Ego 浏览器。\n")
     with run_file.open("rb") as stdin:
         proc = subprocess.Popen([exe, "nodejs"], stdin=stdin, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         tail = []
@@ -205,6 +224,7 @@ def apply_one(d: dict, out: dict, today: str, notes: dict) -> None:
     for wid, _, text in works:
         if wid not in fresh and mentions(text, d):
             fresh[wid] = text
+    in_col = {vid(e["href"]) for e in eps_seen}
     older = []
     added = []
     for k in sorted(set(fresh) - known, key=int):
@@ -213,13 +233,22 @@ def apply_one(d: dict, out: dict, today: str, notes: dict) -> None:
         if date <= latest_known:
             older.append((date, text[:50], url))
             continue
-        if EXTRA_RE.search(text):
+        if EXTRA_RE.search(text) or RANGE_RE.search(text):
             title = clean_title(text, d, 0)
             d.setdefault("extras", []).append({"title": title if title != "第 0 集" else "番外", "url": url})
             notes["extras"].append(f"《{d['title']}》多了一条连看版/番外：{text[:40]}")
             continue
         top = max((e["ep"] for e in d.get("episodes", [])), default=0)
         want = author_ep(text)
+        if k not in in_col and (want <= top if want else in_col):
+            older.append((date, "（可能是重发或番外）" + text[:50], url))  # 合集外的作品要写明集数，而且比库里的大
+            continue
+        if not mentions(text.split("#")[0], d) and not (k in in_col and want and want > top):  # 合集里常混进别的片子、请假通知
+            older.append((date, "（没写剧名，不确定是不是正片）" + text[:50], url))
+            continue
+        if clean_title(text, d, 0) in {e.get("title") for e in d["episodes"]} - {"", "第 0 集"}:
+            older.append((date, "（和已有的一集同名，多半是重发）" + text[:50], url))
+            continue
         ep = want if want and want > top else top + 1
         item = {"ep": ep, "title": clean_title(text, d, ep), "url": url, "date": date}
         if k in likes_now:
@@ -279,29 +308,101 @@ def other_collections(db: dict, outs: dict, state: dict, notes: dict) -> None:
             seen_cols.setdefault(cid, {"first": today, "text": c["text"]})
 
 
-def new_candidates(db: dict, work: Path, state: dict, notes: dict) -> None:
+def flat(text: str) -> str:
+    return re.sub(r"[\W_]", "", text or "").lower()
+
+
+def rejected_titles() -> set[str]:
+    """以前看过、决定不收的剧（只存在维护者电脑上，没有这个文件就当没有）。"""
+    f = ROOT / "_progress" / "parked.json"
+    if not f.exists():
+        return set()
+    rows = json.loads(f.read_text(encoding="utf-8"))
+    names = {flat(re.sub(r"（.*?）", "", r.get("title", ""))) for r in rows.values() if isinstance(r, dict)}
+    return {n for n in names if len(n) >= 2}
+
+
+def find_candidates(db: dict, archive: dict, work: Path, state: dict, today: str) -> list[dict]:
+    """从搜索结果里挑出库里没有的、点赞过 10 万的，每个作者只留最火的一条。"""
     names = set()
-    for d in db["dramas"]:
+    for d in db["dramas"] + archive["dramas"]:
         names.update(filter(None, [d["account"].get("name"), *d.get("creators", [])]))
-    seen = state.setdefault("candidates", {})
-    best: dict[str, tuple] = {}
+    no = rejected_titles()
+    seen = state.setdefault("checked", {})
+    best: dict[str, dict] = {}
     for f in sorted((work / "search").glob("*.json")):
-        data = json.loads(f.read_text(encoding="utf-8"))
-        for v in data.get("vids", []):
+        for v in json.loads(f.read_text(encoding="utf-8")).get("vids", []):
             m = re.match(r"^(?:合集\s+)?(?:\d+:\d+(?::\d+)?\s+)?([\d.]+[万亿]?)\s+(.*?)\s*@(\S+)\s+\S+$", v["text"])
             if not m or not vid(v["href"]):
                 continue
             likes, text, author = num(m.group(1)), m.group(2), m.group(3)
             if likes is None or likes < HOT_LIKES or author in names:
                 continue
-            if any(mentions(text, d) for d in db["dramas"]):
+            if any(mentions(text, d) for d in db["dramas"] + archive["dramas"]):
                 continue
-            if author not in best or likes > best[author][0]:
-                best[author] = (likes, text[:70], v["href"], data.get("q", ""))
-    for author, (likes, text, href, q) in sorted(best.items(), key=lambda kv: -kv[1][0]):
-        row = (author, show(likes), text, href)
-        (notes["cand_old"] if author in seen else notes["cand_new"]).append(row)
-        seen.setdefault(author, dt.date.today().isoformat())
+            if any(n in flat(text) for n in no):
+                continue
+            last = seen.get(author)  # 看过没通过的，30 天后再看一次
+            if last and last != today and (dt.date.fromisoformat(today) - dt.date.fromisoformat(last)).days < 30:
+                continue
+            if author not in best or likes > best[author]["likes"]:
+                best[author] = {"id": vid(v["href"]), "video": v["href"], "text": text, "author": author, "likes": likes}
+    return sorted(best.values(), key=lambda c: -c["likes"])[:MAX_CANDS]
+
+
+def judge(c: dict, out: dict, bar: float, today: str) -> dict:
+    """按收录规矩核对一部新剧。why 为空就是通过。"""
+    prof = out.get("profile") or {}
+    col = out.get("col") or {}
+    quoted = re.search(r"《([^》]{1,30})》", c["text"])
+    title = col.get("name") or (quoted.group(1) if quoted else "")
+    r = {"title": title, "author": c["author"], "url": col.get("href") or c["video"], "profile": out.get("profileUrl", ""),
+         "eps": 0, "score": 0, "why": ""}
+    if not title:
+        r["why"] = "没认出剧名，可能不是连续剧"
+        return r
+    likes_by_work = {}
+    for w in prof.get("works", []):
+        n, text = parse_work(w["text"])
+        likes_by_work[vid(w["href"])] = (n, text)
+    eps: dict[int, dict] = {}
+    if out.get("eps"):
+        for e in out["eps"]:
+            n = num(e.get("extra", ""))
+            if n is None:
+                n = likes_by_work.get(vid(e["href"]), (None, ""))[0]
+            if not EXTRA_RE.search(e["title"]):
+                eps[e["n"]] = {"ep": e["n"], "likes": n, "date": vid_date(vid(e["href"]))}
+        # 合集里夹着的花絮会占掉编号，按先后重新排；作者写明的集数另外查缺
+        said = {author_ep(e["title"]) for e in out["eps"]} - {None}
+        eps = {i: {**eps[k], "ep": i} for i, k in enumerate(sorted(eps), 1)}
+    else:
+        for k, (n, text) in likes_by_work.items():
+            ep = author_ep(text)
+            if ep and flat(title) in flat(text) and not EXTRA_RE.search(text):
+                eps.setdefault(ep, {"ep": ep, "likes": n, "date": vid_date(k)})
+        said = set(eps)
+    rows = [eps[k] for k in sorted(eps)]
+    d = {"episodes": rows, "heat": {"asOf": today}}
+    r["eps"], r["score"] = len(rows), library.score(d)[0]
+    missing = sorted(set(range(1, max(said) + 1)) - said) if said else []
+    likes = library.settled_likes(d)
+    bad = BAD_RE.search(" ".join([c["text"], title, prof.get("head", ""), *(e.get("title", "") for e in out.get("eps") or [])]))
+    if len(rows) < 2:
+        r["why"] = "还不到 2 集"
+    elif bad:
+        r["why"] = f"疑似二创或引流（写了「{bad.group(0)}」）"
+    elif missing:
+        r["why"] = "缺第 " + "、".join(map(str, missing[:6])) + " 集"
+    elif any(e["likes"] is None for e in rows):
+        r["why"] = "有几集没读到点赞"
+    elif library.statistics.median(likes[1:]) < WEAK:
+        r["why"] = "只有第一集火"
+    elif library.statistics.median(likes[-3:]) <= WEAK:
+        r["why"] = "最近几集不行了"
+    elif r["score"] <= bar:
+        r["why"] = f"普通一集 {show(round(r['score']))} 赞，没超过最后一名"
+    return r
 
 
 def write_report(path: Path, today: str, notes: dict, summary: list[str]) -> None:
@@ -316,23 +417,24 @@ def write_report(path: Path, today: str, notes: dict, summary: list[str]) -> Non
     body = [f"<h1>剧探更新助手 · {e(today)}</h1>", "<div class=box>" + ul(summary) + "</div>"]
     if notes["blocked"]:
         body.append(f"<div class='box warn'><b>抖音弹出了验证，助手停下了。</b><br>请到 Ego 浏览器里手动通过验证，然后再双击一次「更新助手」，会从停下的地方接着读。<br><span class=m>停在：{e(notes['blocked'])}</span></div>")
-    body += ["<h2>新出的集（已自动加进网站）</h2>", ul(notes["new_eps"]),
+    body += ["<h2>可以进来的新剧（数据比最后一名好，等你点头）</h2>",
+             links(notes["cand_ok"], lambda r: f"<li><b>《{e(r['title'])}》</b> {e(r['author'])} · {r['eps']} 集 · 普通一集 {e(show(round(r['score'])))} 赞：<a href='{e(r['url'])}' target=_blank rel=noopener>去抖音看</a></li>"),
+             f"<p class=m>现在的最后一名是{e(notes['bar'])}。想收哪几部，把剧名告诉 Claude，它会看画面、写简介再加进来，同时顶掉最后一名。</p>",
+             "<h2>名次变动（已自动处理）</h2>", ul(notes["swap"]),
+             "<h2>新出的集（已自动加进网站）</h2>", ul(notes["new_eps"]),
              "<h2>新的连看版、番外（已自动加进网站）</h2>", ul(notes["extras"]),
              "<h2>状态变化</h2>", ul(notes["status"]),
              "<h2>作者新开的合集（可能是续集或新剧，没有自动收）</h2>",
              links(notes["cols_new"], lambda r: f"<li><b>{e(r[0])}</b>：<a href='{e(r[2])}' target=_blank rel=noopener>{e(r[1])}</a></li>"),
-             "<h2>搜到的新剧（点赞过 10 万、库里没有，没有自动收）</h2>",
-             links(notes["cand_new"], lambda r: f"<li><b>{e(r[0])}</b> · {e(r[1])} 赞：<a href='{e(r[3])}' target=_blank rel=noopener>{e(r[2])}</a></li>"),
-             "<p class=m>想收哪几部，把剧名告诉 Claude，它会去核对集数、写简介再加进来。</p>",
              "<h2>播放量变化</h2>", ul(notes["heat"]),
              "<details><summary>其他（一般不用看）</summary>",
              "<h3>没读成的剧</h3>", ul(notes["errors"]),
-             "<h3>合集或主页里有、但比库里最新一集还早的视频（没有自动加）</h3>",
+             "<h3>合集或主页里有、但没有自动加的视频（发得比库里最新一集早，或者拿不准）</h3>",
              "".join(f"<p><b>{e(t)}</b></p>" + links(rows, lambda r: f"<li>{e(r[0])} <a href='{e(r[2])}' target=_blank rel=noopener>{e(r[1]) or '（没有文字）'}</a></li>") for t, rows in notes["older"]) or "<p class=m>没有。</p>",
              "<h3>以前就出现过的其他合集</h3>",
              links(notes["cols_old"], lambda r: f"<li>{e(r[0])}：<a href='{e(r[2])}' target=_blank rel=noopener>{e(r[1])}</a></li>"),
-             "<h3>以前就搜到过的候选</h3>",
-             links(notes["cand_old"], lambda r: f"<li>{e(r[0])} · {e(r[1])} 赞：<a href='{e(r[3])}' target=_blank rel=noopener>{e(r[2])}</a></li>"),
+             "<h3>搜到但没通过的新剧</h3>",
+             links(notes["cand_no"], lambda r: f"<li>《{e(r['title'] or '？')}》{e(r['author'])}：{e(r['why'])} <a href='{e(r['url'])}' target=_blank rel=noopener>看看</a></li>"),
              "</details>"]
     css = ("body{font:16px/1.7 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#1d1d1f;background:#f5f5f7}"
            "h1{font-size:26px}h2{font-size:19px;margin-top:28px}h3{font-size:16px}.box{background:#fff;border-radius:14px;padding:6px 18px}"
@@ -371,6 +473,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description="剧探更新助手")
     p.add_argument("--only", default="")
     p.add_argument("--no-find-new", action="store_true")
+    p.add_argument("--all", action="store_true")
     p.add_argument("--no-browser", action="store_true")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--no-open", action="store_true")
@@ -384,8 +487,23 @@ def main() -> int:
     work = base / today
     work.mkdir(parents=True, exist_ok=True)
     db = json.loads(data_path.read_text(encoding="utf-8"))
+    archive_path = data_path.with_name("archive.json")
+    archive = library.load_archive(archive_path)
     only = {x for x in args.only.split(",") if x}
-    targets = [d for d in db["dramas"] if (not only or d["id"] in only)]
+    pool = db["dramas"] + archive["dramas"]
+    plan_file = work / "plan.json"
+    oldest = lambda ds: sorted(ds, key=lambda d: (d.get("heat") or {}).get("asOf") or "")  # noqa: E731
+    if only:
+        targets = [d for d in pool if d["id"] in only]
+    elif args.all:
+        targets = list(db["dramas"])
+    elif plan_file.exists():  # 今天停过一次，接着同一份名单读
+        ids = set(json.loads(plan_file.read_text(encoding="utf-8")))
+        targets = [d for d in pool if d["id"] in ids]
+    else:
+        order = library.ranked(db["dramas"])
+        targets = order[-TAIL:] + oldest(order[:-TAIL])[:ROTATE] + oldest(archive["dramas"])[:ARCHIVED]
+        plan_file.write_text(json.dumps([d["id"] for d in targets]), encoding="utf-8")
     state_file = base / "state.json"
     state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {}
 
@@ -399,17 +517,21 @@ def main() -> int:
         s = state.get("queryStart", start)
         queries = [all_q[(s + i) % len(all_q)] for i in range(min(5, len(all_q)))]
 
-    notes = {k: [] for k in ("new_eps", "extras", "status", "heat", "older", "errors", "cols_new", "cols_old", "cand_new", "cand_old")}
-    notes["blocked"] = ""
+    notes = {k: [] for k in ("new_eps", "extras", "status", "heat", "older", "errors", "cols_new", "cols_old", "cand_ok", "cand_no", "swap")}
+    notes["blocked"] = notes["bar"] = ""
     jobs = {"dramas": [{"id": d["id"], "title": d["title"], "profile": d["account"]["url"].split("?")[0],
                         "col": d["url"] if col_id(d.get("url", "")) else ""} for d in targets if d["account"].get("url")],
             "queries": queries}
-    problem = ""
+    problem, cands = "", []
     if not args.no_browser:
         problem = run_browser(work, jobs)
-        if problem == "BLOCKED":
-            notes["blocked"] = (work / "BLOCKED.txt").read_text(encoding="utf-8")
-            problem = ""
+    if queries and (work / "search").exists():
+        cands = find_candidates(db, archive, work, state, today)
+        if cands and not problem and not args.no_browser:
+            problem = run_browser(work, {"dramas": [], "queries": [], "cands": cands})
+    if problem == "BLOCKED":
+        notes["blocked"] = (work / "BLOCKED.txt").read_text(encoding="utf-8")
+        problem = ""
 
     outs = {}
     for d in targets:
@@ -423,14 +545,35 @@ def main() -> int:
             continue
         apply_one(d, out, today, notes)
     other_collections(db, outs, state, notes)
-    if (work / "search").exists():
-        new_candidates(db, work, state, notes)
+    fresh = {i for i, o in outs.items() if not o.get("error")}
+    if not only:
+        back, out_list = library.rebalance(db, archive, today, fresh)
+        notes["swap"] += [f"《{d['title']}》数据涨回来了，重新上架" for d in back]
+        notes["swap"] += [f"《{d['title']}》被顶掉，移到已下架（普通一集 {show(round(library.score(d)[0]))} 赞）" for d in out_list]
+    last = library.ranked(db["dramas"])[:library.CAP][-1]
+    bar = library.score(last)[0]
+    notes["bar"] = f"《{last['title']}》，普通一集 {show(round(bar))} 赞"
+    for c in cands:
+        f = work / "cand" / f"{c['id']}.json"
+        if not f.exists():
+            continue
+        out = json.loads(f.read_text(encoding="utf-8"))
+        if out.get("error"):
+            notes["errors"].append(f"新剧候选 {c['author']}：{out['error']}")
+            continue
+        r = judge(c, out, bar if len(db["dramas"]) >= library.CAP else 0, today)
+        notes["cand_no" if r["why"] else "cand_ok"].append(r)
+        if r["why"]:
+            state["checked"][c["author"]] = today
+    notes["cand_ok"].sort(key=lambda r: -r["score"])
 
     db["updated"] = max(db.get("updated", ""), today)
     errors = build.check(db)
     summary = [f"检查了 {len(outs)} / {len(targets)} 部剧",
                f"新增 {len(notes['new_eps'])} 部剧的新集，{len(notes['status'])} 部状态有变化",
-               f"作者新开的合集 {len(notes['cols_new'])} 个，搜到的新剧候选 {len(notes['cand_new'])} 个（都等你决定）"]
+               f"核对了 {len(notes['cand_ok']) + len(notes['cand_no'])} 部搜到的新剧，{len(notes['cand_ok'])} 部可以进来（等你点头）",
+               f"网站上现在 {len(db['dramas'])} 部，已下架 {len(archive['dramas'])} 部，最后一名是{notes['bar']}",
+               f"作者新开的合集 {len(notes['cols_new'])} 个"]
     if problem:
         summary.append(problem)
     if errors:
@@ -442,7 +585,11 @@ def main() -> int:
         backup.mkdir(exist_ok=True)
         stamp = dt.datetime.now(TZ).strftime("%Y%m%d-%H%M%S")
         shutil.copy(data_path, backup / f"dramas-{stamp}.json")
-        data_path.write_text(json.dumps(db, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        if archive["dramas"] or archive_path.exists():
+            if archive_path.exists():
+                shutil.copy(archive_path, backup / f"archive-{stamp}.json")
+            library.save(archive_path, archive)
+        library.save(data_path, db)
         state_file.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
         summary.append(f"改动已保存。改之前的数据备份在 _update/backup/dramas-{stamp}.json")
         if data_path == build.DATA:
@@ -452,7 +599,10 @@ def main() -> int:
     report = base / "report.html"
     write_report(report, today, notes, summary)
     print("\n" + "\n".join("· " + s for s in summary))
-    for key, title in (("new_eps", "新出的集"), ("status", "状态变化")):
+    if notes["cand_ok"]:
+        print("\n可以进来的新剧：")
+        print("\n".join(f"  《{r['title']}》{r['author']}，{r['eps']} 集，普通一集 {show(round(r['score']))} 赞  {r['url']}" for r in notes["cand_ok"]))
+    for key, title in (("swap", "名次变动"), ("new_eps", "新出的集"), ("status", "状态变化")):
         if notes[key]:
             print(f"\n{title}：")
             print("\n".join("  " + x for x in notes[key]))
