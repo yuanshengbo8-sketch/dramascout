@@ -74,8 +74,13 @@ try {
     // marks 取网址里那一串编号（作者、合集、视频各自的编号），不拿整个网址比，免得抖音在后面加减参数就对不上。
     const idOf = (u, kind) => (u.match(new RegExp("/" + kind + "/([\\w-]+)")) || [])[1] || "";
     const where = () => page.evaluate(() => location.href);
+    // 两个页面之间要歇几秒，验证也可能在这几秒里跳出来：离开当前页面之前先看一眼，不能一翻页就把它翻过去了。
+    // 只有刚新建、或者刚从你手上接回来的任务，第一次打开页面不看——屏幕上留着的是你处理过的旧页面，看了会永远停在那儿。
+    let leftover = !entry || entry.ownership !== "agent";
     const open = async (u, ...marks) => {
       if (late()) throw new Error("这一个读得太久，先跳过");
+      if (!leftover && await blocked().catch(quiet)) await stopIfBlocked("打开 " + u + " 之前");
+      leftover = false;
       await page.goto("about:blank", { timeout: 10000 }).catch(quiet);
       if ((await where()) !== "about:blank") throw new Error("页面没有打开（浏览器离不开上一个页面）");
       await go(u);
@@ -139,6 +144,7 @@ try {
       await stopIfBlocked("作者主页 " + url);
       if (!loaded) throw new Error("作者主页没加载出来");
       await until(hasCols, 8000);  // 有的作者没有合集，等不到也正常
+      await stopIfBlocked("作者主页 " + url);  // 等的这几秒里也可能跳出验证
       const p = await page.evaluate(() => ({
         head: (document.querySelector('[data-e2e="user-info"]') || document.body).innerText.replace(/\n+/g, " | ").slice(0, 420),
         cols: [...document.querySelectorAll('a[href*="/collection/"]')].map((a) => ({ href: a.href.split("?")[0], text: a.innerText.replace(/\s+/g, " ").slice(0, 120) })),
@@ -146,7 +152,11 @@ try {
       await open(url, who);
       await until(hasVideos, 20000);
       await stopIfBlocked("作者主页 " + url);
-      for (let i = 0; i < (deep ? 5 : 1); i++) { await scrollDown(); await sleep(1200); }
+      for (let i = 0; i < (deep ? 5 : 1); i++) {
+        await stopIfBlocked("作者主页 " + url);
+        await scrollDown();
+        await sleep(1200);
+      }
       await stopIfBlocked("作者主页 " + url);  // 往下翻的时候也可能跳出验证：被它盖住以后读到的不能要
       p.works = await listVideos(deep ? 70 : 30);
       if (!p.works.length) throw new Error("作者的作品没加载出来");
@@ -175,7 +185,14 @@ try {
         elsewhere: [...document.querySelectorAll('a[href*="/video/"]')].some(isEp),
       };
     }, id);
-    const readCol = async (url) => {
+    // 主页上写着这个合集「更新至 12 集」：合集页上应该列出这么多条。没写就是 0，不拿它比。
+    const sizeOf = (cols, url) => {
+      const c = (cols || []).find((x) => idOf(x.href, "collection") === idOf(url, "collection"));
+      return +((c && c.text.match(/更新至\s*(\d+)\s*集/)) || [])[1] || 0;
+    };
+    const countEps = () => page.evaluate(() => new Set([...document.querySelectorAll('[data-e2e="aweme-mix"] a[href*="/video/"]')]
+      .filter((a) => /^第\s*\d+\s*集/.test(a.innerText.trim())).map((a) => a.href.split("?")[0])).size);
+    const readCol = async (url, size) => {
       const id = idOf(url, "collection");
       await open(url, id, "/video/", "video_404");
       let at = { href: "", here: false, mine: false, gone: false, eps: false, elsewhere: false };
@@ -197,7 +214,9 @@ try {
       // 长的合集要点「点击加载更多」才列全。先在合集自己那一列里找这个按钮，那里没有再在整个页面上找。
       // 每次点之前先看一眼有没有验证（验证跳出来以后不能再在页面上点东西）。点够了次数按钮还在，就是没列全：
       // 算这部剧这次没读成——只读到一半的话，后面那些集会被当成「不在合集里了」。
-      let listed = false;
+      // 按钮不见了、列出来的却比主页上写的少：可能是下一批还在加载，等一等再看（最多十几秒；还是少就算了——
+      // 主页上的数字不一定准，有的集作者自己隐藏了）。
+      let listed = false, waits = 0;
       for (let i = 0; i <= MORE_CLICKS; i++) {
         if (late()) throw new Error("这一个读得太久，先跳过");
         await stopIfBlocked("合集页 " + url);
@@ -212,7 +231,11 @@ try {
           }
           return true;
         }, i < MORE_CLICKS);
-        if (!more) { listed = true; break; }
+        if (!more) {
+          if (size && waits < 15 && (await countEps()) < size) { waits++; i--; await sleep(1000); continue; }
+          listed = true;
+          break;
+        }
         await sleep(1500);
       }
       await stopIfBlocked("合集页 " + url);
@@ -245,16 +268,18 @@ try {
     };
 
     // 合集页没读出来就再试一次。验证、任务被你接管、已经读得太久、合集明确没了、长得列不全：不重试。
-    const readColTwice = async (url) => {
-      try { return await readCol(url); } catch (e) {
+    const readColTwice = async (url, cols) => {
+      const size = sizeOf(cols, url);
+      try { return await readCol(url, size); } catch (e) {
         if (stop(e) || late() || e instanceof Gone || e instanceof TooLong) throw e;
         await sleep(5000);
-        return readCol(url);
+        return readCol(url, size);
       }
     };
 
     // 读一个（一部剧 / 一个搜索词 / 一部新剧）。读成读不成都把结果写进文件，这一轮不会再读第二遍。
-    // soft：这一个上次就没读成（它自己的页面有毛病），这次再读不成也不说明「现在上不了抖音」。
+    // soft：读不成也不说明「现在上不了抖音」，不往「连着打不开」里数。上次就没读成的剧（它自己的页面有毛病）、
+    // 搜索和核对新剧（只是顺带做的，搜索页坏了不该让已经读好的几十部剧都「不算数」）都是这样。
     const one = async (file, out, read, line, soft = false) => {
       jobEnd = Date.now() + chunk.jobMs;
       await fs.writeFile(WORK + "/current.json", JSON.stringify({ run: chunk.run, file, stub: out }), "utf8");
@@ -283,7 +308,7 @@ try {
           if (job.col) {
             // 合集确实没了：记下来，改按主页作品更新。别的情况（页面没打开、认不出是不是它、读得太久）
             // 只算这部剧这次没读成，下次再读——不能因为一次没读出来就说人家的合集失效了。
-            try { out.eps = await readColTwice(job.col); } catch (e) { if (!(e instanceof Gone)) throw e; out.colGone = true; }
+            try { out.eps = await readColTwice(job.col, out.profile.cols); } catch (e) { if (!(e instanceof Gone)) throw e; out.colGone = true; }
           }
         }, (out) => `[${job.n}/${job.total}] ${job.title}：${out.error ? "没读成（" + out.error + "）" : "读好了" + (out.colGone ? "，合集打不开，按主页作品算" : "") + (out.eps ? `，合集里 ${out.eps.length} 条` : "")}`, !!job.shaky);
         await sleep(3500);
@@ -295,11 +320,15 @@ try {
           await open("https://www.douyin.com/search/" + encodeURIComponent(job.text) + "?type=video", "/search/");
           await until(hasVideos, 20000);
           await stopIfBlocked("搜索「" + job.text + "」");
-          for (let i = 0; i < 3; i++) { await scrollDown(); await sleep(1500); }
+          for (let i = 0; i < 3; i++) {
+            await stopIfBlocked("搜索「" + job.text + "」");
+            await scrollDown();
+            await sleep(1500);
+          }
           await stopIfBlocked("搜索「" + job.text + "」");
           out.vids = await listVideos(80);
           if (!out.vids.length) throw new Error("搜索结果没加载出来");
-        }, (out) => `搜索 ${job.q}/${job.total}「${job.text}」：${out.error ? "没搜成（" + out.error + "）" : out.vids.length + " 条结果"}`);
+        }, (out) => `搜索 ${job.q}/${job.total}「${job.text}」：${out.error ? "没搜成（" + out.error + "）" : out.vids.length + " 条结果"}`, true);
         await sleep(12000);
       }
       // 搜到的新剧：打开视频找到作者，再读主页和这部剧的合集
@@ -319,9 +348,9 @@ try {
             .find((x) => flat(x.name).length >= 2 && flat(cand.text).includes(flat(x.name))) || null;
           if (out.col) {
             // 合集确实没了：记下来，由 assistant.py 判它不能进（不能把一个打不开的合集链接放到网站上）
-            try { out.eps = await readColTwice(out.col.href); } catch (e) { if (!(e instanceof Gone)) throw e; out.colGone = true; }
+            try { out.eps = await readColTwice(out.col.href, out.profile.cols); } catch (e) { if (!(e instanceof Gone)) throw e; out.colGone = true; }
           }
-        }, (out) => `核对新剧 ${cand.n}/${cand.total} ${cand.author}：${out.error ? "没读成（" + out.error + "）" : out.colGone ? "合集打不开了" : out.col ? out.col.name : "没有合集，按主页作品算"}`);
+        }, (out) => `核对新剧 ${cand.n}/${cand.total} ${cand.author}：${out.error ? "没读成（" + out.error + "）" : out.colGone ? "合集打不开了" : out.col ? out.col.name : "没有合集，按主页作品算"}`, true);
         await sleep(6000);
       }
       if (more) {
@@ -334,7 +363,11 @@ try {
       if (e instanceof Blocked) {
         result.state = "blocked";
         result.note = e.message;
-        try { await task.handOff(); } catch { /* 交不出去也没关系，报告里会写明要做什么 */ }
+        // 先把「遇到验证」写下来，再把任务交给你：万一交的时候卡住或者断了，助手也知道该停，不会接着往下翻页。
+        await fs.writeFile(WORK + "/chunk-result.json", JSON.stringify(result), "utf8").catch(() => {});
+        try {
+          await Promise.race([task.handOff(), new Promise((r) => setTimeout(r, 20000))]);
+        } catch { /* 交不出去也没关系，报告里会写明要做什么 */ }
       } else if (e instanceof GiveUp) {
         result.state = "giveup";
         result.note = e.message;

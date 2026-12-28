@@ -120,7 +120,7 @@ def decide(state: dict, ok_at: dt.datetime | None, t: dt.datetime, force: bool =
     if tried and tried <= t and (not ok_at or tried > ok_at) and result in ("blocked", "failed", "timeout", "crashed"):
         slow = result == "blocked" or failures(state) > FAST_RETRIES
         wait = dt.timedelta(hours=BLOCKED_RETRY_HOURS if slow else RETRY_HOURS)
-        if t - tried < wait:
+        if t - tried < wait - dt.timedelta(minutes=SLACK_MINUTES):  # 差几秒就让它再等一个小时的话，3 小时会变成 4 小时
             return False, f"上次{RESULT_TEXT[result]}，过一会儿再试", tried + wait
     return True, "到时间了" if ok_at else "还没有成功更新的记录", None
 
@@ -151,8 +151,10 @@ def online(wait: int = NET_WAIT_SECONDS) -> bool:
 def catch_up(log) -> None:
     """开始之前，先把 GitHub 上的新改动接到这台电脑上（比如在网页上合并了别人的修改）。
     不这样的话，这台电脑上的数据就比网上的旧，更新完会推不上去，而且之后每次都推不上去。
-    只在「网上比这里新、这里没有还没推上去的提交」这一种情况下做，用的是最保守的办法（只往前接，不合并不改写）；
-    其他情况（两边都有新提交、连不上网、没接 GitHub）一律不动，照常更新，发布那一步自己会说清楚。"""
+    两种情况会动手，别的情况（连不上网、没接 GitHub、两边改了同样的东西）一律不动，照常更新，发布那一步自己会说清楚：
+    - 网上比这里新，这里没有还没推上去的提交：直接往前接；
+    - 两边都有新提交，但这里的只是助手自己存的数据（上次没推上去），网上的又没碰过数据：把这里的挪到网上那些后面。
+      不这么做的话，在网页上合并一个跟数据无关的改动，就会让网站从此再也更新不了。"""
     git = shutil.which("git")
     if not git or not (ROOT / ".git").exists():
         return
@@ -172,7 +174,17 @@ def catch_up(log) -> None:
     if not behind:
         return
     if ahead:
-        log.write("GitHub 上和这台电脑上各有对方没有的提交，没有自动合并，照常更新。\n".encode("utf-8"))
+        ours = run("diff", "--name-only", "@{u}...HEAD")
+        theirs = run("diff", "--name-only", "HEAD...@{u}")
+        apart = (ours[0] == theirs[0] == 0 and set(ours[1].split("\n")) <= {"", "data/dramas.json", "data/archive.json"}
+                 and not any(x.strip('"').startswith("data/") for x in theirs[1].split("\n"))
+                 and run("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")[1].strip() == "origin/main")
+        if apart and run("rebase", "@{u}")[0] == 0:
+            log.write(f"先把 GitHub 上的 {behind} 个新提交接到了这台电脑上，上次没推上去的数据排在它们后面。\n".encode("utf-8"))
+        else:
+            if apart:
+                run("rebase", "--abort")
+            log.write("GitHub 上和这台电脑上各有对方没有的提交，没有自动合并，照常更新。\n".encode("utf-8"))
     elif run("merge", "--ff-only", "@{u}")[0] == 0:
         log.write(f"先把 GitHub 上的 {behind} 个新提交接到了这台电脑上。\n".encode("utf-8"))
     else:

@@ -66,7 +66,7 @@ class Decide(unittest.TestCase):
 
     def test_blocked_retries_once_a_day(self):
         self.assertFalse(self.due(state("blocked", 10, 1), 80)[0])
-        self.assertFalse(self.due(state("blocked", 23.9, 1), None)[0])
+        self.assertFalse(self.due(state("blocked", 23.8, 1), None)[0])
         self.assertTrue(self.due(state("blocked", 24, 1), 80)[0])
 
     def test_many_failures_slow_down(self):
@@ -86,6 +86,11 @@ class Decide(unittest.TestCase):
         self.assertTrue(self.due(state("busy", 0.2), 80)[0])
         self.assertTrue(self.due(state("nobrowser", 0.2), 80)[0])  # 浏览器没开：下一个小时就再看
         self.assertTrue(self.due(state("ok", 80), 80)[0])
+
+    def test_retry_that_comes_a_few_seconds_early_is_not_put_off_for_another_hour(self):
+        for result, hours in (("failed", 3), ("blocked", 24)):
+            self.assertTrue(self.due(state(result, hours - 5 / 3600, 1), None)[0], result)
+            self.assertFalse(self.due(state(result, hours - 1, 1), None)[0], result)
 
     def test_clock_moved_back_does_not_block_forever(self):
         self.assertTrue(self.due({}, -5)[0])  # 记录里的成功时间在「未来」
@@ -532,6 +537,7 @@ MOCK_BROWSER = r'''
     goto: async (u) => {
       guard();
       note("goto " + u);
+      if (tab.popup && !st.passed) throw new Error("mock: 验证已经跳出来了，不能离开这个页面");
       if (/hang/.test(u)) await new Promise((r) => setTimeout(r, 1e9));
       if (/takeover/.test(u)) { st.space.ownership = "agentDelegatedToUser"; save(); throw new Error(PAUSED); }
       if (/slow/.test(u)) vnow += 300000;
@@ -550,12 +556,17 @@ MOCK_BROWSER = r'''
       save();
       if (/latecommit/.test(u)) throw timeout(true);
     },
-    waitForTimeout: async (ms) => { vnow += ms; },
+    waitForTimeout: async (ms) => {
+      vnow += ms;
+      if (/restpop/.test(tab.from || "") && ms >= 3500 && ms < 5000) { tab.popup = true; save(); }  // 读完一部、歇一会儿的时候跳出验证
+      if (/colspop/.test(tab.from || "") && tab.head) { tab.popup = true; save(); }  // 等合集列表的那几秒里跳出验证
+    },
     evaluate: async (fn, arg) => {
       guard();
       const src = String(fn);
       if (/drift/.test(tab.from || "") && src.includes('a[href*="/user/"]')) { tab.url = "https://www.douyin.com/jingxuan?modal_id=9"; save(); }
       const url = tab.url || "", key = url + " " + (tab.from || "");
+      if (src.includes("粉丝") && /showSubTab/.test(url)) { tab.head = true; save(); }
       const good = !(/bad/.test(key) && !st.healed) && !(/verify/.test(url) && !st.passed) && !/empty/.test(key) && url !== "about:blank";
       const mix = src.includes('[data-e2e="aweme-mix"] a[href');  // 只在合集自己那一列里找集数的那几句
       const mine = url.includes(arg) || (/\/video\/\d+/.test(url) && (tab.html || "").includes(arg));
@@ -567,6 +578,12 @@ MOCK_BROWSER = r'''
       if (src.includes("点击加载更多")) {  // 找「点击加载更多」这个按钮；arg 为真才真的点下去
         if (tab.popup && !st.passed) throw new Error("mock: 验证已经跳出来了，不能再在页面上找按钮、点按钮");
         if (/swap/.test(key)) { tab.url = "https://www.douyin.com/video/6641300000000000777"; tab.html = ""; save(); return false; }
+        if (/lagmore/.test(key)) {  // 按钮点一下就不见了，过五秒下一批才加载出来
+          if (tab.until && vnow < tab.until) return false;
+          if ((tab.clicks || 0) >= 3) return false;
+          if (arg) { tab.clicks = (tab.clicks || 0) + 1; tab.until = vnow + 5000; save(); }
+          return true;
+        }
         const more = /long/.test(key) || (/more3/.test(key) && (tab.clicks || 0) < 3) || (/morepop/.test(key) && !tab.clicks);
         if (more && arg) { tab.clicks = (tab.clicks || 0) + 1; if (/morepop/.test(key)) tab.popup = true; save(); }
         return more;
@@ -576,10 +593,12 @@ MOCK_BROWSER = r'''
         const count = 3 + 3 * (tab.clicks || 0);
         return { mine, eps: own ? Array.from({ length: count }, (_, i) => i + 1).map((n) => ({ n, title: "第" + n + "回", href: "https://www.douyin.com/video/664130000000000000" + n, extra: "1.2万" })) : [] };
       }
+      if (src.includes("new Set([...document") && src.includes(".size")) return 3 + 3 * (tab.clicks || 0) - (tab.until && vnow < tab.until ? 3 : 0);
       if (src.replace(/\s/g, "") === "()=>location.href") return url;
       if (src.includes("captcha")) return (/verify/.test(url) || !!tab.popup) && !st.passed;
+      if (src.includes("scrollTo") && tab.popup && !st.passed) { note("scrolled on top of a verification"); }
       if (src.includes("scrollTo")) { if (/scrollpop/.test(key)) { tab.popup = true; save(); } return undefined; }
-      if (src.includes("head:")) return { head: "某作者 | 关注 | 12 | 粉丝 | 34.5万 | 获赞 | 100万", cols: /newauthor/.test(url) ? [{ href: "https://www.douyin.com/collection/7777" + (/deadcol/.test(url) ? "gone" : ""), text: "《新剧甲》 12.3万播放" }] : [] };
+      if (src.includes("head:")) return { head: "某作者 | 关注 | 12 | 粉丝 | 34.5万 | 获赞 | 100万", cols: st.cols ? st.cols : /newauthor/.test(url) ? [{ href: "https://www.douyin.com/collection/7777" + (/deadcol/.test(url) ? "gone" : ""), text: "《新剧甲》 12.3万播放" }] : [] };
       if (src.includes('endsWith("/self")')) return "https://www.douyin.com/user/newauthor" + (/deadcol/.test(key) ? "deadcol" : "");
       if (src.includes("seen.add(h)")) {
         if (!good) return [];
@@ -595,7 +614,10 @@ MOCK_BROWSER = r'''
     page: (label) => { const t = st.space.tabs.find((x) => x.label === label); if (!t) throw new Error("page " + label + " was closed"); return makePage(t); },
     newPage: async () => { guard(); st.space.made = (st.space.made || 0) + 1; const t = { label: "p" + st.space.made, openedBy: "agent", url: "" }; st.space.tabs.push(t); note("newPage " + t.label); return makePage(t); },
     finish: async (opt) => { guard(); note("finish " + JSON.stringify(opt)); st.space = null; save(); },
-    handOff: async () => { guard(); st.space.ownership = "agentDelegatedToUser"; note("handOff"); },
+    handOff: async () => {
+      if (st.dieOnHandOff) process.exit(1);
+      if (st.hangOnHandOff) await new Promise((r) => setTimeout(r, 1e9));
+      guard(); st.space.ownership = "agentDelegatedToUser"; note("handOff"); },
   });
   const need = (own) => { if (!st.space || st.space.ownership !== own) throw new Error("task space is not " + own); };
   globalThis.listTaskSpaces = async () => {
@@ -927,6 +949,55 @@ class Browser(unittest.TestCase):
         self.assertIn("今天已经读好 1 部，接着读剩下的 1 部", printed)
 
     # ---- 验证、任务在用户手上
+
+    def test_verification_between_two_pages_is_not_walked_away_from(self):
+        for kind, where in (("restpop", "打开 https://www.douyin.com/user/ok2?showSubTab=compilation 之前"), ("colspop", "作者主页 https://www.douyin.com/user/colspop1")):
+            with self.subTest(kind):
+                self.fake.set(space=None, passed=False, log=[])
+                jobs = drama_jobs(["x", "ok"])
+                jobs["dramas"][0].update(id=kind, profile=f"https://www.douyin.com/user/{kind}1", col="")
+                jobs["dramas"][1]["id"] = kind + "-next"
+                state, text, printed = self.browse(jobs)
+                self.assertEqual(state, "blocked", printed)
+                self.assertTrue(text.startswith(where), text)
+                self.assertNotIn(kind + "-next", self.outs())
+                self.fake.set(passed=True)
+                self.assertEqual(self.browse(jobs)[0], "ok")
+                (self.work / "prof" / "ok2.json").unlink()
+
+    def test_no_scrolling_on_top_of_a_verification(self):
+        self.browse(drama_jobs(["ok", "scrollpop", "ok"]))
+        self.assertNotIn("scrolled on top of a verification", self.fake.log())
+
+    def test_verification_is_remembered_even_if_handing_over_fails(self):
+        for how in ("dieOnHandOff", "hangOnHandOff"):
+            with self.subTest(how):
+                self.fake.set(space=None, log=[], **{"dieOnHandOff": False, "hangOnHandOff": False, how: True})
+                self.a.SESSION_MS, self.a.GRACE_SECONDS = 4000, 5  # 交的时候卡死：这一段到时限被停掉
+                state, text, printed = self.browse(drama_jobs(["ok", "verify", "ok", "ok"]))
+                self.assertEqual(state, "blocked", printed)
+                self.assertIn("/user/verify2", text)
+                self.assertEqual(self.gotos("/user/ok3"), 0)  # 没有接着往下翻
+
+    def test_searches_that_all_fail_do_not_spoil_the_run(self):
+        jobs = drama_jobs(["ok"], queries=[{"q": i, "text": f"bad{i}", "total": 6} for i in range(1, 7)])
+        jobs["queries"] = [q["text"] for q in jobs["queries"]]
+        state, text, printed = self.browse(jobs)
+        self.assertEqual(state, "ok", printed)
+        self.assertEqual(sum(1 for o in self.outs("search").values() if o.get("error")), 6)
+        self.assertIsNone(self.fake.state()["space"])  # 浏览器里的任务照样收了尾
+
+    def test_slow_loading_collection_is_waited_for(self):
+        self.fake.set(cols=[{"href": "https://www.douyin.com/collection/771lagmore/1", "text": "某剧 12.3万 播放 更新至 12 集"}])
+        state, _, printed = self.browse(drama_jobs(["collagmore"]))
+        self.assertEqual(state, "ok", printed)
+        self.assertEqual(len(self.outs()["d1"]["eps"]), 12)
+
+    def test_collection_with_fewer_episodes_than_announced_is_still_accepted(self):
+        self.fake.set(cols=[{"href": "https://www.douyin.com/collection/771/1", "text": "某剧 12.3万 播放 更新至 5 集"}])
+        state, _, printed = self.browse(drama_jobs(["ok"]))
+        self.assertEqual(state, "ok", printed)
+        self.assertEqual(len(self.outs()["d1"]["eps"]), 3)  # 作者隐藏了两集：等过了还是三集，就按三集算
 
     def test_long_collection_is_listed_in_full(self):
         state, _, printed = self.browse(drama_jobs(["colmore3"]))
@@ -1424,6 +1495,47 @@ class Assistant(unittest.TestCase):
         self.assertIsInstance(json.loads((base / "state.json").read_text(encoding="utf-8")), dict)
         self.assertEqual(len(json.loads((base / today / "plan.json").read_text(encoding="utf-8"))), 50)
 
+    def test_data_file_held_by_another_program_changes_nothing_and_can_be_retried(self):
+        import library
+        self.as_the_real_thing()
+        self.into_git()
+        self.reads({})
+        db_path, ar_path = self.data, self.data.with_name("archive.json")
+        before = (db_path.read_bytes(), ar_path.read_bytes())
+        real = library.put
+
+        def put(path, content):  # 已下架名单存进去了，在库名单怎么也存不进去
+            if path == db_path:
+                raise PermissionError(13, "另一个程序正在使用此文件")
+            real(path, content)
+        library.put = put
+        try:
+            code, out = self.main("--no-find-new", "--unattended")
+        finally:
+            library.put = real
+        self.assertEqual(code, 4, out)
+        self.assertIn("数据还是原来的样子", out)
+        self.assertEqual((db_path.read_bytes(), ar_path.read_bytes()), before)  # 两份都是原样，没有只换一份
+        self.assertEqual(self.published, [])
+        self.assertFalse(self.last_run()["last"]["ok"])
+        code, out = self.main("--no-find-new", "--unattended")  # 下一次：没有被当成「别人改到一半」，正常存、正常发布
+        self.assertEqual(code, 0, out)
+        self.assertEqual(len(self.published), 1)
+
+    def test_drama_in_both_lists_is_never_saved_or_published(self):
+        self.as_the_real_thing()
+        db = json.loads(self.data.read_text(encoding="utf-8"))
+        ar_path = self.data.with_name("archive.json")
+        ar = json.loads(ar_path.read_text(encoding="utf-8"))
+        ar["dramas"].append(dict(db["dramas"][0], removedAt="2026-12-20"))
+        ar_path.write_text(json.dumps(ar, ensure_ascii=False), encoding="utf-8")
+        before = self.data.read_bytes()
+        self.reads({})
+        code, out = self.main("--no-find-new")
+        self.assertEqual(code, 1, out)
+        self.assertIn("同时在「在库」和「已下架」两份名单里", out)
+        self.assertEqual((self.data.read_bytes(), self.published), (before, []))
+
     def reads(self, bad: dict):
         """把读页面那一步换成假的：bad 里的那几部读不成（值是写进结果里的内容），别的都读成。"""
         def fake(work, jobs, **kw):
@@ -1650,6 +1762,15 @@ class Publish(unittest.TestCase):
         self.assertEqual(self.g("ls-remote", "--heads", str(self.remote)).split()[1:], ["refs/heads/main"])
         self.g("checkout", "main")  # 切回来就好了（没提交的改动跟着过来）
         self.assertEqual(self.a.publish("2026-12-28")[0], "pushed")
+
+    def test_other_files_in_the_data_folder_are_left_alone(self):
+        (self.root / "data" / "archive.tmp").write_text("半截", encoding="utf-8")
+        prints = ["x"]
+        self.assertFalse(self.a.foreign_edits({}, prints))  # 不是那两个数据文件：不拦着更新
+        self.change_data('{"a": 6}\n')
+        self.assertTrue(self.a.foreign_edits({}, prints))
+        self.assertEqual(self.a.publish("2026-12-28")[0], "pushed")
+        self.assertNotIn("archive.tmp", self.g("ls-tree", "-r", "--name-only", "origin/main"))
 
     def test_another_program_holding_git_is_reported_not_ignored(self):
         lock = self.root / ".git" / "index.lock"  # 别的程序（编辑器、另一条 git 命令）正占着
@@ -1988,6 +2109,47 @@ class Episodes(unittest.TestCase):
         self.assertEqual([e["ep"] for e in d["episodes"]][-2:], [11, 12])
         self.assertEqual(notes["fixed"], [])
 
+    def test_season_numbers_without_a_collection_follow_on(self):
+        # 没有合集，第二季又从 1 数起：「第二季|05」「|06」紧跟着库里最新那集（第二季|04），接着往下排；不连着的不加，提醒一声
+        d = self.drama()
+        d["episodes"][2]["title"] = "第二季EP04"
+        works = [("7745000000000000004", "1.1万 美人皮第三季|01 #libtv"), ("7745000000000000003", "1.1万 美人皮第二季|08 #libtv"),
+                 ("7745000000000000002", "1.5万 美人皮|06 本来说好 #libtv"), ("7745000000000000001", "1.4万 美人皮第二季|05 #libtv"),
+                 ("7720938376492305691", "1.8万 美人皮，第二季|04 #libtv")]
+        d, notes = self.apply(works, d)
+        self.assertEqual([(e["ep"], a) for e, a in zip(d["episodes"][3:], ("1", "2"))], [(4, "1"), (5, "2")])
+        self.assertEqual(d["episodes"][3]["title"], "第二季EP05")
+        self.assertEqual([self.a.vid(e["url"])[-1] for e in d["episodes"][3:]], ["1", "2"])
+        self.assertEqual(sum("不确定该排第几集" in x for x in notes["look"]), 2)
+
+    def test_numbered_cases_follow_on_and_keep_their_own_title(self):
+        works = [("7745000000000000001", "7.1万 原创悬疑AI《美人皮Ⅱ》第九案：蚊噬三影 #rhtv"), ("7720938376492305691", "1.3万 原创悬疑AI《美人皮Ⅱ》第八案：引蛇出洞 #rhtv")]
+        d, notes = self.apply(works)
+        self.assertEqual((d["episodes"][-1]["ep"], d["episodes"][-1]["title"]), (4, "第九案：蚊噬三影"))
+
+    def test_reissue_of_a_recent_episode_is_noticed_when_several_new_ones_came_at_once(self):
+        # 库里到第 11 集，这次又多了 12、13、14 集，还有一条「第十集 补档」：第 10 集当时算最近的，不能因为刚加了三集就不提
+        new = [("772" + str(i) + "000000000000000", f"丧尸村续集《我不是丧尸》第{self.cn(n)}集 #丧尸村") for i, n in ((4, 12), (5, 13), (6, 14))]
+        new.append(("7727000000000000000", "丧尸村续集《我不是丧尸》第十集 补档，晚上还有更新 #丧尸村"))
+        d, notes = self.col(self.zombie(), range(1, 12), new)
+        self.assertEqual([e["ep"] for e in d["episodes"]], list(range(1, 15)))  # 没有多出一个假的第 15 集
+        self.assertIn("和第 10 集集数相同", notes["fixed"][0])
+
+    def test_hole_with_untitled_posts_in_it_is_mentioned_every_time(self):
+        works = [("7745000000000000009", "1.0万 《美人皮》第六集 #美人皮"), ("7745000000000000002", "2.2万 “财阀涨价” #美人皮"),
+                 ("7745000000000000001", "1.2万 “四大银行” #美人皮"), ("7720938376492305691", "1.8万 《美人皮》第三集 #美人皮")]
+        d, told = self.drama(), {}
+        for _ in range(2):
+            d, notes = self.apply(works, d)
+            self.assertEqual([e["ep"] for e in d["episodes"]], [1, 2, 3, 6])
+            self.assertTrue(any("缺第 4–5 集" in x and "2 条" in x for x in notes["look"]), notes["look"])
+
+    def test_episode_missing_from_the_profile_is_only_listed(self):
+        works = [("7720938376492305691", "1.8万 《美人皮》第三集 #x"), ("7720233280141937958", "1.8万 《美人皮》第一集 #x")]
+        d, notes = self.apply(works)
+        self.assertIn("第 2 集（没有合集", notes["lost"][0])
+        self.assertTrue(all(e.get("url") for e in d["episodes"]))
+
     def test_missed_episode_between_two_seasons_is_pointed_out_and_nothing_is_swapped(self):
         # 第二季从第一集重新数。库里第 6、7、8 集是第二季的第 1、3、4 集（第 2 集当初漏了）；第一季的第 2 集后来不在合集里了。
         # 合集里那条「第二季第二集」不能拿去顶第一季的第 2 集，助手也不能自己把它插进去、改掉后面排好的集数：指出来，等人来补。
@@ -2175,6 +2337,33 @@ class CatchUp(unittest.TestCase):
         head = self.g("rev-parse", "HEAD")
         self.assertIn("没有自动合并", self.catch_up())
         self.assertEqual(self.g("rev-parse", "HEAD"), head)
+
+    def unpushed_data(self):
+        (self.root / "data").mkdir(exist_ok=True)
+        (self.root / "data" / "dramas.json").write_text('{"上次没推上去": 1}\n', encoding="utf-8")
+        self.g("add", "-A")
+        self.g("commit", "-m", "更新助手")
+
+    def test_unpushed_data_is_put_on_top_of_unrelated_changes(self):
+        self.someone_pushes()  # 网页上合并了一个跟数据无关的改动
+        self.unpushed_data()   # 这台电脑上还有上次没推上去的数据
+        self.assertIn("排在它们后面", self.catch_up())
+        self.assertEqual(self.g("rev-list", "--left-right", "--count", "HEAD...@{u}").split(), ["1", "0"])
+        self.assertEqual((self.root / "data.txt").read_text(encoding="utf-8"), "别人改的\n")
+        self.assertIn("上次没推上去", (self.root / "data" / "dramas.json").read_text(encoding="utf-8"))
+        self.g("push")
+
+    def test_data_changed_on_both_sides_is_left_for_a_person(self):
+        (self.other / "data").mkdir()
+        (self.other / "data" / "dramas.json").write_text('{"网上改的": 1}\n', encoding="utf-8")
+        self.g("add", "-A", cwd=self.other)
+        self.g("commit", "-m", "网上改数据", cwd=self.other)
+        self.g("push", "origin", "main", cwd=self.other)
+        self.unpushed_data()
+        head = self.g("rev-parse", "HEAD")
+        self.assertIn("没有自动合并", self.catch_up())
+        self.assertEqual(self.g("rev-parse", "HEAD"), head)
+        self.assertEqual(self.g("status", "--porcelain"), "")
 
     def test_quiet_when_github_cannot_be_reached_or_there_is_no_git(self):
         self.remote.rename(self.remote.with_name("gone.git"))

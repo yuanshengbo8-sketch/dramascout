@@ -157,6 +157,21 @@ def numbers_in(text: str) -> set[int]:
     return {n for n in found if n}
 
 
+def local_no(text: str) -> tuple[str, str, int] | None:
+    """作者在这一季里写的编号：（第几季，用的什么说法，第几）。author_ep 不认的写法这里认：第二季|07、Ⅱ 第九案、第三话。
+    只用来和库里最新的一集比「是不是紧挨着的下一个」（见 apply_one），不能单独当集数用。写了两个编号的不认。"""
+    head = re.sub(r"(?<![A-Za-z])EPO(?=\d)", "EP0", text.split("#")[0], flags=re.I)
+    season = re.search(r"第\s*([一二三四五六七八九十\d]+)\s*季", head)
+    found = {(u, cn_to_int(n)) for n, u in re.findall(r"第\s*([\d零一二三四五六七八九十百]+)\s*([集案话回])", head)}
+    found |= {("EP", int(n)) for n in re.findall(r"(?<![A-Za-z])EP\s*\.?\s*(\d{1,3})(?!\d)", head, flags=re.I)}
+    if not found:
+        found = {("|", int(n)) for n in re.findall(r"[|｜]\s*(\d{1,3})(?![\d万.])", head)}
+    if len(found) != 1:
+        return None
+    unit, n = found.pop()
+    return (str(cn_to_int(season.group(1))) if season else "", unit, n) if n else None
+
+
 def name_pattern(name: str) -> str:
     """剧名的写法：中间的空格可有可无（库里是「OFF LIMITS」，作者有时写成「OFFLIMITS」）。"""
     return r"\s*".join(re.escape(x) for x in name.split())
@@ -471,6 +486,9 @@ def run_browser(work: Path, jobs: dict, finish: bool = True, take_back: bool = T
             return "giveup", (f"{res.get('note') or '连着好几个页面都没打开'}（多半是断网了，或者抖音暂时打不开、登录掉了），助手先停下了，"
                               "下面的报告只包含已经读到的部分。确认 Ego 浏览器里能正常打开抖音，再运行一次会接着读。")
         # 这一段没有正常结束：卡死被停掉了，或者 ego-browser 命令自己报了错
+        wall = work / "BLOCKED.txt"
+        if wall.exists():  # 是在遇到验证以后才断的：照样算遇到验证，停下来等人，不能再开一段接着翻页
+            return "blocked", wall.read_text(encoding="utf-8", errors="replace")
         strikes += 1
         who = blame(work, run, "读这一个的时候浏览器卡住了")
         if who:
@@ -562,6 +580,9 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
         upper = min((x for x in no_of if x > n), default=None)
         return {x - no_of[x] for x in (lower, upper) if x is not None}
 
+    # 「最近几集」从这次加新集之前数起：一次加了好几集的话，边加边数会把本来算最近的那几集挤出去，
+    # 它们重发的视频就没人提，甚至被当成新的一集。
+    top0 = max((e["ep"] for e in d.get("episodes", [])), default=0)
     swapped = 0
     # 作者偶尔不写剧名、只写「第七集」。平时这种不认（主页上还有他别的片子）；只有它正好是缺的那个集数、
     # 又是在前后两集之间发的，才当成这部剧的——不然网站上会从第 6 集直接跳到第 8 集。见下面「集数跳了」。
@@ -596,7 +617,7 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
             elif not want and len(twins) == 1 and lost.get(twins[0]["ep"]) is twins[0]:  # 没写集数，但和合集里没了的那一集同名
                 old = twins[0]
         if old and int(k) > int(vid(old["url"])) and ours:
-            recent = old["ep"] > top - 3  # 只自动处理最近的几集；更早的拿不准
+            recent = old["ep"] > top0 - 3  # 只自动处理最近的几集；更早的拿不准
             # 「不在合集里」不等于「删了」：作者主页上原来那条还在的话，两条都活着，哪条算数要人来定
             if recent and swapped < 2 and vid(old["url"]) not in work_ids:
                 for row in d.get("log", []):
@@ -643,7 +664,7 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
 
         # （三）集数和最近的某一集一样，又有别的迹象说明是同一集（作者说了是重发、标题一样、或者除了集数什么都没写）：
         # 是那一集的另一个版本（合规版、修改版……），不是新的一集。链接换不换要人来定。
-        same = [e for e in d.get("episodes", []) if want and e["ep"] > top - 3 and vid(e.get("url", "")) != k
+        same = [e for e in d.get("episodes", []) if want and e["ep"] > top0 - 3 and vid(e.get("url", "")) != k
                 and (no_of[e["ep"]] == want if e["ep"] in no_of else e["ep"] == want + shift)]
         if same and ours and (redo or bare == "第 0 集" or alike(same[0].get("title") or "", bare)):
             if once(k):
@@ -651,7 +672,17 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
                              f"没有当成新的一集，网站上的链接也没换。请你看一眼：{url}")
             older.append((date, f"（和第 {same[0]['ep']} 集集数相同，像是另一个版本）" + text[:50], url))
             continue
-        if k not in in_col and not (want and want > top):
+        # 没有合集的剧，第二季又从 1 数起、或者写「第九案」「|08」的，上面都认不出集数。库里最新那一集的编号写法和它一样、
+        # 季也一样、它又正好是下一个，就接着往下排。对不上的照旧不加。
+        follows = False
+        if not in_col and not (want and want > top) and mentions(head, d) and k in likes_now:
+            last_ep = max(d.get("episodes", []), key=lambda e: e["ep"], default={})
+            mine_no, last_no = local_no(text), local_no(seen_text.get(vid(last_ep.get("url", "")), ""))
+            follows = bool(mine_no and last_no and mine_no[1:] == (last_no[1], last_no[2] + 1)
+                           and (mine_no[0] == last_no[0] or not mine_no[0] or not last_no[0]))  # 有时写「第二季」有时不写，都写了就得一样
+            if mine_no and not follows and not redo and not twins and once("lost-count:" + k):
+                look.append(f"《{d['title']}》有一条写着剧名和编号的新视频没有自动加（{date} 发的），不确定该排第几集，请你看一眼：{url}")
+        if k not in in_col and not (want and want > top) and not follows:
             older.append((date, "（可能是重发或番外）" + text[:50], url))  # 合集外的作品要写明集数，而且比库里的大
             continue
         if not mentions(head, d) and not (k in in_col and want and want > top):  # 合集里常混进别的片子、请假通知
@@ -662,7 +693,7 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
             older.append((date, "（和已有的一集同名，多半是重发）" + text[:50], url))
             continue
         ep = want if want and want > top else top + 1
-        if want:
+        if want and not follows:
             shift = ep - want
             no_of[ep] = want
         if top and ep > top + 1:  # 集数跳了：缺的那几集也许就在主页上，只是作者没写剧名
@@ -682,6 +713,13 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
                 guessed.add(n)
                 no_of[n] = n - shift
         item = {"ep": ep, "title": episode_title(text, d, ep), "url": url, "date": date}
+        if follows:  # 标题也跟着上一集的样子：第二季EP06 → 第二季EP07；「原创悬疑AI 第九案：……」从「第九案」写起
+            was = re.fullmatch(r"(.*?)(\d+)", last_ep.get("title") or "")
+            part = re.search(r"第\s*[\d零一二三四五六七八九十百]+\s*[案话回].*", item["title"])
+            if part:
+                item["title"] = part.group(0)
+            elif was and int(was.group(2)) == last_no[2] and item["title"] in ("", f"第 {ep} 集"):
+                item["title"] = f"{was.group(1)}{mine_no[2]:0{len(was.group(2))}d}"
         if k in likes_now:
             item["likes"] = likes_now[k]
         d.setdefault("episodes", []).append(item)
@@ -694,6 +732,28 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
     if lost and not out.get("colGone"):
         gone = sorted(lost)
         notes.setdefault("lost", []).append(f"《{d['title']}》第 {'、'.join(map(str, gone[:12]))} 集" + (f" 等 {len(gone)} 集" if len(gone) > 12 else ""))
+    if not in_col and not out.get("colGone"):
+        # 没有合集的剧，只能从主页上看：前后的作品都在、偏偏少了这一集，它的链接就可能打不开了。
+        # 也可能是作者暂时隐藏、过几天又放出来，所以只在报告里列一下，不动数据，也不当成「换了视频」。
+        shown = [int(vid(w["href"])) for w in prof.get("works", [])
+                 if vid(w["href"]) and parse_work(w["text"])[0] is not None and not w["text"].startswith("置顶")]
+        away = sorted(e["ep"] for e in d.get("episodes", []) if (k := vid(e.get("url", ""))) and k not in work_ids
+                      and shown and min(shown) < int(k) < max(shown))
+        if away:
+            notes.setdefault("lost", []).append(f"《{d['title']}》第 {'、'.join(map(str, away[:12]))} 集" + (f" 等 {len(away)} 集" if len(away) > 12 else "")
+                                                + "（没有合集，作者主页上没看到：可能删了、链接打不开，也可能只是暂时隐藏）")
+    # 库里中间空着几集，而作者正好在那段时间发过几条带剧名、没写集数的：每次都提醒，直到有人补上
+    rows = sorted((e for e in d.get("episodes", []) if vid(e.get("url", ""))), key=lambda e: e["ep"])
+    have = {vid(x.get("url", "")) for x in [*d.get("episodes", []), *d.get("extras", [])]}
+    nums_have = {e["ep"] for e in d.get("episodes", [])}
+    for one, two in zip(rows, rows[1:]):
+        hole = [n for n in range(one["ep"] + 1, two["ep"]) if n not in nums_have]
+        between = [wid for wid, wl, text in works if hole and wl is not None and wid not in have
+                   and int(vid(one["url"])) < int(wid) < int(vid(two["url"])) and mentions(text, d) and not author_ep(text)
+                   and not EXTRA_RE.search(text) and not RANGE_RE.search(text)]
+        if between:
+            look.append(f"《{d['title']}》网站上缺第 {hole[0]}" + (f"–{hole[-1]}" if len(hole) > 1 else "") + f" 集，作者那段时间正好发过 {len(between)} 条没写集数的视频，"
+                        "多半就是它们。请把这句话告诉 Claude 来补")
     if added:
         d["episodes"].sort(key=lambda e: e["ep"])
         last = max(added, key=lambda e: e["ep"])
@@ -896,7 +956,7 @@ def write_report(path: Path, today: str, notes: dict, summary: list[str]) -> Non
              "<h2>播放量变化</h2>", ul(notes["heat"]),
              "<details><summary>其他（一般不用看）</summary>",
              "<h3>没读成的剧</h3>", ul(notes["errors"]),
-             "<h3>库里的视频现在不在合集里的集（多半是作者整理过合集，链接一般还能打开）</h3>", ul(notes.get("lost", [])),
+             "<h3>库里的视频现在不在合集里、或者主页上没看到的集（不在合集里的，多半是作者整理过合集，链接一般还能打开）</h3>", ul(notes.get("lost", [])),
              "<h3>合集或主页里有、但没有自动加的视频（发得比库里最新一集早，或者拿不准）</h3>",
              "".join(f"<p><b>{e(t)}</b></p>" + links(rows, lambda r: f"<li>{e(r[0])} <a href='{e(r[2])}' target=_blank rel=noopener>{e(r[1]) or '（没有文字）'}</a></li>") for t, rows in notes["older"]) or "<p class=m>没有。</p>",
              "<h3>以前就出现过的其他合集</h3>",
@@ -911,9 +971,14 @@ def write_report(path: Path, today: str, notes: dict, summary: list[str]) -> Non
     path.write_text(f"<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>剧探更新助手 {e(today)}</title><style>{css}</style>{''.join(body)}</html>", encoding="utf-8")
 
 
+def data_files() -> list[str]:
+    """助手自己会改的那两个数据文件。提交、查看改动都只认它们，data/ 里别的文件不碰。"""
+    return [f"data/{name}" for name in ("dramas.json", "archive.json") if (ROOT / "data" / name).exists()]
+
+
 def publish(today: str) -> tuple[str, str]:
     """把数据的改动提交并推送到 GitHub。推上去之后 GitHub 会自动重新发布网站，所有人刷新就能看到。
-    只提交 data/ 里的文件，别的改动不碰。返回（结果代号，给人看的话）：
+    只提交 data/ 里那两个数据文件，别的改动不碰。返回（结果代号，给人看的话）：
     pushed 推上去了 / same 没有要推的 / local 没接 GitHub / commit-failed / push-failed。"""
     git = shutil.which("git")
     if not (ROOT / ".git").exists() or not git:
@@ -930,14 +995,15 @@ def publish(today: str) -> tuple[str, str]:
         return "push-failed", ("改动已经保存在你电脑上，但没有发布：这个文件夹现在不在发布网站用的那条线（main）上"
                                f"（现在跟的是「{up.splitlines()[-1][:60] if code == 0 and up else '没有对应的线'}」）。请把这句话告诉 Claude。")
     for attempt in range(3):  # 别的程序（编辑器、另一条 git 命令）正占着的时候会失败，等一下再试
-        code, text = run("add", "--", "data")
+        code, text = run("add", "--", *data_files())
         if code == 0:
             break
         time.sleep(1)
     else:
-        return "commit-failed", "改动已经保存在你电脑上，但提交时出错了，没有发布：" + (text.splitlines() or [""])[0][:200]
-    if run("diff", "--cached", "--quiet", "--", "data")[0] != 0:
-        code, text = run("commit", "-m", f"更新助手：{today} 的数据更新", "--", "data")
+        hint = "如果下次还是这样，请把这句话告诉 Claude。" if "index.lock" in text else ""  # 多半是别的 git 程序中途断了留下的
+        return "commit-failed", f"改动已经保存在你电脑上，但提交时出错了，没有发布。{hint}（{(text.splitlines() or [''])[0][:200]}）"
+    if run("diff", "--cached", "--quiet", "--", *data_files())[0] != 0:
+        code, text = run("commit", "-m", f"更新助手：{today} 的数据更新", "--", *data_files())
         if code != 0:
             return "commit-failed", "改动已经保存在你电脑上，但提交时出错了，没有发布：" + text[-200:]
     code, text = run("rev-list", "--count", "@{u}..HEAD")
@@ -958,7 +1024,7 @@ def foreign_edits(state: dict, prints: list[str]) -> bool:
     git = shutil.which("git")
     if not (ROOT / ".git").exists() or not git:
         return False
-    code, text = runlock.call([git, "-C", str(ROOT), "status", "--porcelain", "--", "data"], 60)
+    code, text = runlock.call([git, "-C", str(ROOT), "status", "--porcelain", "--", "data/dramas.json", "data/archive.json"], 60)
     return code == 0 and bool(text.strip()) and state.get("savedPrint") != prints
 
 
@@ -1028,6 +1094,7 @@ def main() -> int:
     db = json.loads(data_path.read_text(encoding="utf-8"))
     archive = library.load_archive(archive_path)
     before = json.dumps([db, archive], ensure_ascii=False, sort_keys=True)  # 最后比一比，数据到底变没变
+    both = [d["title"] for d in archive["dramas"] if d["id"] in {x["id"] for x in db["dramas"]}]  # 正常不会有：上次存到一半断了才会
     only = {x for x in args.only.split(",") if x}
     pool = db["dramas"] + archive["dramas"]
     state_file = base / "state.json"
@@ -1163,13 +1230,20 @@ def main() -> int:
     if fresh:  # 这次真的读到了东西，网站上的「资料更新于」才往前走
         db["updated"] = max(db.get("updated", ""), today)
     errors = build.check(db)
+    if both:
+        errors.append(f"《{'》《'.join(both[:3])}》同时在「在库」和「已下架」两份名单里（多半是上次存到一半断了），请把这句话告诉 Claude")
     summary = [f"检查了 {len(outs)} / {len(targets)} 部剧",
                f"新增 {len(notes['new_eps'])} 部剧的新集，{len(notes['status'])} 部状态有变化",
                f"核对了 {len(notes['cand_ok']) + len(notes['cand_no'])} 部搜到的新剧，{len(notes['cand_ok'])} 部可以进来（等你点头）",
                f"网站上现在 {len(db['dramas'])} 部，已下架 {len(archive['dramas'])} 部，最后一名是{notes['bar']}",
                f"作者新开的合集 {len(notes['cols_new'])} 个"]
+    if queries and not args.no_browser and browser == "ok":
+        found = [read_json(work / "search" / f"{i}.json") for i in range(1, len(queries) + 1)]
+        if all(r.get("error") for r in found):
+            summary.append(f"搜新剧的 {len(queries)} 个词这次都没搜成，别的都照常。下次还这样的话，请把这句话告诉 Claude")
     if problem:
         summary.append(problem)
+    unsaved = False
     if errors:
         summary.append("数据检查没通过，这次没有保存任何改动：" + "；".join(errors[:5]))
     elif args.dry_run:
@@ -1186,21 +1260,31 @@ def main() -> int:
             backup.mkdir(exist_ok=True)
             stamp = dt.datetime.now(TZ).strftime("%Y%m%d-%H%M%S")
             shutil.copy(data_path, backup / f"dramas-{stamp}.json")
-            if archive["dramas"] or archive_path.exists():
-                if archive_path.exists():
-                    shutil.copy(archive_path, backup / f"archive-{stamp}.json")
-                library.save(archive_path, archive)
-            library.save(data_path, db)
-            summary.append(f"改动已保存。改之前的数据备份在 _update/backup/dramas-{stamp}.json")
-            state["savedPrint"] = fingerprint(data_path, archive_path)  # 这是助手自己存的样子（见 foreign_edits）
+            old = archive_path.read_bytes() if archive_path.exists() else None
+            if old is not None:
+                shutil.copy(archive_path, backup / f"archive-{stamp}.json")
+            try:
+                if archive["dramas"] or old is not None:
+                    library.save(archive_path, archive)
+                library.save(data_path, db)
+                summary.append(f"改动已保存。改之前的数据备份在 _update/backup/dramas-{stamp}.json")
+                state["savedPrint"] = fingerprint(data_path, archive_path)  # 这是助手自己存的样子（见 foreign_edits）
+            except OSError as e:  # 文件一直被别的程序占着。两份名单要么都换、要么都不换：只换了一份的话，刚换进换出的剧会丢
+                unsaved = True
+                if old is None:
+                    archive_path.unlink(missing_ok=True)
+                elif archive_path.read_bytes() != old:
+                    library.put(archive_path, old)
+                problem = f"数据文件正被别的程序占着，这次没有存进去，数据还是原来的样子。今天读过的页面不用重读，下次会接着存。（{str(e)[:120]}）"
+                summary.append(problem)
         if foreign:  # 这次是在别人没提交的改动上跑的：不能把它记成「助手自己存的」
             state.pop("savedPrint", None)
         try:
             runlock.write_json(state_file, state)
         except OSError:
             pass
-        saved = True
-        if data_path == build.DATA:
+        saved = not unsaved
+        if saved and data_path == build.DATA:
             rebuild()
             pub, text = ("skipped", "这次没有发布到 GitHub（用了 --no-publish）") if args.no_publish else publish(today)
             summary.append(text)

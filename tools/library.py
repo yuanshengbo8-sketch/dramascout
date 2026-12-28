@@ -12,6 +12,7 @@ import datetime as dt
 import json
 import statistics
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -51,9 +52,28 @@ def load_archive(path: Path = ARCHIVE) -> dict:
 
 
 def save(path: Path, data: dict) -> None:
+    put(path, (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+
+
+def put(path: Path, content: bytes) -> None:
+    """把内容写进文件：先写到旁边的临时文件，再整个换上去，不会剩下半截。换的那一下，别的程序要是刚好开着这个文件，
+    Windows 会说「拒绝访问」：等一下再试，最多试五秒。实在不行就报错，但不留下临时文件。"""
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-    tmp.replace(path)
+    try:
+        tmp.write_bytes(content)
+        for attempt in range(50):
+            try:
+                tmp.replace(path)
+                return
+            except PermissionError:
+                if attempt == 49:
+                    raise
+                time.sleep(0.1)
+    finally:
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 def rebalance(db: dict, archive: dict, today: str, checked: set[str] = frozenset()) -> tuple[list[dict], list[dict]]:
