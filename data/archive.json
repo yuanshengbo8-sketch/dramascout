@@ -676,151 +676,6 @@
       "removedAt": "2026-12-19"
     },
     {
-      "id": "wandai",
-      "title": "万代",
-      "aka": "",
-      "creators": [
-        "尼古拉斯·张"
-      ],
-      "account": {
-        "name": "尼古拉斯·张",
-        "id": "91868142336",
-        "url": "https://www.douyin.com/user/MS4wLjABAAAAIzxSNB6WElOBSSSjghKcRY9DHlHXxRjvGgscs_6Mq47x8l9ehvdJN8nDfZjUsq7R"
-      },
-      "genres": [
-        "科幻",
-        "悬疑"
-      ],
-      "status": "久未更新",
-      "premiere": "2026-07-24",
-      "schedule": "作者发了「第一季 1—10 集完整合集」，没有明说完结；9 月 14 日之后没有新一集",
-      "summary": "海岛酒店的一场泳池事故，让林澜接触到一种未知的蓝色生命体，它在管道、泳池和人体里不断进化。后半段进入「全球篇」，人类一边撤离一边围堵。",
-      "platforms": [],
-      "log": [
-        {
-          "date": "2026-07-24",
-          "ep": 1,
-          "note": "首集上线",
-          "source": "https://www.douyin.com/video/7666038530590587817"
-        },
-        {
-          "date": "2026-09-14",
-          "ep": 10,
-          "note": "",
-          "source": "https://www.douyin.com/video/7685256779915999379"
-        }
-      ],
-      "sources": [
-        {
-          "title": "尼古拉斯·张的抖音主页",
-          "url": "https://www.douyin.com/user/MS4wLjABAAAAIzxSNB6WElOBSSSjghKcRY9DHlHXxRjvGgscs_6Mq47x8l9ehvdJN8nDfZjUsq7R"
-        },
-        {
-          "title": "《万代》抖音合集",
-          "url": "https://www.douyin.com/collection/7668277842887346217"
-        }
-      ],
-      "highlights": [
-        "异兽",
-        "末日生存",
-        "入坑方便"
-      ],
-      "reasons": [
-        "海岛酒店泳池事故里，林澜接触到一种会在管道和人体里进化的蓝色生命体。",
-        "第 6 集起进入「全球篇」，人类一边撤离一边围堵。",
-        "第一季 10 集有完整合集可以连看；第一集 10.6 万赞。"
-      ],
-      "url": "https://www.douyin.com/collection/7668277842887346217",
-      "episodes": [
-        {
-          "ep": 1,
-          "title": "蓝膜",
-          "url": "https://www.douyin.com/video/7666038530590587817",
-          "date": "2026-07-24",
-          "likes": 106000
-        },
-        {
-          "ep": 2,
-          "title": "孵化",
-          "url": "https://www.douyin.com/video/7668270798075747689",
-          "date": "2026-07-30",
-          "likes": 43000
-        },
-        {
-          "ep": 3,
-          "title": "封楼",
-          "url": "https://www.douyin.com/video/7670392115528442771",
-          "date": "2026-08-05",
-          "likes": 14000
-        },
-        {
-          "ep": 4,
-          "title": "猎体",
-          "url": "https://www.douyin.com/video/7672682955870110662",
-          "date": "2026-08-11",
-          "likes": 10000
-        },
-        {
-          "ep": 5,
-          "title": "入海",
-          "url": "https://www.douyin.com/video/7674869882937180265",
-          "date": "2026-08-17",
-          "likes": 6872
-        },
-        {
-          "ep": 6,
-          "title": "万代全球篇：食物链",
-          "url": "https://www.douyin.com/video/7677955320342239467",
-          "date": "2026-08-25",
-          "likes": 15000
-        },
-        {
-          "ep": 7,
-          "title": "无处可逃",
-          "url": "https://www.douyin.com/video/7680045147610195881",
-          "date": "2026-08-31",
-          "likes": 22000
-        },
-        {
-          "ep": 8,
-          "title": "孤岛",
-          "url": "https://www.douyin.com/video/7682108746855773894",
-          "date": "2026-09-06",
-          "likes": 2004
-        },
-        {
-          "ep": 9,
-          "title": "样本",
-          "url": "https://www.douyin.com/video/7683775309023665151",
-          "date": "2026-09-10",
-          "likes": 1617
-        },
-        {
-          "ep": 10,
-          "title": "第十集：进化的转移",
-          "url": "https://www.douyin.com/video/7685256779915999379",
-          "date": "2026-09-14",
-          "likes": 1259
-        }
-      ],
-      "extras": [
-        {
-          "title": "第一季1—10集完整合集",
-          "url": "https://www.douyin.com/video/7686741627448134912"
-        }
-      ],
-      "heat": {
-        "topLikes": 106000,
-        "plays": 16961000,
-        "followers": 60000,
-        "asOf": "2026-12-19"
-      },
-      "cover": "assets/covers/wandai.jpg",
-      "oneLine": "海岛酒店泳池事故引出蓝色未知生命体，从酒店蔓延到全球",
-      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。",
-      "removedAt": "2026-12-19"
-    },
-    {
       "id": "xuezu-shaozhu-vs-daoshi",
       "title": "血族少主VS道士少女",
       "aka": "",
@@ -912,7 +767,7 @@
           "title": "潜入",
           "url": "https://www.douyin.com/video/7698300359596412160",
           "date": "2026-10-19",
-          "likes": 8815
+          "likes": 8891
         },
         {
           "ep": 6,
@@ -933,7 +788,7 @@
           "title": "试探",
           "url": "https://www.douyin.com/video/7703832410044108987",
           "date": "2026-11-03",
-          "likes": 29000
+          "likes": 30000
         },
         {
           "ep": 9,
@@ -947,35 +802,35 @@
           "title": "围猎",
           "url": "https://www.douyin.com/video/7707496217504797603",
           "date": "2026-11-13",
-          "likes": 8373
+          "likes": 8478
         },
         {
           "ep": 11,
           "title": "将明",
           "url": "https://www.douyin.com/video/7708686869235502374",
           "date": "2026-11-16",
-          "likes": 5901
+          "likes": 5967
         },
         {
           "ep": 12,
           "title": "失序",
           "url": "https://www.douyin.com/video/7710550229082246415",
           "date": "2026-11-21",
-          "likes": 3491
+          "likes": 3577
         },
         {
           "ep": 13,
           "title": "软肋",
           "url": "https://www.douyin.com/video/7712271958490025216",
           "date": "2026-11-26",
-          "likes": 4905
+          "likes": 5139
         },
         {
           "ep": 14,
           "title": "归位",
           "url": "https://www.douyin.com/video/7713076524613733642",
           "date": "2026-11-28",
-          "likes": 5033
+          "likes": 5332
         }
       ],
       "extras": [
@@ -986,9 +841,9 @@
       ],
       "heat": {
         "topLikes": 163000,
-        "plays": 24148000,
-        "followers": 100000,
-        "asOf": "2026-12-19"
+        "plays": 24396000,
+        "followers": 101000,
+        "asOf": "2026-12-28"
       },
       "cover": "assets/covers/xuezu-shaozhu-vs-daoshi.jpg",
       "oneLine": "血族少主和道士少女在校园里相遇的美剧风故事，合集名《DON’T FALL》",
@@ -1028,6 +883,12 @@
           "ep": 13,
           "note": "",
           "source": "https://www.douyin.com/video/7717236446708387082"
+        },
+        {
+          "date": "2026-12-27",
+          "ep": 15,
+          "note": "",
+          "source": "https://www.douyin.com/video/7723813471061577010"
         }
       ],
       "sources": [
@@ -1099,14 +960,14 @@
           "title": "",
           "url": "https://www.douyin.com/video/7697262851378957602",
           "date": "2026-10-16",
-          "likes": 8536
+          "likes": 8580
         },
         {
           "ep": 8,
           "title": "",
           "url": "https://www.douyin.com/video/7697915187592039680",
           "date": "2026-10-18",
-          "likes": 7429
+          "likes": 7474
         },
         {
           "ep": 9,
@@ -1120,28 +981,42 @@
           "title": "",
           "url": "https://www.douyin.com/video/7704209460901842230",
           "date": "2026-11-04",
-          "likes": 9686
+          "likes": 9725
         },
         {
           "ep": 11,
           "title": "第一季结局",
           "url": "https://www.douyin.com/video/7708301356305583400",
           "date": "2026-11-15",
-          "likes": 6565
+          "likes": 6616
         },
         {
           "ep": 12,
           "title": "第二季 01",
           "url": "https://www.douyin.com/video/7713530538098806025",
           "date": "2026-11-29",
-          "likes": 7456
+          "likes": 7637
         },
         {
           "ep": 13,
           "title": "第二季 02",
           "url": "https://www.douyin.com/video/7717236446708387082",
           "date": "2026-12-09",
-          "likes": 4477
+          "likes": 4351
+        },
+        {
+          "ep": 14,
+          "title": "第二季 03",
+          "url": "https://www.douyin.com/video/7720963861666385186",
+          "date": "2026-12-19",
+          "likes": 2708
+        },
+        {
+          "ep": 15,
+          "title": "第二季 04",
+          "url": "https://www.douyin.com/video/7723813471061577010",
+          "date": "2026-12-27",
+          "likes": 1310
         }
       ],
       "extras": [
@@ -1156,9 +1031,9 @@
       ],
       "heat": {
         "topLikes": 127000,
-        "plays": 554000,
-        "followers": 170000,
-        "asOf": "2026-12-19"
+        "plays": 667000,
+        "followers": 169000,
+        "asOf": "2026-12-28"
       },
       "cover": "assets/covers/teshu-zhiye.jpg",
       "oneLine": "原创民俗恐怖剧，第一季10集加结局，第二季已开更",
@@ -1227,14 +1102,14 @@
           "title": "当所有人都否认它的存在时",
           "url": "https://www.douyin.com/video/7671930939446005028",
           "date": "2026-08-09",
-          "likes": 101000
+          "likes": 102000
         },
         {
           "ep": 2,
           "title": "当现实开始遗忘你",
           "url": "https://www.douyin.com/video/7674268078561135872",
           "date": "2026-08-15",
-          "likes": 48000
+          "likes": 49000
         },
         {
           "ep": 3,
@@ -1262,7 +1137,7 @@
           "title": "现实之外",
           "url": "https://www.douyin.com/video/7686887013592698164",
           "date": "2026-09-18",
-          "likes": 6055
+          "likes": 6257
         },
         {
           "ep": 7,
@@ -1276,28 +1151,28 @@
           "title": "田野进入失真区救人，林夏露出另一面",
           "url": "https://www.douyin.com/video/7692030541838781734",
           "date": "2026-10-02",
-          "likes": 12000
+          "likes": 13000
         },
         {
           "ep": 9,
           "title": "回到现实的微弱希望",
           "url": "https://www.douyin.com/video/7698240896155847976",
           "date": "2026-10-19",
-          "likes": 5456
+          "likes": 5627
         },
         {
           "ep": 10,
           "title": "田野将与妹妹重逢",
           "url": "https://www.douyin.com/video/7698618173704162600",
           "date": "2026-10-20",
-          "likes": 7450
+          "likes": 7573
         },
         {
           "ep": 11,
           "title": "第一季结局：兄妹相聚",
           "url": "https://www.douyin.com/video/7702835890544004352",
           "date": "2026-10-31",
-          "likes": 8589
+          "likes": 8847
         },
         {
           "ep": 12,
@@ -1311,21 +1186,21 @@
           "title": "第二季E02：不存在的女儿？",
           "url": "https://www.douyin.com/video/7705692377549212968",
           "date": "2026-11-08",
-          "likes": 7687
+          "likes": 7852
         },
         {
           "ep": 14,
           "title": "第二季：封存六年的失真元",
           "url": "https://www.douyin.com/video/7708073970217667874",
           "date": "2026-11-15",
-          "likes": 16000
+          "likes": 17000
         },
         {
           "ep": 15,
           "title": "死了三年的丈夫突然回到家中",
           "url": "https://www.douyin.com/video/7711348092980694310",
           "date": "2026-11-23",
-          "likes": 5503
+          "likes": 5885
         }
       ],
       "extras": [
@@ -1335,10 +1210,10 @@
         }
       ],
       "heat": {
-        "topLikes": 101000,
-        "plays": 32881000,
-        "followers": 254000,
-        "asOf": "2026-12-19"
+        "topLikes": 102000,
+        "plays": 33796000,
+        "followers": 263000,
+        "asOf": "2026-12-28"
       },
       "cover": "assets/covers/shizhen-shijie.jpg",
       "oneLine": "有人报警说丈夫失踪，资料却显示她单身未婚：世界开始「失真」",
@@ -1416,21 +1291,21 @@
           "title": "穿越后买下落难太子，物尽其用",
           "url": "https://www.douyin.com/video/7685621386764668169",
           "date": "2026-09-15",
-          "likes": 9874
+          "likes": 9868
         },
         {
           "ep": 4,
           "title": "买下落难太子，貌美如花",
           "url": "https://www.douyin.com/video/7686746593793412390",
           "date": "2026-09-18",
-          "likes": 9221
+          "likes": 9219
         },
         {
           "ep": 5,
           "title": "他到底说了啥？",
           "url": "https://www.douyin.com/video/7688950939050462491",
           "date": "2026-09-24",
-          "likes": 7578
+          "likes": 7581
         }
       ],
       "extras": [
@@ -1442,7 +1317,7 @@
       "heat": {
         "topLikes": 120000,
         "followers": 38000,
-        "asOf": "2026-12-19"
+        "asOf": "2026-12-28"
       },
       "cover": "assets/covers/duantui-taizi.jpg",
       "oneLine": "穿越后买下落难的太子，傲娇的太子被「物尽其用」",
@@ -3428,6 +3303,127 @@
       "oneLine": "每集多一条规则的悬疑剧，比如午夜客舱不得亮灯",
       "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。",
       "removedAt": "2026-12-20"
+    },
+    {
+      "id": "yueguang-zhixia",
+      "title": "月光之下",
+      "aka": "",
+      "creators": [
+        "咣咭"
+      ],
+      "account": {
+        "name": "咣咭",
+        "id": "79731962287",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAKZpBpF-h7HymcSr7aBuk9NQsa9TPnfwdOhX53oK4RjKJA0sWXl_kH954elf-3txs"
+      },
+      "genres": [
+        "奇幻",
+        "爱情"
+      ],
+      "status": "连载中",
+      "premiere": "2026-11-10",
+      "schedule": "第5条标注“连载系列《月光之下》第一季上Pro版”",
+      "summary": "异乡少女X吸血鬼继兄：我随再婚的妈妈住进古堡，要遵守怪异规则，被割断的绳索、找上门的崂山道士；“好消息：我们彼此相爱。坏消息：这份爱会让所有人陪葬？”",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-11-10",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7706488485037092260"
+        },
+        {
+          "date": "2026-11-30",
+          "ep": 4,
+          "note": "",
+          "source": "https://www.douyin.com/video/7713909957518958291"
+        },
+        {
+          "date": "2026-12-22",
+          "ep": 5,
+          "note": "",
+          "source": "https://www.douyin.com/video/7722104033737484011"
+        }
+      ],
+      "sources": [
+        {
+          "title": "咣咭的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAAKZpBpF-h7HymcSr7aBuk9NQsa9TPnfwdOhX53oK4RjKJA0sWXl_kH954elf-3txs"
+        },
+        {
+          "title": "《月光之下》抖音合集",
+          "url": "https://www.douyin.com/collection/7706505308448753679"
+        }
+      ],
+      "highlights": [
+        "吸血鬼",
+        "重组家庭",
+        "古堡规则",
+        "入坑方便"
+      ],
+      "reasons": [
+        "设定：异乡少女 X 吸血鬼继兄，她随再婚的妈妈住进古堡，要守怪异规则。",
+        "作者的文案：「好消息：我们彼此相爱。坏消息：这份爱会让所有人陪葬？」",
+        "第一集 21.0 万赞，合集播放 1497.9 万；有第一季上 Pro 版，带番外彩蛋。"
+      ],
+      "url": "https://www.douyin.com/collection/7706505308448753679",
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "EP01",
+          "url": "https://www.douyin.com/video/7706488485037092260",
+          "date": "2026-11-10",
+          "likes": 210000
+        },
+        {
+          "ep": 2,
+          "title": "EP02",
+          "url": "https://www.douyin.com/video/7708336677639436644",
+          "date": "2026-11-15",
+          "likes": 28000
+        },
+        {
+          "ep": 3,
+          "title": "EP03",
+          "url": "https://www.douyin.com/video/7710994259042593195",
+          "date": "2026-11-22",
+          "likes": 9273
+        },
+        {
+          "ep": 4,
+          "title": "EP04",
+          "url": "https://www.douyin.com/video/7713909957518958291",
+          "date": "2026-11-30",
+          "likes": 7205
+        },
+        {
+          "ep": 5,
+          "title": "我妈嫁进吸血鬼家族，我多了个不能心动的继兄，刚从刑场把他救下来",
+          "url": "https://www.douyin.com/video/7722104033737484011",
+          "date": "2026-12-22",
+          "likes": 2681
+        }
+      ],
+      "extras": [
+        {
+          "title": "第一季上 Pro版（合并加番外彩蛋）",
+          "url": "https://www.douyin.com/video/7716497646478764371"
+        },
+        {
+          "title": "连载系列 番外1圣诞特辑 本想带我的吸血鬼继兄在圣诞节大赚一笔，没想到竟被小鬼捉",
+          "url": "https://www.douyin.com/video/7719110859629516150"
+        }
+      ],
+      "heat": {
+        "topLikes": 210000,
+        "plays": 26543000,
+        "followers": 59000,
+        "asOf": "2026-12-28"
+      },
+      "cover": "assets/covers/yueguang-zhixia.jpg",
+      "oneLine": "异乡少女随再婚的妈妈住进古堡，继兄是吸血鬼，还要遵守怪异规则",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。",
+      "removedAt": "2026-12-28"
     }
   ]
 }
