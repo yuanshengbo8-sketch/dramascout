@@ -152,6 +152,30 @@ def check(db: dict) -> list[str]:
     return errors
 
 
+def check_launchers() -> list[str]:
+    """根目录的 .bat 里只能有英文字符，换行要是 Windows 的格式。
+    中文 Windows 按 GBK 读 .bat，里面只要有中文（哪怕只在注释里）就会读乱，甚至把半句话当成命令执行：
+    2026 年 12 月的定时更新就是这么坏掉的（注释里的 _update\\auto.log 被读成了改系统日期的 date 命令，一直等人输入）。
+    要显示的中文都放到 tools/ 的 Python 里去说。文件名是中文没关系。"""
+    errors = []
+    for f in sorted(ROOT.glob("*.bat")):
+        raw = f.read_bytes()
+        if any(b > 0x7E or (b < 0x20 and b not in (0x09, 0x0A, 0x0D)) for b in raw):
+            errors.append(f"{f.name} 里有中文或别的非英文字符。.bat 里只能写英文，中文提示放到 tools/ 的 Python 里，否则在中文 Windows 上会被读乱")
+        rest = raw.replace(b"\r\n", b"")  # 去掉成对的 CRLF 之后，不该再剩单独的 \r 或 \n
+        if b"\r" in rest or b"\n" in rest:
+            errors.append(f"{f.name} 的换行不是 Windows 的格式（CRLF）")
+    unattended = ROOT / "定时更新.bat"  # 这一个是没人在电脑前时运行的：不能等人按键，也不能等人输入
+    if unattended.exists():
+        lines = [x.strip().lower() for x in unattended.read_bytes().decode("ascii", "replace").splitlines()]
+        lines = [x for x in lines if x and not x.startswith(("rem", "::"))]
+        if any(re.search(r"\b(pause|choice)\b|\bset\s+/p\b", x) for x in lines):
+            errors.append("定时更新.bat 里有等人按键或输入的命令（pause 之类）。它是没人在电脑前时运行的，会一直卡在那儿")
+        if any(re.match(r"\"?[\w:\\. -]*\bpy(thonw?)?(\.exe)?\"?\s", x + " ") and "<nul" not in x for x in lines):
+            errors.append("定时更新.bat 里运行 Python 的那一行要带上 <nul：万一有什么东西等输入，会马上得到「没有输入」，而不是一直等下去")
+    return errors
+
+
 def log_text(entry: dict) -> str:
     parts = []
     if entry.get("ep"):
@@ -212,6 +236,12 @@ def main() -> int:
     errors = check(db)
     if errors:
         print(f"data/dramas.json 有 {len(errors)} 处需要改：", file=sys.stderr)
+        for e in errors:
+            print("  - " + e, file=sys.stderr)
+        return 1
+    errors = check_launchers()
+    if errors:
+        print("启动用的 .bat 文件有问题：", file=sys.stderr)
         for e in errors:
             print("  - " + e, file=sys.stderr)
         return 1

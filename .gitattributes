@@ -1,0 +1,3 @@
+# 启动用的 .bat 必须原样保存（Windows 的换行 CRLF），不让 git 转换：换行不对的话 cmd.exe 会读错
+*.bat -text
+*.cmd -text
