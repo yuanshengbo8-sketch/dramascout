@@ -4959,170 +4959,6 @@
       "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
     },
     {
-      "id": "off-limits",
-      "title": "OFF LIMITS",
-      "aka": "",
-      "creators": [
-        "薇薇辣Vee"
-      ],
-      "account": {
-        "name": "薇薇辣Vee",
-        "id": "31882195946",
-        "url": "https://www.douyin.com/user/MS4wLjABAAAAu8j3qJQQZbO5Ha1Vz0TCz4Y1Xuq0NE_z5OlvlgNklFfVu6ABqR7GFc1u9xgOoHXK"
-      },
-      "genres": [
-        "欧美",
-        "爱情"
-      ],
-      "status": "连载中",
-      "premiere": "2026-10-08",
-      "schedule": "连载中",
-      "summary": "自制 AI 美剧，从「我的新哥哥」讲起：重组家庭里的两个人越走越近，第五集的标题是「你有没有想过我从来不是你的哥哥」。",
-      "platforms": [],
-      "log": [
-        {
-          "date": "2026-10-08",
-          "ep": 1,
-          "note": "首集上线",
-          "source": "https://www.douyin.com/video/7694075410899881267"
-        },
-        {
-          "date": "2026-11-26",
-          "ep": 11,
-          "note": "",
-          "source": "https://www.douyin.com/video/7712313527872048427"
-        },
-        {
-          "date": "2026-12-24",
-          "ep": 15,
-          "note": "",
-          "source": "https://www.douyin.com/video/7722841650338204928"
-        }
-      ],
-      "sources": [
-        {
-          "title": "薇薇辣Vee的抖音主页",
-          "url": "https://www.douyin.com/user/MS4wLjABAAAAu8j3qJQQZbO5Ha1Vz0TCz4Y1Xuq0NE_z5OlvlgNklFfVu6ABqR7GFc1u9xgOoHXK"
-        }
-      ],
-      "highlights": [
-        "兄妹",
-        "重组家庭",
-        "入坑方便"
-      ],
-      "reasons": [
-        "从「我的新哥哥」讲起：重组家庭里的两个人越走越近。",
-        "第 5 集标题是「你有没有想过我从来不是你的哥哥」，第 10 集是「我们一起面对」。",
-        "第一集 42.2 万赞，已更 11 集；前 5 集有纯享版可以连看。"
-      ],
-      "episodes": [
-        {
-          "ep": 1,
-          "title": "我的新哥哥",
-          "url": "https://www.douyin.com/video/7694075410899881267",
-          "date": "2026-10-08",
-          "likes": 425000
-        },
-        {
-          "ep": 2,
-          "title": "你为什么在这里",
-          "url": "https://www.douyin.com/video/7696160088884661547",
-          "date": "2026-10-13",
-          "likes": 104000
-        },
-        {
-          "ep": 3,
-          "title": "那就继续吃醋",
-          "url": "https://www.douyin.com/video/7699069275545324826",
-          "date": "2026-10-21",
-          "likes": 30000
-        },
-        {
-          "ep": 4,
-          "title": "可以再来一次吗？",
-          "url": "https://www.douyin.com/video/7700247972184902948",
-          "date": "2026-10-24",
-          "likes": 82000
-        },
-        {
-          "ep": 5,
-          "title": "你有没有想过我从来不是你的哥哥",
-          "url": "https://www.douyin.com/video/7702048940048256283",
-          "date": "2026-10-29",
-          "likes": 26000
-        },
-        {
-          "ep": 6,
-          "title": "只要跟你在一起",
-          "date": "2026-11-03",
-          "likes": 67000
-        },
-        {
-          "ep": 7,
-          "title": "你发生什么好事了？",
-          "date": "2026-11-07",
-          "likes": 34000
-        },
-        {
-          "ep": 8,
-          "title": "我很清楚，我是认真的",
-          "date": "2026-11-12",
-          "likes": 17000
-        },
-        {
-          "ep": 9,
-          "title": "“我讨厌你”“我也爱你”",
-          "date": "2026-11-16",
-          "likes": 16000
-        },
-        {
-          "ep": 10,
-          "title": "我们一起面对",
-          "date": "2026-11-20",
-          "likes": 25000
-        },
-        {
-          "ep": 11,
-          "title": "我们不会分开",
-          "date": "2026-11-26",
-          "likes": 29000
-        },
-        {
-          "ep": 14,
-          "title": "我没办法只把你当朋友",
-          "url": "https://www.douyin.com/video/7721701453076729122",
-          "date": "2026-12-21",
-          "likes": 19000
-        },
-        {
-          "ep": 15,
-          "title": "我许愿...",
-          "url": "https://www.douyin.com/video/7722841650338204928",
-          "date": "2026-12-24",
-          "likes": 12000
-        }
-      ],
-      "extras": [
-        {
-          "title": "第 1–5 集纯享版",
-          "url": "https://www.douyin.com/video/7703562083744484642"
-        },
-        {
-          "title": "小番外",
-          "url": "https://www.douyin.com/video/7702440175837646107"
-        }
-      ],
-      "heat": {
-        "topLikes": 425000,
-        "plays": 10734000,
-        "followers": 223000,
-        "asOf": "2026-12-28"
-      },
-      "cover": "assets/covers/off-limits.jpg",
-      "oneLine": "重组家庭里多了个新哥哥，两个人越走越近",
-      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
-    },
-    {
       "id": "breath",
       "title": "Breath",
       "aka": "",
@@ -8169,116 +8005,6 @@
       "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
     },
     {
-      "id": "zaoshen-jihua",
-      "title": "造神计划",
-      "aka": "",
-      "creators": [
-        "林克老师"
-      ],
-      "account": {
-        "name": "林克老师",
-        "id": "98635313780",
-        "url": "https://www.douyin.com/user/MS4wLjABAAAAOC6FxrrBqfjXq84A2LGW0VYIlaG0Z15gXvxGzdh3eyLJY9bZmPEKM5bAGDHrS-ES"
-      },
-      "genres": [
-        "科幻"
-      ],
-      "status": "连载中",
-      "premiere": "2026-07-20",
-      "schedule": "",
-      "summary": "原创末日题材故事（描述标签：末日、丧尸、剧情、科幻）：第四集为『2033·夏天篇章-异变者』『张伟篇章-异变者』；后续有『零号战役』东瀛篇与『终局之战』半岛篇、终章。",
-      "platforms": [],
-      "log": [
-        {
-          "date": "2026-07-20",
-          "ep": 1,
-          "note": "首集上线",
-          "source": "https://www.douyin.com/video/7664590109974547764"
-        },
-        {
-          "date": "2026-09-11",
-          "ep": 8,
-          "note": "",
-          "source": "https://www.douyin.com/video/7684272318125739327"
-        }
-      ],
-      "sources": [
-        {
-          "title": "林克老师的抖音主页",
-          "url": "https://www.douyin.com/user/MS4wLjABAAAAOC6FxrrBqfjXq84A2LGW0VYIlaG0Z15gXvxGzdh3eyLJY9bZmPEKM5bAGDHrS-ES"
-        }
-      ],
-      "highlights": [
-        "末日生存",
-        "丧尸"
-      ],
-      "reasons": [
-        "作者给的标签是末日、丧尸、科幻，第四集分「夏天」「张伟」两个异变者篇章。",
-        "第 3 集 16.8 万赞，合集播放 2140.1 万；作者还单独做了一集世界观篇。",
-        "同一系列还有后续篇章：《零号战役》东瀛篇和《终局之战》半岛篇。"
-      ],
-      "episodes": [
-        {
-          "ep": 1,
-          "title": "第一集",
-          "date": "2026-07-20",
-          "likes": 51000
-        },
-        {
-          "ep": 2,
-          "title": "第二集",
-          "date": "2026-07-31",
-          "likes": 14000
-        },
-        {
-          "ep": 3,
-          "title": "第三集",
-          "date": "2026-08-08",
-          "likes": 168000
-        },
-        {
-          "ep": 4,
-          "title": "世界观篇",
-          "date": "2026-08-11",
-          "likes": 44000
-        },
-        {
-          "ep": 5,
-          "title": "第四集：2033·夏天篇章-异变者",
-          "date": "2026-08-14",
-          "likes": 16000
-        },
-        {
-          "ep": 6,
-          "title": "第四集：2033·张伟篇章-异变者",
-          "date": "2026-08-21",
-          "likes": 20000
-        },
-        {
-          "ep": 7,
-          "title": "第一季01集",
-          "date": "2026-09-04",
-          "likes": 110000
-        },
-        {
-          "ep": 8,
-          "title": "第一季02集",
-          "date": "2026-09-11",
-          "likes": 11000
-        }
-      ],
-      "extras": [],
-      "heat": {
-        "topLikes": 168000,
-        "plays": 21862000,
-        "followers": 143000,
-        "asOf": "2026-12-28"
-      },
-      "cover": "assets/covers/zaoshen-jihua.jpg",
-      "oneLine": "原创末日丧尸故事，有 2033 年的「异变者」篇章，后续还有东瀛篇和半岛篇",
-      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
-    },
-    {
       "id": "shengyin",
       "title": "生印",
       "aka": "",
@@ -10759,9 +10485,9 @@
         "志怪",
         "悬疑"
       ],
-      "status": "连载中",
+      "status": "已完结",
       "premiere": "2026-08-14",
-      "schedule": "作者在第十三集写“快完结了家人们，最后一个篇章了”，第十六集写“第十七集可能要做很长……快结局了”。",
+      "schedule": "第 18 集「大结局」已于 2026-12-28 发布。",
       "summary": "作者称为“原创怪谈惊悚剧”（规则怪谈）：故事发生在一所有宿管阿姨的大学校园，白天安全、入夜出现怪物；第十一集作者写“经过了两夜+一个白天，大概还有一个白天+一个晚上就结局”。",
       "platforms": [],
       "log": [
@@ -10802,7 +10528,7 @@
       "reasons": [
         "设定：一所有宿管阿姨的大学，白天安全，入夜出现怪物。",
         "第一集 123.5 万赞，第 2 集 52.1 万。",
-        "作者说已经是最后一个篇章，快到结局了。"
+        "全剧 18 集已经完结，「大结局」在 2026 年 12 月 28 日发布。"
       ],
       "url": "https://www.douyin.com/collection/7673752191907137570",
       "episodes": [
@@ -14889,538 +14615,6 @@
       },
       "cover": "assets/covers/wode-xuesheng-shidai.jpg",
       "oneLine": "高二刚开学，发小帮我追一见钟情的女神，我以为的情敌却转学过来了",
-      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
-    },
-    {
-      "id": "wuxian-fuhuo",
-      "title": "无限复活",
-      "aka": "",
-      "creators": [
-        "A爱先生在此"
-      ],
-      "account": {
-        "name": "A爱先生在此",
-        "id": "37666708303",
-        "url": "https://www.douyin.com/user/MS4wLjABAAAABgam_NO_eobiOfHErQii3K6AY4-z1EvSnICpjI1gSZA3u9v3GRhsEbnGbbUHiCfV"
-      },
-      "genres": [
-        "奇幻",
-        "志怪"
-      ],
-      "status": "连载中",
-      "premiere": "2026-11-08",
-      "schedule": "作者在第62集起标集号，更新到第67集。",
-      "summary": "“F级天赋无限复活的我，高考副本内偶遇班花”；高考成绩被富家公子抢走，只能参加猎诡师考试，用魔法对抗魔法，逐步通关副本、扳倒千氏集团，后来进入中部区域、九院大赛、列车副本和沦陷区。",
-      "platforms": [],
-      "log": [
-        {
-          "date": "2026-11-08",
-          "ep": 1,
-          "note": "首集上线",
-          "source": "https://www.douyin.com/video/7705611451927152357"
-        },
-        {
-          "date": "2026-12-10",
-          "ep": 67,
-          "note": "",
-          "source": "https://www.douyin.com/video/7717597602195279155"
-        }
-      ],
-      "sources": [
-        {
-          "title": "A爱先生在此的抖音主页",
-          "url": "https://www.douyin.com/user/MS4wLjABAAAABgam_NO_eobiOfHErQii3K6AY4-z1EvSnICpjI1gSZA3u9v3GRhsEbnGbbUHiCfV"
-        }
-      ],
-      "highlights": [
-        "F级天赋",
-        "副本闯关",
-        "猎诡师",
-        "入坑方便"
-      ],
-      "reasons": [
-        "开局：高考成绩被富家公子抢走，只能去考猎诡师，用魔法对抗魔法。",
-        "基本一天一集，已更到第 67 集；有 50 分钟剧场版可以连看。",
-        "第 5 集 21.8 万赞，第 14 集 16.7 万，第 4 集 15.9 万。"
-      ],
-      "episodes": [
-        {
-          "ep": 1,
-          "title": "F级天赋无限复活的我，高考副本内偶遇班花",
-          "url": "https://www.douyin.com/video/7705611451927152357",
-          "date": "2026-11-08",
-          "likes": 32000
-        },
-        {
-          "ep": 2,
-          "title": "高考成绩被富家公子抢走，只能另走僻径参加另一个考试",
-          "url": "https://www.douyin.com/video/7692363038112536933",
-          "date": "2026-10-03",
-          "likes": 89000
-        },
-        {
-          "ep": 3,
-          "title": "开始猎诡师考试，用魔法对抗魔法…",
-          "url": "https://www.douyin.com/video/7692734127339212409",
-          "date": "2026-10-04",
-          "likes": 85000
-        },
-        {
-          "ep": 4,
-          "title": "遇到诡异，只能用魔法打败魔法...",
-          "url": "https://www.douyin.com/video/7693105906394026491",
-          "date": "2026-10-05",
-          "likes": 159000
-        },
-        {
-          "ep": 5,
-          "title": "猎诡师考试玩大了，差点闯大锅",
-          "url": "https://www.douyin.com/video/7693476893644201637",
-          "date": "2026-10-06",
-          "likes": 218000
-        },
-        {
-          "ep": 6,
-          "title": "成为猎诡师后，第一次正面遇到死敌千友泉",
-          "url": "https://www.douyin.com/video/7693848787290293221",
-          "date": "2026-10-07",
-          "likes": 97000
-        },
-        {
-          "ep": 7,
-          "title": "在副本里被一只诡异玩了，出来后竞被二星猎诡师埋伏",
-          "url": "https://www.douyin.com/video/7694588608451345573",
-          "date": "2026-10-09",
-          "likes": 72000
-        },
-        {
-          "ep": 8,
-          "title": "强势灭了二星猎诡师，最后意外掉入无解副本…",
-          "url": "https://www.douyin.com/video/7694960331215457529",
-          "date": "2026-10-10",
-          "likes": 72000
-        },
-        {
-          "ep": 9,
-          "title": "意外进入《死神来了》5星无解副本",
-          "url": "https://www.douyin.com/video/7695331165720293349",
-          "date": "2026-10-11",
-          "likes": 107000
-        },
-        {
-          "ep": 10,
-          "title": "被死神疯狂针对，卡到BUG要永久困在副本里了？",
-          "url": "https://www.douyin.com/video/7695701860137736699",
-          "date": "2026-10-12",
-          "likes": 106000
-        },
-        {
-          "ep": 11,
-          "title": "寒蝉自爆秘密，正面面对死神",
-          "url": "https://www.douyin.com/video/7696075791876144763",
-          "date": "2026-10-13",
-          "likes": 84000
-        },
-        {
-          "ep": 12,
-          "title": "强势通关《死神来了》副本，校长急事召回母校",
-          "url": "https://www.douyin.com/video/7696444969325948538",
-          "date": "2026-10-14",
-          "likes": 99000
-        },
-        {
-          "ep": 13,
-          "title": "无限复活",
-          "url": "https://www.douyin.com/video/7696484957929090405",
-          "date": "2026-10-14",
-          "likes": 11000
-        },
-        {
-          "ep": 14,
-          "title": "为了拉拢F级天赋学生，意外遇到*星副本",
-          "url": "https://www.douyin.com/video/7696816304699263141",
-          "date": "2026-10-15",
-          "likes": 167000
-        },
-        {
-          "ep": 15,
-          "title": "意外进入神秘副本“童话镇”",
-          "url": "https://www.douyin.com/video/7697187632555605626",
-          "date": "2026-10-16",
-          "likes": 80000
-        },
-        {
-          "ep": 16,
-          "title": "副本里传出神秘人的声音，诱导走向深渊",
-          "url": "https://www.douyin.com/video/7697560059384163769",
-          "date": "2026-10-17",
-          "likes": 73000
-        },
-        {
-          "ep": 17,
-          "title": "强势通关《童话镇》副本，却发现更恐怖的存在…",
-          "url": "https://www.douyin.com/video/7697929673304628465",
-          "date": "2026-10-18",
-          "likes": 74000
-        },
-        {
-          "ep": 18,
-          "title": "主管强势阻拦进入深渊，四校联考正式开赛",
-          "url": "https://www.douyin.com/video/7698299990921763173",
-          "date": "2026-10-19",
-          "likes": 73000
-        },
-        {
-          "ep": 19,
-          "title": "猎诡师四校联考炸鱼，淘汰一中强队还有谁？",
-          "url": "https://www.douyin.com/video/7698672872655412389",
-          "date": "2026-10-20",
-          "likes": 76000
-        },
-        {
-          "ep": 20,
-          "title": "四校联考竟然还藏有怪物？！",
-          "url": "https://www.douyin.com/video/7699042976269669097",
-          "date": "2026-10-21",
-          "likes": 67000
-        },
-        {
-          "ep": 21,
-          "title": "赢下比赛拿到神级道具，死敌千氏集团再次出现",
-          "url": "https://www.douyin.com/video/7699413752613082085",
-          "date": "2026-10-22",
-          "likes": 83000
-        },
-        {
-          "ep": 22,
-          "title": "成为三星猎诡师后，复仇千氏集团",
-          "url": "https://www.douyin.com/video/7699786057742999409",
-          "date": "2026-10-23",
-          "likes": 90000
-        },
-        {
-          "ep": 23,
-          "title": "扳倒千氏集团，再进副本遇到故人",
-          "url": "https://www.douyin.com/video/7700155954768242917",
-          "date": "2026-10-24",
-          "likes": 79000
-        },
-        {
-          "ep": 24,
-          "title": "副本第一关写作文，通关后竞遇到四星诡异",
-          "url": "https://www.douyin.com/video/7700527590033803259",
-          "date": "2026-10-25",
-          "likes": 63000
-        },
-        {
-          "ep": 25,
-          "title": "打不过四星诡异，重回教室上课",
-          "url": "https://www.douyin.com/video/7700899413191512443",
-          "date": "2026-10-26",
-          "likes": 117000
-        },
-        {
-          "ep": 26,
-          "title": "副本内以凡人之躯对抗四星诡异",
-          "url": "https://www.douyin.com/video/7701271918791378299",
-          "date": "2026-10-27",
-          "likes": 78000
-        },
-        {
-          "ep": 27,
-          "title": "灭掉深渊产物通关副本，可安全区出事了",
-          "url": "https://www.douyin.com/video/7701640838690036921",
-          "date": "2026-10-28",
-          "likes": 81000
-        },
-        {
-          "ep": 28,
-          "title": "诡异入侵安全区，大战一触即发",
-          "url": "https://www.douyin.com/video/7702013032781062257",
-          "date": "2026-10-29",
-          "likes": 67000
-        },
-        {
-          "ep": 29,
-          "title": "诡异大规模入侵安全区，防线逐渐破崩",
-          "url": "https://www.douyin.com/video/7702382685989300150",
-          "date": "2026-10-30",
-          "likes": 71000
-        },
-        {
-          "ep": 30,
-          "title": "三大巅峰4星猎诡师 VS 4星巅峰诡异",
-          "url": "https://www.douyin.com/video/7702753376408556394",
-          "date": "2026-10-31",
-          "likes": 66000
-        },
-        {
-          "ep": 31,
-          "title": "为了拯救人类安全区，陆主管绝命大招封印深渊",
-          "url": "https://www.douyin.com/video/7703125391707433637",
-          "date": "2026-11-01",
-          "likes": 87000
-        },
-        {
-          "ep": 32,
-          "title": "大战过后接到振奋消息，出发中部区域！",
-          "url": "https://www.douyin.com/video/7703496074186855269",
-          "date": "2026-11-02",
-          "likes": 63000
-        },
-        {
-          "ep": 33,
-          "title": "抵达中部未来城，遇到活的衣服和老朋友",
-          "url": "https://www.douyin.com/video/7703868169002210170",
-          "date": "2026-11-03",
-          "likes": 55000
-        },
-        {
-          "ep": 34,
-          "title": "主角来到清泉书院，意外“去世”",
-          "url": "https://www.douyin.com/video/7704238226500099321",
-          "date": "2026-11-04",
-          "likes": 53000
-        },
-        {
-          "ep": 35,
-          "title": "车轮战清泉书院学生，没想到女主压轴出现",
-          "url": "https://www.douyin.com/video/7704609253852053238",
-          "date": "2026-11-05",
-          "likes": 62000
-        },
-        {
-          "ep": 36,
-          "title": "刚有校花女朋友就遇“情敌”",
-          "url": "https://www.douyin.com/video/7704980912459739557",
-          "date": "2026-11-06",
-          "likes": 80000
-        },
-        {
-          "ep": 37,
-          "title": "被校花女朋友当面放大招，九院大赛有关键道具",
-          "url": "https://www.douyin.com/video/7705351913981964517",
-          "date": "2026-11-07",
-          "likes": 74000
-        },
-        {
-          "ep": 38,
-          "title": "九院大赛开赛，为了计划登台亮相！",
-          "url": "https://www.douyin.com/video/7705722875575428282",
-          "date": "2026-11-08",
-          "likes": 59000
-        },
-        {
-          "ep": 39,
-          "title": "登台亮相套路到神器道具，成功复活战斗服",
-          "url": "https://www.douyin.com/video/7706094056891239690",
-          "date": "2026-11-09",
-          "likes": 59000
-        },
-        {
-          "ep": 40,
-          "title": "四星巅峰大佬教学精神力运用，最后走火入魔？",
-          "url": "https://www.douyin.com/video/7706464733590719763",
-          "date": "2026-11-10",
-          "likes": 63000
-        },
-        {
-          "ep": 41,
-          "title": "我的脑子里竟然藏着一个6星副本？？",
-          "url": "https://www.douyin.com/video/7706835814080204072",
-          "date": "2026-11-11",
-          "likes": 59000
-        },
-        {
-          "ep": 42,
-          "title": "戳穿梦魇谎言，我的脑中竟有诅咒之物和神秘大佬！",
-          "url": "https://www.douyin.com/video/7707206673525509402",
-          "date": "2026-11-12",
-          "likes": 59000
-        },
-        {
-          "ep": 43,
-          "title": "离开学校，正面遇到中部顶尖强者",
-          "url": "https://www.douyin.com/video/7707578434398096649",
-          "date": "2026-11-13",
-          "likes": 58000
-        },
-        {
-          "ep": 44,
-          "title": "拿到丰厚战利品！前往沦陷区被发现拦下。",
-          "url": "https://www.douyin.com/video/7707949637969218856",
-          "date": "2026-11-14",
-          "likes": 62000
-        },
-        {
-          "ep": 45,
-          "title": "老友放行逃出安全区，为了变强再进4星副本。",
-          "url": "https://www.douyin.com/video/7708319585522552099",
-          "date": "2026-11-15",
-          "likes": 72000
-        },
-        {
-          "ep": 46,
-          "title": "进入电梯副本《许愿》，直通地下见到很多“老友”。",
-          "url": "https://www.douyin.com/video/7708691971216264488",
-          "date": "2026-11-16",
-          "likes": 53000
-        },
-        {
-          "ep": 47,
-          "title": "进个副本而已，给我干地府来了？",
-          "url": "https://www.douyin.com/video/7709062056325958922",
-          "date": "2026-11-17",
-          "likes": 55000
-        },
-        {
-          "ep": 48,
-          "title": "给我干地府来了？牛头马面...黑白无常？？",
-          "url": "https://www.douyin.com/video/7709433499824033087",
-          "date": "2026-11-18",
-          "likes": 51000
-        },
-        {
-          "ep": 49,
-          "title": "转为新职业鬼差！第一次见到登阶场景。",
-          "url": "https://www.douyin.com/video/7709803968171396392",
-          "date": "2026-11-19",
-          "likes": 59000
-        },
-        {
-          "ep": 50,
-          "title": "世界的认知被打破，好哥们坐标终于出现！",
-          "url": "https://www.douyin.com/video/7710175488219548928",
-          "date": "2026-11-20",
-          "likes": 53000
-        },
-        {
-          "ep": 51,
-          "title": "进入无解副本《低语列车》，难度未知。",
-          "url": "https://www.douyin.com/video/7710546523146194212",
-          "date": "2026-11-21",
-          "likes": 54000
-        },
-        {
-          "ep": 52,
-          "title": "我兄弟变成副本奖品了？？",
-          "url": "https://www.douyin.com/video/7710917363692047679",
-          "date": "2026-11-22",
-          "likes": 64000
-        },
-        {
-          "ep": 53,
-          "title": "终于在副本内见到好兄弟！！",
-          "url": "https://www.douyin.com/video/7711288766421290282",
-          "date": "2026-11-23",
-          "likes": 66000
-        },
-        {
-          "ep": 54,
-          "title": "列车副本开始第二轮试炼《击鼓传花》",
-          "url": "https://www.douyin.com/video/7711659617113181476",
-          "date": "2026-11-24",
-          "likes": 67000
-        },
-        {
-          "ep": 55,
-          "title": "副本试炼《击鼓传花》淘汰剩四人，试炼还在继续...",
-          "url": "https://www.douyin.com/video/7712031088004042019",
-          "date": "2026-11-25",
-          "likes": 55000
-        },
-        {
-          "ep": 56,
-          "title": "列车副本第三个试炼《坚持》。",
-          "url": "https://www.douyin.com/video/7712401847041985855",
-          "date": "2026-11-26",
-          "likes": 65000
-        },
-        {
-          "ep": 57,
-          "title": "副本试炼遇到绝境，靠好兄弟才逃了出去。",
-          "url": "https://www.douyin.com/video/7712773130162359606",
-          "date": "2026-11-27",
-          "likes": 62000
-        },
-        {
-          "ep": 58,
-          "title": "逃亡大半年，学妹拼尽最后一丝力气倒下",
-          "url": "https://www.douyin.com/video/7713143830552064954",
-          "date": "2026-11-28",
-          "likes": 55000
-        },
-        {
-          "ep": 59,
-          "title": "救活学妹后被“偷袭”，第一次完成捉鬼任务",
-          "url": "https://www.douyin.com/video/7713515320292005504",
-          "date": "2026-11-29",
-          "likes": 53000
-        },
-        {
-          "ep": 60,
-          "title": "逃亡过程中偶遇“老熟人”，沦陷区出现野生恶鬼？",
-          "url": "https://www.douyin.com/video/7713886661385538867",
-          "date": "2026-11-30",
-          "likes": 50000
-        },
-        {
-          "ep": 61,
-          "title": "缉拿野生恶鬼，竟然还藏了一个蛋？",
-          "url": "https://www.douyin.com/video/7714257091464154410",
-          "date": "2026-12-01",
-          "likes": 57000
-        },
-        {
-          "ep": 62,
-          "title": "意外发现“魂蛋”，布下陷阱准备大战！",
-          "url": "https://www.douyin.com/video/7716411337156431155",
-          "date": "2026-12-07",
-          "likes": 55000
-        },
-        {
-          "ep": 64,
-          "title": "正面迎战众多四星，配合无敌陷阱破局。",
-          "url": "https://www.douyin.com/video/7716483730595958043",
-          "date": "2026-12-07",
-          "likes": 65000
-        },
-        {
-          "ep": 65,
-          "title": "配合无敌陷阱拿下死敌，登阶强者出现？！",
-          "url": "https://www.douyin.com/video/7716854654776249627",
-          "date": "2026-12-08",
-          "likes": 54000
-        },
-        {
-          "ep": 66,
-          "title": "出现登阶强者！来救我的竟然是…..",
-          "url": "https://www.douyin.com/video/7717228099854667058",
-          "date": "2026-12-09",
-          "likes": 66000
-        },
-        {
-          "ep": 67,
-          "title": "两大登阶围剿，临死前没想到是他来救场。",
-          "url": "https://www.douyin.com/video/7717597602195279155",
-          "date": "2026-12-10",
-          "likes": 62000
-        }
-      ],
-      "extras": [
-        {
-          "title": "50分钟剧场版连看",
-          "url": "https://www.douyin.com/video/7705249050479562003"
-        }
-      ],
-      "heat": {
-        "topLikes": 218000,
-        "plays": 190000000,
-        "followers": 603000,
-        "asOf": "2026-12-10"
-      },
-      "cover": "assets/covers/wuxian-fuhuo.jpg",
-      "oneLine": "F 级天赋「无限复活」的主角，高考成绩被抢后改考猎诡师，一路闯副本",
       "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
     },
     {
@@ -24861,6 +24055,383 @@
       },
       "cover": "assets/covers/wandai.jpg",
       "oneLine": "海岛酒店泳池事故引出蓝色未知生命体，从酒店蔓延到全球",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "shenhai-zhixia",
+      "title": "深海之下",
+      "aka": "",
+      "creators": [
+        "脑袋空空"
+      ],
+      "account": {
+        "name": "脑袋空空",
+        "id": "89167560158",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAArcVXF44ZujFxDg-uh1DG3FN4RqLM8RE-vBANNCCMdio"
+      },
+      "genres": [
+        "悬疑"
+      ],
+      "status": "连载中",
+      "premiere": "2026-10-16",
+      "schedule": "",
+      "summary": "规则怪谈式悬疑剧：每集围绕一条新规则展开，如禁止主动以暴力伤害他人、午夜时分房门关闭的客舱不得亮灯、镜子房的门禁止打开；番外01主角自称苏绫，要活下去。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-10-16",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7697202353790848319"
+        },
+        {
+          "date": "2026-11-17",
+          "ep": 4,
+          "note": "",
+          "source": "https://www.douyin.com/video/7708910492584119578"
+        }
+      ],
+      "sources": [
+        {
+          "title": "脑袋空空的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAArcVXF44ZujFxDg-uh1DG3FN4RqLM8RE-vBANNCCMdio"
+        },
+        {
+          "title": "《深海之下》抖音合集",
+          "url": "https://www.douyin.com/collection/7699077092935206962"
+        }
+      ],
+      "highlights": [
+        "规则怪谈",
+        "入坑方便"
+      ],
+      "reasons": [
+        "每集围绕一条新规则展开，比如「午夜时分房门关闭的客舱不得亮灯」。",
+        "第一集 21.4 万赞，合集播放 935 万。",
+        "目前 4 集，前三集有连看版。"
+      ],
+      "url": "https://www.douyin.com/collection/7699077092935206962",
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "规则二：禁止主动以暴力伤害他人",
+          "url": "https://www.douyin.com/video/7697202353790848319",
+          "date": "2026-10-16",
+          "likes": 216000
+        },
+        {
+          "ep": 2,
+          "title": "规则三：午夜客舱不得亮灯",
+          "url": "https://www.douyin.com/video/7700018134459206950",
+          "date": "2026-10-24",
+          "likes": 21000
+        },
+        {
+          "ep": 3,
+          "title": "规则四：禁止打开镜子房的门",
+          "url": "https://www.douyin.com/video/7702332762040077595",
+          "date": "2026-10-30",
+          "likes": 14000
+        },
+        {
+          "ep": 4,
+          "title": "EP04（上）这集没有新规则",
+          "url": "https://www.douyin.com/video/7708910492584119578",
+          "date": "2026-11-17",
+          "likes": 7557
+        }
+      ],
+      "extras": [
+        {
+          "title": "番外01 我叫苏绫，我要活下去",
+          "url": "https://www.douyin.com/video/7705511727059750144"
+        },
+        {
+          "title": "一阶段纯享版(EP01-03连看)",
+          "url": "https://www.douyin.com/video/7702857542061346075"
+        },
+        {
+          "title": "原创规则悬疑剧 60分钟精修纯享版 一个人吭哧吭哧做了两个月，60分钟阶段性汇总",
+          "url": "https://www.douyin.com/video/7719829279202151723"
+        }
+      ],
+      "heat": {
+        "topLikes": 216000,
+        "plays": 9677000,
+        "followers": 49000,
+        "asOf": "2026-12-20"
+      },
+      "cover": "assets/covers/shenhai-zhixia.jpg",
+      "oneLine": "每集多一条规则的悬疑剧，比如午夜客舱不得亮灯",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "shenzhui",
+      "title": "神坠",
+      "aka": "",
+      "creators": [
+        "Jinhan aicg"
+      ],
+      "account": {
+        "name": "Jinhan aicg",
+        "id": "71276898334",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAA6imv6vpxSS140BueErr5RDhsBOtahzjwTefg4Ox9LHveUx57k5h__PrYCqAUtyST"
+      },
+      "genres": [
+        "科幻",
+        "奇幻"
+      ],
+      "status": "久未更新",
+      "premiere": "2026-06-25",
+      "schedule": "第一季8集；第二季已更到第二集（ep9-10对应第二季第1-2集）",
+      "summary": "神从天上坠落，世界变成废土，神的躯体碎裂成资源，人人都在抢一个死去的神（作者简介）；林鸦与小兽在黑市、天涯帮之间逃亡；第二季讲第三子小满和圆圆、第四子林瑞的故事。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-06-25",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7655331010234602993"
+        },
+        {
+          "date": "2026-09-17",
+          "ep": 10,
+          "note": "",
+          "source": "https://www.douyin.com/video/7686513697799310626"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Jinhan aicg的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAA6imv6vpxSS140BueErr5RDhsBOtahzjwTefg4Ox9LHveUx57k5h__PrYCqAUtyST"
+        },
+        {
+          "title": "《神坠》抖音合集",
+          "url": "https://www.douyin.com/collection/7659414896232138790"
+        }
+      ],
+      "highlights": [
+        "神坠废土",
+        "已出两季",
+        "入坑方便"
+      ],
+      "reasons": [
+        "作者的简介：神的躯体碎裂成资源，人人都在抢一个死去的神。",
+        "第一季是林鸦与小兽的逃亡；第二季换成新女主小满和圆圆的故事。",
+        "合集播放 2190.7 万；1–4 集合集 22.8 万赞，还有 1–8 集合集。"
+      ],
+      "url": "https://www.douyin.com/collection/7659414896232138790",
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "第一季第一集：《坠神》世界观简介",
+          "url": "https://www.douyin.com/video/7655331010234602993",
+          "date": "2026-06-25",
+          "likes": 53000
+        },
+        {
+          "ep": 2,
+          "title": "第一季第二集",
+          "url": "https://www.douyin.com/video/7659082987937810939",
+          "date": "2026-07-06",
+          "likes": 13000
+        },
+        {
+          "ep": 3,
+          "title": "第一季第三集：回到未来",
+          "url": "https://www.douyin.com/video/7660220907767592805",
+          "date": "2026-07-09",
+          "likes": 7812
+        },
+        {
+          "ep": 4,
+          "title": "第一季第四集",
+          "url": "https://www.douyin.com/video/7664079102504552037",
+          "date": "2026-07-19",
+          "likes": 10000
+        },
+        {
+          "ep": 5,
+          "title": "第一季第五集",
+          "url": "https://www.douyin.com/video/7666828042349954880",
+          "date": "2026-07-26",
+          "likes": 21000
+        },
+        {
+          "ep": 6,
+          "title": "第一季第六集：猎线",
+          "url": "https://www.douyin.com/video/7668711183267945573",
+          "date": "2026-07-31",
+          "likes": 20000
+        },
+        {
+          "ep": 7,
+          "title": "第一季第七集",
+          "url": "https://www.douyin.com/video/7671269816079293306",
+          "date": "2026-08-07",
+          "likes": 21000
+        },
+        {
+          "ep": 8,
+          "title": "第一季第八集",
+          "url": "https://www.douyin.com/video/7672440835002536122",
+          "date": "2026-08-11",
+          "likes": 7743
+        },
+        {
+          "ep": 9,
+          "title": "第二季第一集",
+          "url": "https://www.douyin.com/video/7678900483335015686",
+          "date": "2026-08-28",
+          "likes": 33000
+        },
+        {
+          "ep": 10,
+          "title": "第二季第二集",
+          "url": "https://www.douyin.com/video/7686513697799310626",
+          "date": "2026-09-17",
+          "likes": 5482
+        }
+      ],
+      "extras": [
+        {
+          "title": "第二集前瞻（4.6万赞）",
+          "url": "https://www.douyin.com/video/7657227759505237989"
+        },
+        {
+          "title": "1-4集合集（22.8万赞）",
+          "url": "https://www.douyin.com/video/7664806544828329125"
+        },
+        {
+          "title": "1-8集合集（10.2万赞）",
+          "url": "https://www.douyin.com/video/7672763194405817663"
+        },
+        {
+          "title": "第二季前瞻（6135赞）",
+          "url": "https://www.douyin.com/video/7676878785454591274"
+        }
+      ],
+      "heat": {
+        "topLikes": 53000,
+        "plays": 21978000,
+        "followers": 384000,
+        "asOf": "2026-12-19"
+      },
+      "cover": "assets/covers/shenzhui.jpg",
+      "oneLine": "神从天上坠落，世界变成废土，人人都在抢一个死去的神",
+      "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
+    },
+    {
+      "id": "fenhong-ruchangquan",
+      "title": "粉红入场券",
+      "aka": "",
+      "creators": [
+        "咣咭"
+      ],
+      "account": {
+        "name": "咣咭",
+        "id": "79731962287",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAKZpBpF-h7HymcSr7aBuk9NQsa9TPnfwdOhX53oK4RjKJA0sWXl_kH954elf-3txs"
+      },
+      "genres": [
+        "校园",
+        "悬疑"
+      ],
+      "status": "已完结",
+      "premiere": "2026-08-21",
+      "schedule": "作者原话：“第一季完结篇｜如果没有人救你，那就自己逃出牢笼。感谢大家的陪伴！”",
+      "summary": "自制AI校园剧：第一集“对于霸凌者，曾经我以为沉默是拒绝，现在我明白反击才是”；第二集“想当继承人，就不能有恻隐之心”；第四集“当霸凌者变成猎物…”；完结篇“如果没有人救你，那就自己逃出牢笼”。",
+      "platforms": [],
+      "log": [
+        {
+          "date": "2026-08-21",
+          "ep": 1,
+          "note": "首集上线",
+          "source": "https://www.douyin.com/video/7676335152923460452"
+        },
+        {
+          "date": "2026-09-19",
+          "ep": 5,
+          "note": "",
+          "source": "https://www.douyin.com/video/7687191679376845033"
+        }
+      ],
+      "sources": [
+        {
+          "title": "咣咭的抖音主页",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAAKZpBpF-h7HymcSr7aBuk9NQsa9TPnfwdOhX53oK4RjKJA0sWXl_kH954elf-3txs"
+        },
+        {
+          "title": "《粉红入场券》抖音合集",
+          "url": "https://www.douyin.com/collection/7677988708141762566"
+        }
+      ],
+      "highlights": [
+        "反霸凌",
+        "继承人",
+        "第一季已完结"
+      ],
+      "reasons": [
+        "第一集的态度：「曾经我以为沉默是拒绝，现在我明白反击才是」。",
+        "第二集的一句话：「想当继承人，就不能有恻隐之心」。",
+        "第一集 15.9 万赞；第一季 5 集已出完结篇，可以一口气看完。"
+      ],
+      "url": "https://www.douyin.com/collection/7677988708141762566",
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "第一集",
+          "url": "https://www.douyin.com/video/7676335152923460452",
+          "date": "2026-08-21",
+          "likes": 159000
+        },
+        {
+          "ep": 2,
+          "title": "第二集",
+          "url": "https://www.douyin.com/video/7677934360402748415",
+          "date": "2026-08-25",
+          "likes": 26000
+        },
+        {
+          "ep": 3,
+          "title": "第三集",
+          "url": "https://www.douyin.com/video/7679812964446349203",
+          "date": "2026-08-30",
+          "likes": 16000
+        },
+        {
+          "ep": 4,
+          "title": "第四集",
+          "url": "https://www.douyin.com/video/7685713259529628150",
+          "date": "2026-09-15",
+          "likes": 7905
+        },
+        {
+          "ep": 5,
+          "title": "第一季完结篇",
+          "url": "https://www.douyin.com/video/7687191679376845033",
+          "date": "2026-09-19",
+          "likes": 3040
+        }
+      ],
+      "extras": [
+        {
+          "title": "《粉红入场券·完美改造》（另一故事）",
+          "url": "https://www.douyin.com/video/7699076321310187775"
+        },
+        {
+          "title": "《粉红入场券·皮影新娘》（另一故事）",
+          "url": "https://www.douyin.com/video/7701677592982491603"
+        }
+      ],
+      "heat": {
+        "topLikes": 159000,
+        "plays": 4355000,
+        "followers": 59000,
+        "asOf": "2026-12-20"
+      },
+      "cover": "assets/covers/fenhong-ruchangquan.jpg",
+      "oneLine": "自制校园剧：「曾经我以为沉默是拒绝，现在我明白反击才是」",
       "reasonsBy": "根据作者在抖音写的介绍、分集标题和 2026 年 12 月 10 日的公开数据整理，数字是当天的；不代表每个人的口味。"
     }
   ]
