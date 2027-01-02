@@ -63,6 +63,8 @@ GRACE_SECONDS = 60  # 比 Ego 自己的时限再多等这么久还不结束，�
 MAX_STRIKES = 3  # 一段没正常结束（卡死、浏览器没回应）累计这么多次，就不再试了
 STRIKE_WAIT_SECONDS = 15  # 一段没正常结束以后，等这么久再叫下一段
 TAIL_SECONDS = 2  # 读页面的时候，隔这么久看一眼进度
+READY_TRIES = 6  # 浏览器没开的话，第一问会把它叫起来，但它要一会儿才准备好（刚开机时更久）：隔一阵再问，一共问这么多次
+READY_WAIT_SECONDS = 20  # 两次问之间等这么久
 READY_SECONDS = 180  # 开始前先问一声 Ego 浏览器在不在，最多等这么久
 SLEEP_GAP_SECONDS = 120  # 两次看之间隔了这么久以上，说明电脑中间睡着了
 GOOD_SHARE = 0.8  # 要检查的剧里至少读成这么多，这次才算一次完整的更新
@@ -374,10 +376,16 @@ def whole_tree(exe: str) -> bool:
 
 
 def ego_ready(exe: str) -> str:
-    """开始前先问一声 Ego 浏览器在不在（它没开的话，这一问可能会把它叫起来）。在就返回空字符串，不在就返回它说的话。"""
-    code, text = runlock.call([exe, "nodejs", "-e", "console.log('ego-ready')"], READY_SECONDS, tree=whole_tree(exe))
-    if code == 0 and "ego-ready" in text:
-        return ""
+    """开始前先问一声 Ego 浏览器在不在。在就返回空字符串，不在就返回它说的话。
+    它没开的话，这一问会把它叫起来，但头一回往往等不到它准备好（2026-12-31 开机后补跑的那次就是这样放弃的），所以多问几次。"""
+    for attempt in range(READY_TRIES):
+        if attempt:
+            time.sleep(READY_WAIT_SECONDS)
+        code, text = runlock.call([exe, "nodejs", "-e", "console.log('ego-ready')"], READY_SECONDS, tree=whole_tree(exe))
+        if code == 0 and "ego-ready" in text:
+            return ""
+        if code is None or "running as administrator" in text:  # 已经等了三分钟，或者再问也一样
+            break
     return last_words(text) or (f"等了 {READY_SECONDS} 秒没有回应" if code is None else f"什么都没说就退出了（返回码 {code}）")
 
 

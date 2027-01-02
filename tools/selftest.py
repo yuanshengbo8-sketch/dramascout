@@ -477,6 +477,10 @@ if mode == "down":
 if mode == "silent":
     sys.exit(0)
 if "-e" in args:  # 开始前问一声在不在
+    asked = (here / "calls.log").read_text(encoding="utf-8").count(" -e ")
+    if mode == "waking" and asked < 3:  # 刚被叫起来，头两次还没准备好
+        print("Agent note: ego-browser cannot connect to the ego_cli bootstrap")
+        sys.exit(1)
     if mode == "sleepy":
         time.sleep(8)
     sys.exit(subprocess.run([node, "-e", args[args.index("-e") + 1]]).returncode)
@@ -708,7 +712,7 @@ class Browser(unittest.TestCase):
     """读页面的整条路：assistant.run_browser 一段一段地叫 ego-browser 去跑 assistant_read.mjs。
     ego-browser 和浏览器都是假的，不联网；等待用的是假时钟，不花真的时间。"""
 
-    KNOBS = ("SESSION_MS", "CHUNK_BUDGET_MS", "JOB_MS", "GRACE_SECONDS", "STRIKE_WAIT_SECONDS", "TAIL_SECONDS", "READY_SECONDS")
+    KNOBS = ("SESSION_MS", "CHUNK_BUDGET_MS", "JOB_MS", "GRACE_SECONDS", "STRIKE_WAIT_SECONDS", "TAIL_SECONDS", "READY_SECONDS", "READY_WAIT_SECONDS")
 
     def setUp(self):
         import assistant
@@ -719,7 +723,7 @@ class Browser(unittest.TestCase):
         self.work = self.root / "work"
         self.work.mkdir()
         self.keep = {k: getattr(assistant, k) for k in self.KNOBS}
-        assistant.STRIKE_WAIT_SECONDS, assistant.TAIL_SECONDS = 0, 0.1
+        assistant.STRIKE_WAIT_SECONDS, assistant.TAIL_SECONDS, assistant.READY_WAIT_SECONDS = 0, 0.1, 0
 
     def tearDown(self):
         self.fake.close()
@@ -964,6 +968,12 @@ class Browser(unittest.TestCase):
                 self.fake.set(passed=True)
                 self.assertEqual(self.browse(jobs)[0], "ok")
                 (self.work / "prof" / "ok2.json").unlink()
+
+    def test_browser_that_is_still_starting_up_is_given_time(self):
+        self.fake.mode("waking")
+        state, _, printed = self.browse(drama_jobs(["ok"]))
+        self.assertEqual(state, "ok", printed)
+        self.assertNotIn("error", self.outs()["d1"])
 
     def test_no_scrolling_on_top_of_a_verification(self):
         self.browse(drama_jobs(["ok", "scrollpop", "ok"]))
@@ -1297,11 +1307,11 @@ class Assistant(unittest.TestCase):
         shutil.copy(build.DATA, self.data)
         if build.DATA.with_name("archive.json").exists():
             shutil.copy(build.DATA.with_name("archive.json"), self.data.with_name("archive.json"))
-        self.keep = {k: getattr(assistant, k) for k in ("ROOT", "run_browser", "publish", "rebuild", "STRIKE_WAIT_SECONDS", "TAIL_SECONDS")}
+        self.keep = {k: getattr(assistant, k) for k in ("ROOT", "run_browser", "publish", "rebuild", "STRIKE_WAIT_SECONDS", "TAIL_SECONDS", "READY_WAIT_SECONDS")}
         self.real_data, self.argv = build.DATA, sys.argv
         assistant.ROOT = self.root
         assistant.rebuild = lambda: None  # 不去动真的 feed.xml
-        assistant.STRIKE_WAIT_SECONDS, assistant.TAIL_SECONDS = 0, 0.1
+        assistant.STRIKE_WAIT_SECONDS, assistant.TAIL_SECONDS, assistant.READY_WAIT_SECONDS = 0, 0.1, 0
         self.fake = None
 
     def tearDown(self):
