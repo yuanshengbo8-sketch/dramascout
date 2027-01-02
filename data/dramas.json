@@ -592,10 +592,10 @@
           "source": "https://www.douyin.com/video/7716480269351505194"
         },
         {
-          "date": "2026-12-31",
-          "ep": 10,
+          "date": "2026-12-23",
+          "ep": 9,
           "note": "",
-          "source": "https://www.douyin.com/video/7725392340373900570"
+          "source": "https://www.douyin.com/video/7722412696087383296"
         }
       ],
       "sources": [
@@ -687,13 +687,6 @@
           "url": "https://www.douyin.com/video/7722412696087383296",
           "date": "2026-12-23",
           "likes": 23000
-        },
-        {
-          "ep": 10,
-          "title": "9，霍希往事篇",
-          "url": "https://www.douyin.com/video/7725392340373900570",
-          "date": "2026-12-31",
-          "likes": 10000
         }
       ],
       "extras": [
@@ -704,6 +697,10 @@
         {
           "title": "预告片",
           "url": "https://www.douyin.com/video/7685291775811964196"
+        },
+        {
+          "title": "第 7–9 集连看版：霍希往事篇",
+          "url": "https://www.douyin.com/video/7725392340373900570"
         }
       ],
       "heat": {
@@ -3413,14 +3410,14 @@
         },
         {
           "ep": 6,
-          "title": "Amor",
+          "title": "丘比特X路西法 or 丘比特X米迦勒？",
           "url": "https://www.douyin.com/video/7717968361572830483",
           "date": "2026-12-11",
           "likes": 126000
         },
         {
           "ep": 7,
-          "title": "Amor",
+          "title": "丘比特X圣诞节",
           "url": "https://www.douyin.com/video/7722423441416097050",
           "date": "2026-12-23",
           "likes": 117000
@@ -5551,22 +5548,29 @@
           "likes": 26000
         },
         {
+          "ep": 5,
+          "title": "第 5 集：沉睡的恶魔",
+          "url": "https://www.douyin.com/video/7717987540187352370",
+          "date": "2026-12-11",
+          "likes": 20000
+        },
+        {
           "ep": 6,
-          "title": "自制Ai超自然奇幻 丨血脉苏醒 故事简介：来自中国的少年",
+          "title": "第 6 集：血脉苏醒",
           "url": "https://www.douyin.com/video/7720564222983195967",
           "date": "2026-12-18",
           "likes": 53000
         },
         {
           "ep": 7,
-          "title": "自制Ai超自然奇幻 丨被唤醒的“他” 一场失控的觉醒，打破了延续千年的平静",
+          "title": "第 7 集：被唤醒的“他”",
           "url": "https://www.douyin.com/video/7722792813007490314",
           "date": "2026-12-24",
           "likes": 86000
         },
         {
           "ep": 8,
-          "title": "原创Ai超自然奇幻 丨劳伦斯·索恩 沉睡于岁月深处的古老存在终于归来",
+          "title": "第 8 集：劳伦斯·索恩",
           "url": "https://www.douyin.com/video/7725385654099627290",
           "date": "2026-12-31",
           "likes": 50000
@@ -5574,11 +5578,7 @@
       ],
       "extras": [
         {
-          "title": "自制Ai奇幻超自然 丨沉睡的恶魔 始祖的力量、古老的封印",
-          "url": "https://www.douyin.com/video/7717987540187352370"
-        },
-        {
-          "title": "原创超自然奇幻 第1-6集纯享版 故事简介：来自中国的少年",
+          "title": "第 1–6 集纯享版",
           "url": "https://www.douyin.com/video/7721681710861028608"
         }
       ],
@@ -9403,7 +9403,7 @@
         },
         {
           "ep": 7,
-          "title": "《煎人寿》媱疆篇丨中式志怪丨中式恐怖",
+          "title": "第 7 集",
           "url": "https://www.douyin.com/video/7717703909011164426",
           "date": "2026-12-10",
           "likes": 52000
@@ -9464,6 +9464,12 @@
           "ep": 13,
           "note": "",
           "source": "https://www.douyin.com/video/7718732919677750554"
+        },
+        {
+          "date": "2026-12-19",
+          "ep": 14,
+          "note": "",
+          "source": "https://www.douyin.com/video/7720680528285879552"
         }
       ],
       "sources": [
@@ -9574,10 +9580,17 @@
         },
         {
           "ep": 13,
-          "title": "AI原创热血番剧集（ ）",
+          "title": "第十三集",
           "url": "https://www.douyin.com/video/7718732919677750554",
           "date": "2026-12-13",
           "likes": 52000
+        },
+        {
+          "ep": 14,
+          "title": "第十四集：第一季完结篇",
+          "url": "https://www.douyin.com/video/7720680528285879552",
+          "date": "2026-12-19",
+          "likes": 211000
         }
       ],
       "extras": [
@@ -13175,7 +13188,7 @@
         },
         {
           "ep": 27,
-          "title": "跨年夜他说想再养一只猫，家里两只猫一起转过了头？ 古城城楼上",
+          "title": "第二季EP11",
           "url": "https://www.douyin.com/video/7725404309277478185",
           "date": "2026-12-31",
           "likes": 22000
