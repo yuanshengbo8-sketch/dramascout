@@ -2137,6 +2137,29 @@ class Episodes(unittest.TestCase):
         d, notes = self.apply(works)
         self.assertEqual((d["episodes"][-1]["ep"], d["episodes"][-1]["title"]), (4, "第九案：蚊噬三影"))
 
+    def test_episode_that_only_mentions_an_easter_egg_or_the_next_season_is_still_an_episode(self):
+        works = [("7745000000000000002", "21万 美人皮 第五集，第一季完结篇 #libtv 第二季正在筹备，预计一月开播"),
+                 ("7745000000000000001", "2.0万 自制Ai奇幻《美人皮》第4集丨沉睡的恶魔 始祖的力量。 片尾有莉莉丝的特别彩蛋哦 #libtv")]
+        d, notes = self.apply(works)
+        self.assertEqual([e["ep"] for e in d["episodes"]], [1, 2, 3, 4, 5])
+        self.assertIn("沉睡的恶魔", d["episodes"][3]["title"])
+        for text in ("《美人皮》第4集片尾彩蛋", "《美人皮》彩蛋", "《美人皮》第5集预告"):
+            self.assertTrue(self.a.is_extra(text), text)
+        self.assertIsNone(self.a.author_ep("《美人皮》第二季 第3集"))
+
+    def test_merged_cut_written_as_a_bare_range_is_not_a_new_episode(self):
+        d, notes = self.apply([("7745000000000000001", "1.0万 《美人皮》 1-3，往事篇。 #libtv")])
+        self.assertEqual([e["ep"] for e in d["episodes"]], [1, 2, 3])
+        self.assertEqual(len(d["extras"]), 1)
+
+    def test_titles_without_leftovers(self):
+        d = self.drama()
+        for text, want in (("AI原创热血番剧集（美人皮）第十三集 全片由即梦短剧制作 #x", "第 13 集"),
+                           ("自制Ai超自然奇幻《美人皮》EP06丨血脉苏醒 故事简介：来自中国的少年 #x", "血脉苏醒"),
+                           ("第六集《美人皮》镜子里的人 #x", "镜子里的人")):
+            with self.subTest(text[:20]):
+                self.assertEqual(self.a.clean_title(text, d, 13), want)
+
     def test_reissue_of_a_recent_episode_is_noticed_when_several_new_ones_came_at_once(self):
         # 库里到第 11 集，这次又多了 12、13、14 集，还有一条「第十集 补档」：第 10 集当时算最近的，不能因为刚加了三集就不提
         new = [("772" + str(i) + "000000000000000", f"丧尸村续集《我不是丧尸》第{self.cn(n)}集 #丧尸村") for i, n in ((4, 12), (5, 13), (6, 14))]

@@ -86,6 +86,11 @@ FAIL_LOUD = 2  # 一部剧连着这么多次更新都没读成，就在报告显
 CN_NUM = {c: i for i, c in enumerate("零一二三四五六七八九")}
 
 
+def is_extra(text: str) -> bool:
+    """是不是番外、预告、连看版。正片的介绍里说一句「片尾有彩蛋」的不算（《血契》第 5 集因此被当成过花絮）。"""
+    return bool(EXTRA_RE.search(re.sub(r"(?:片尾|结尾|文末|末尾|最后)[^，。！？!?#\s]{0,6}[有藏][^，。！？!?#\s]{0,10}彩蛋", " ", text)))
+
+
 def num(text: str) -> int | None:
     """'3775.2万' -> 37752000；认不出来就是 None。"""
     m = re.fullmatch(r"\s*([\d.]+)\s*([万亿]?)\s*", text or "")
@@ -142,6 +147,8 @@ def cn_to_int(s: str) -> int | None:
 
 def author_ep(text: str) -> int | None:
     """作者自己写的集数：第八集 / 第 12 集 / EP03。写了「第二季」的不算（季内重新编号）。"""
+    # 正片的介绍里说一句「第二季正在筹备」的，不是第二季（《蚀灭者》第 14 集因此漏过）
+    text = re.sub(r"第[二三四五六七八九十\d]+季(?:已经?|正在?|也在)?(?:在?筹备|在?制作中|即将|预计|敬请期待)", " ", text)
     if re.search(r"第[二三四五六七八九十\d]+季|S\d", text):
         return None
     text = re.sub(r"(?<![A-Za-z])EPO(?=\d)", "EP0", text, flags=re.I)  # 有的作者把 0 打成字母 O
@@ -182,8 +189,8 @@ def name_pattern(name: str) -> str:
 def clean_text(text: str, drama: dict) -> str:
     """从一条视频的文字里把这一集的标题找出来（不截短）。找不到就是空字符串。"""
     named = re.search(r"(?:第\s*[\d零一二三四五六七八九十百]+\s*集|最终集|大结局|完结篇)\s*[:：]?\s*《([^》]{1,30})》", text)
-    if named:
-        return named.group(1).strip()
+    if named and re.sub(r"\s", "", named.group(1)).lower() not in {re.sub(r"\s", "", x).lower() for x in (drama["title"], drama.get("aka") or "")}:
+        return named.group(1).strip()  # 「第六集《Amor》……」里的书名号是剧名，不是这一集的标题
     names = [name_pattern(n) for n in filter(None, [drama["title"], drama.get("aka")])]
     text = re.sub(r"[【「]\s*抖音[^】」]{0,10}(?:独家|精选)\s*[】」]", " ", text)  # 【抖音精选App独家】
     for name in names:  # 开头别的标签，后面紧跟着剧名的，也整个去掉
@@ -193,10 +200,11 @@ def clean_text(text: str, drama: dict) -> str:
     text = re.sub(r"《\s*第?\s*[\d零一二三四五六七八九十百]+\s*集\s*》", " ", text)  # 有的作者把集数写在书名号里：《十二集》
     text = re.sub(r"^\s*本(?:作品|视频|片)由\s*@?\w*?\s*(?:制作|生成|创作)", " ", text)
     t = re.split(r"#|@", text)[0]
-    t = re.split(r"虚拟演绎|无不良引导|本(?:内容|片|作品|视频)(?:由|使用)|全片[由又]|出现PER|AI生成视频|(?:本故事)?纯属虚构|禁搬禁运|已严格按照", t)[0]
+    t = re.split(r"虚拟演绎|无不良引导|本(?:内容|片|作品|视频)(?:由|使用)|全片[由又]|出现PER|AI生成视频|(?:本故事)?纯属虚构|故事简介|禁搬禁运|已严格按照", t)[0]
     for name in names:  # 《别拆穿他们2》「镇龙钉3」整个去掉；没带书名号的，连紧跟着的季数（隳邪2）一起去掉
         t = re.sub(r"《[^》]*" + name + r"[^》]*》|「[^」]{0,12}" + name + r"[^」]{0,12}」|[《「“\"]?" + name
                    + r"(?:\s*[2-9ⅡⅢⅣⅤ](?![\d集话季部]))?[》」”\"]?", " ", t, flags=re.I)
+    t = re.sub(r"[（(【\[]\s*[）)】\]]", " ", t)  # 剧名写在括号里的，去掉剧名就剩一对空括号
     t = re.sub(r"(全片|全集|本视频|本作品|本片)[^|｜。，,]*?(制作|生成)", " ", t)
     t = re.sub(r"第\s*[\d零一二三四五六七八九十百]+\s*集|(?<![A-Za-z])EPO?\s*\.?\s*\d+(?:更新)?|(?<![A-Za-z])P\d{1,3}(?!\d)|^\s*\d{1,3}[\s:：]+|^\s*[零一二三四五六七八九十百]+集", " ", t, flags=re.I)
     season = re.search(r"第\s*([一二三四五六七八九十\d]+)\s*季", t)
@@ -236,11 +244,11 @@ def clean_text(text: str, drama: dict) -> str:
         p = re.sub(r"^\d{1,3}\s*[-—–.．、:：]\s*(?=[^\d\s])", "", p)  # 「26-出土」
         return re.sub(r"\s+", " ", re.sub(r"\s+(?=[:：])", "", edges(p))).strip()
 
-    parts = [tidy(p) for p in re.split(r"[|｜]", t)]
-    t = next((p for p in parts if re.search(r"\w", p) and not re.fullmatch(GENERIC, p)), "").rstrip("，,、。")
+    parts = [tidy(p) for p in re.split(r"[|｜丨]", t)]
+    t = next((p for p in parts if re.search(r"\w", p) and not re.fullmatch(GENERIC + r"|(?:全新)?(?:AI)?(?:自制|原创)\w{0,8}", p, flags=re.I)), "").rstrip("，,、。")
     if re.fullmatch(r"\d{1,3}", t):  # 只剩一个数字：有「第二季」就写成「第二季 03」，没有就不算标题
         return f"第{season.group(1)}季 {t}" if season else ""
-    if re.fullmatch(r"(?:自制|原创)\w{0,8}", t) or NOISE_RE.fullmatch(t.strip("！!~～。. ()（）")):
+    if re.fullmatch(r"(?:全新)?(?:AI)?(?:自制|原创)\w{0,8}", t, flags=re.I) or NOISE_RE.fullmatch(t.strip("！!~～。. ()（）")):
         return ""
     return t
 
@@ -597,7 +605,7 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
     # 读不出点赞数的不算：主页最下面抖音推荐的别人的视频、和别人共创的视频，都读不出点赞数。
     loose = {wid: text for wid, wl, text in works
              if wl is not None and wid not in known and wid not in fresh and author_ep(text) and not names_other(text)
-             and not EXTRA_RE.search(text) and not RANGE_RE.search(text) and not any(mentions(text, x) for x in others)}
+             and not is_extra(text) and not RANGE_RE.search(text) and not any(mentions(text, x) for x in others)}
     older = []
     added = []
     guessed, missing = set(), []
@@ -606,8 +614,10 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
         text, date = fresh[k], vid_date(k)
         url = f"https://www.douyin.com/video/{k}"
         head = text.split("#")[0]
-        side = bool(EXTRA_RE.search(text) or RANGE_RE.search(text))  # 连看版、番外、预告
         top = max((e["ep"] for e in d.get("episodes", [])), default=0)
+        # 剧名后面只写着「7-9」、没有别的集数，而这几集库里都有：是连看版（《The Sixth Man》因此多过一集）
+        span = re.search(r"(?<![\d.:：-])(\d{1,3})\s*[-—–~～]\s*(\d{1,3})(?=\s*[，,。]|\s|$)", head) if mentions(head, d) and not numbers_in(text) else None
+        side = bool(is_extra(text) or RANGE_RE.search(text) or (span and int(span.group(1)) < int(span.group(2)) <= top))  # 连看版、番外、预告
         want, nums = author_ep(text), numbers_in(text)
         if len(nums) > 1:  # 写了两个集数：其中正好有接下来该出的那一集，就认它
             want = next((n for n in sorted(nums) if n + shift == top + 1), want)
@@ -726,7 +736,7 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
             part = re.search(r"第\s*[\d零一二三四五六七八九十百]+\s*[案话回].*", item["title"])
             if part:
                 item["title"] = part.group(0)
-            elif was and int(was.group(2)) == last_no[2] and item["title"] in ("", f"第 {ep} 集"):
+            elif was and int(was.group(2)) == last_no[2]:
                 item["title"] = f"{was.group(1)}{mine_no[2]:0{len(was.group(2))}d}"
         if k in likes_now:
             item["likes"] = likes_now[k]
@@ -758,7 +768,7 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
         hole = [n for n in range(one["ep"] + 1, two["ep"]) if n not in nums_have]
         between = [wid for wid, wl, text in works if hole and wl is not None and wid not in have
                    and int(vid(one["url"])) < int(wid) < int(vid(two["url"])) and mentions(text, d) and not author_ep(text)
-                   and not EXTRA_RE.search(text) and not RANGE_RE.search(text)]
+                   and not is_extra(text) and not RANGE_RE.search(text)]
         if between:
             look.append(f"《{d['title']}》网站上缺第 {hole[0]}" + (f"–{hole[-1]}" if len(hole) > 1 else "") + f" 集，作者那段时间正好发过 {len(between)} 条没写集数的视频，"
                         "多半就是它们。请把这句话告诉 Claude 来补")
@@ -794,7 +804,7 @@ def apply_one(d: dict, out: dict, today: str, notes: dict, others: list | tuple 
     if dates and d["status"] != "已完结":
         last_ep = max(dates)
         alive = max([last_ep] + [vid_date(k) for k, t in fresh.items()
-                                 if k not in known and vid_date(k) <= today and not EXTRA_RE.search(t) and not RANGE_RE.search(t)
+                                 if k not in known and vid_date(k) <= today and not is_extra(t) and not RANGE_RE.search(t)
                                  and (k in in_col or mentions(t.split("#")[0], d))])
         gap = (dt.date.fromisoformat(today) - dt.date.fromisoformat(alive)).days
         new = "久未更新" if gap > STALE_DAYS else "连载中"
@@ -899,7 +909,7 @@ def judge(c: dict, out: dict, bar: float, today: str) -> dict:
             n = num(e.get("extra", ""))
             if n is None:
                 n = likes_by_work.get(vid(e["href"]), (None, ""))[0]
-            if not EXTRA_RE.search(e["title"]):
+            if not is_extra(e["title"]):
                 eps[e["n"]] = {"ep": e["n"], "likes": n, "date": vid_date(vid(e["href"]))}
         # 合集里夹着的花絮会占掉编号，按先后重新排；作者写明的集数另外查缺
         said = {author_ep(e["title"]) for e in out["eps"]} - {None}
@@ -907,7 +917,7 @@ def judge(c: dict, out: dict, bar: float, today: str) -> dict:
     else:
         for k, (n, text) in likes_by_work.items():
             ep = author_ep(text)
-            if ep and flat(title) in flat(text) and not EXTRA_RE.search(text):
+            if ep and flat(title) in flat(text) and not is_extra(text):
                 eps.setdefault(ep, {"ep": ep, "likes": n, "date": vid_date(k)})
         said = set(eps)
     rows = [eps[k] for k in sorted(eps)]
